@@ -184,3 +184,28 @@ export interface SkillLesson {
   /** Summary shown on the final card. */
   keyPoints: string[]
 }
+
+/** A key term with a one-line definition, shown in a Library chapter. */
+export interface LibraryTerm {
+  term: string
+  definition: string
+}
+
+/**
+ * A Library chapter: a reading-only summary of one skill's topic from standard textbooks.
+ * The chapter's title and topic come from its skill node and branch.
+ */
+export interface LibraryChapter {
+  nodeId: string
+  /** 1–3 paragraphs: what the topic is and why it matters. Supports **bold**. */
+  overview: string[]
+  /** 5–8 bullet points with the main ideas. Supports **bold**. */
+  keyIdeas: string[]
+  /** Formula ids from `formulas.ts`. */
+  equations: string[]
+  /** Optional diagram shown with all regions labelled. */
+  diagram?: DiagramId
+  terms: LibraryTerm[]
+  /** Textbook chapters this summary is based on, e.g. "Callister & Rethwisch, ch. 9". */
+  sources: string[]
+}

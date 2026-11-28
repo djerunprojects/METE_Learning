@@ -1,0 +1,170 @@
+import type { LibraryChapter } from '../types'
+
+// Library · Thermodynamics and Kinetics. Summaries in our own words of standard textbook chapters.
+
+export const thermodynamicsChapters: LibraryChapter[] = [
+  {
+    nodeId: 'gibbs-energy',
+    overview: [
+      'Thermodynamics tells us which state a material prefers. At constant temperature and pressure, that is the state with the **lowest Gibbs free energy**, G = H − T·S. A change can happen on its own only if it lowers G.',
+      'Thermodynamics says nothing about **speed**. A phase that is not the lowest in G can survive for a very long time if the path to the stable phase is blocked by an energy barrier. Such a phase is **metastable**.',
+    ],
+    keyIdeas: [
+      'A process is possible when **ΔG < 0**. At **equilibrium** G is at a minimum and ΔG = 0.',
+      '**Enthalpy H** reflects bonding (heat content); **entropy S** reflects disorder. Raising the temperature gives more weight to the −T·S term.',
+      'That is why **high temperature favors high-entropy phases**: liquids over solids, and disordered over ordered solutions.',
+      'At the **melting point** the solid and liquid have equal G. Below it the solid wins; above it the liquid wins.',
+      'In solutions, mixing adds **configurational entropy**. A positive **enthalpy of mixing** can outweigh it at low temperature and cause a **miscibility gap**.',
+      'The **Gibbs phase rule** sets how many phases can coexist and how many variables can still change: P + F = C + 1 at fixed pressure.',
+      'Metastable phases such as **martensite** and **diamond** are useful because kinetics keep them from changing.',
+    ],
+    equations: ['gibbs-free-energy', 'phase-rule'],
+    terms: [
+      { term: 'Gibbs free energy', definition: 'G = H − T·S; the quantity that is minimized at equilibrium at constant T and P.' },
+      { term: 'Enthalpy', definition: 'The heat content of a system, H = E + P·V.' },
+      { term: 'Entropy', definition: 'A measure of disorder: the number of ways a system can be arranged.' },
+      { term: 'Equilibrium', definition: 'The state of minimum free energy, with no tendency to change.' },
+      { term: 'Metastable', definition: 'Not the lowest-energy state, but kept from changing by a kinetic barrier.' },
+      { term: 'Degrees of freedom', definition: 'The number of variables (T, P, composition) that can change without changing the phases present.' },
+    ],
+    sources: ['Porter & Easterling, ch. 1 (Thermodynamics and Phase Diagrams)', 'Callister & Rethwisch, ch. 9', 'Gaskell, Introduction to the Thermodynamics of Materials'],
+  },
+  {
+    nodeId: 'phase-diagrams',
+    overview: [
+      'A **phase diagram** is a map of which phases are stable at each temperature and composition at equilibrium. For a binary alloy it answers three questions at any point: **which phases** are present, **what composition** each has, and **how much** of each there is.',
+      'Phase diagrams also predict how microstructure develops as an alloy cools, which makes them the starting point for designing casting and heat treatment.',
+    ],
+    keyIdeas: [
+      'An **isomorphous** system (Cu–Ni) has complete solubility in both liquid and solid. It has a single liquidus line and a single solidus line.',
+      'In a two-phase field, a horizontal **tie line** gives the composition of each phase where it meets the phase boundaries.',
+      'The **lever rule** gives the fraction of each phase from the tie line lengths: the phase **farther** from the alloy composition is the smaller fraction.',
+      'A **eutectic** reaction turns a liquid into two solids at a fixed temperature: L → α + β. Eutectic alloys melt lowest and suit casting and soldering.',
+      'Other invariant reactions are the **eutectoid** (γ → α + β, all solid), the **peritectic** (L + α → β) and **congruent** melting of compounds.',
+      'A **solvus** line marks the limit of solid solubility. Falling solubility on cooling is the basis of **precipitation hardening**.',
+      'Fast cooling breaks equilibrium and causes **coring**: composition gradients inside each grain.',
+    ],
+    equations: ['lever-rule'],
+    diagram: 'binary_eutectic',
+    terms: [
+      { term: 'Liquidus', definition: 'The line above which an alloy is fully liquid.' },
+      { term: 'Solidus', definition: 'The line below which an alloy is fully solid.' },
+      { term: 'Solvus', definition: 'The solid solubility limit line on a phase diagram.' },
+      { term: 'Tie line', definition: 'A horizontal line across a two-phase field joining the compositions of the two phases.' },
+      { term: 'Eutectic', definition: 'An invariant reaction where a liquid forms two solid phases on cooling.' },
+      { term: 'Eutectoid', definition: 'An invariant reaction where one solid forms two other solids on cooling.' },
+      { term: 'Hypoeutectic', definition: 'An alloy with less solute than the eutectic composition.' },
+    ],
+    sources: ['Callister & Rethwisch, ch. 9 (Phase Diagrams)', 'Porter & Easterling, ch. 1', 'Askeland, ch. 10–11'],
+  },
+  {
+    nodeId: 'fe-c-diagram',
+    overview: [
+      'The **iron–iron carbide** (Fe–Fe₃C) diagram is the most important phase diagram in engineering, because it underlies all steels and cast irons. Steels contain up to about **2.14 wt% C**; cast irons contain more.',
+      'Strictly, Fe₃C is metastable and graphite is the true equilibrium phase. But in steels cementite forms and lasts, so the metastable diagram is the one used.',
+    ],
+    keyIdeas: [
+      '**Ferrite (α)** is BCC iron. It is soft and ductile and dissolves at most about **0.022 wt% C**.',
+      '**Austenite (γ)** is FCC iron. It dissolves up to 2.14 wt% C, is stable above **727 °C**, and is the starting point for heat treating steels.',
+      '**Cementite (Fe₃C)** is a hard, brittle carbide with 6.70 wt% C.',
+      'The **eutectoid** at 0.76 wt% C and 727 °C: γ → α + Fe₃C, forming **pearlite**, alternating layers of ferrite and cementite.',
+      '**Hypoeutectoid** steels (less than 0.76% C) form **proeutectoid ferrite** first, then pearlite. **Hypereutectoid** steels form **proeutectoid cementite** first, on the austenite grain boundaries.',
+      'More carbon means more cementite: **harder and stronger, but less ductile**.',
+      'The **eutectic** at 4.30 wt% C and 1147 °C (L → γ + Fe₃C) matters for cast irons.',
+    ],
+    equations: ['lever-rule'],
+    diagram: 'fe_c_steel',
+    terms: [
+      { term: 'Ferrite', definition: 'BCC α-iron with very low carbon solubility.' },
+      { term: 'Austenite', definition: 'FCC γ-iron, stable at high temperature, which dissolves much more carbon.' },
+      { term: 'Cementite', definition: 'Iron carbide, Fe₃C: hard and brittle.' },
+      { term: 'Pearlite', definition: 'A layered mixture of ferrite and cementite formed by the eutectoid reaction.' },
+      { term: 'Proeutectoid', definition: 'A phase that forms before the eutectoid reaction, above 727 °C.' },
+      { term: 'Cast iron', definition: 'An iron–carbon alloy with more than 2.14 wt% C, usually containing graphite or cementite.' },
+    ],
+    sources: ['Callister & Rethwisch, ch. 9 (The Iron–Carbon System)', 'Krauss, Steels: Processing, Structure, and Performance'],
+  },
+]
+
+export const kineticsChapters: LibraryChapter[] = [
+  {
+    nodeId: 'diffusion',
+    overview: [
+      '**Diffusion** is the movement of atoms through a material, driven by random thermal jumps. It explains how steels are carburized, how alloys homogenize, how powders sinter, and why creep and oxidation speed up at high temperature.',
+      'Diffusion is strongly **thermally activated**: a modest rise in temperature can make it many times faster.',
+    ],
+    keyIdeas: [
+      '**Vacancy diffusion**: atoms jump into neighboring empty sites. This is how substitutional atoms and the host atoms move.',
+      '**Interstitial diffusion**: small atoms (C, N, H) hop between interstitial sites. It is much faster, because empty interstitial sites are plentiful.',
+      '**Fick\'s first law**: the flux is proportional to the concentration gradient, for **steady-state** diffusion such as gas purification through a membrane.',
+      '**Fick\'s second law** describes **non-steady** diffusion, where the concentration changes with time, as in case hardening.',
+      'The diffusion coefficient follows an **Arrhenius** law: it increases exponentially with temperature and decreases with activation energy.',
+      'A useful estimate: the diffusion distance grows as **√(D·t)**, so doubling the depth takes four times as long.',
+      'Diffusion is faster along **grain boundaries** and surfaces than through the bulk, and faster in more open lattices (BCC versus FCC).',
+    ],
+    equations: ['fick-first-law', 'arrhenius-diffusion', 'diffusion-distance'],
+    terms: [
+      { term: 'Diffusion flux', definition: 'The amount of material passing through a unit area per unit time.' },
+      { term: 'Concentration gradient', definition: 'The change in concentration with distance; the driving force in Fick\'s first law.' },
+      { term: 'Diffusion coefficient', definition: 'D: a measure of how fast atoms diffuse, which depends on temperature and the host material.' },
+      { term: 'Activation energy', definition: 'The energy barrier an atom must cross to make a jump.' },
+      { term: 'Steady state', definition: 'Diffusion in which the flux and concentration profile do not change with time.' },
+      { term: 'Carburizing', definition: 'Diffusing carbon into a steel surface to harden it.' },
+    ],
+    sources: ['Callister & Rethwisch, ch. 5 (Diffusion)', 'Porter & Easterling, ch. 2 (Diffusion)', 'Shewmon, Diffusion in Solids'],
+  },
+  {
+    nodeId: 'nucleation-growth',
+    overview: [
+      'Most phase changes, such as solidification, precipitation and the eutectoid reaction, happen in two stages. First, small particles of the new phase **nucleate**. Then they **grow**. How fast each stage runs sets the final microstructure.',
+      'Nucleation is a contest between the energy released by forming the new phase and the energy cost of creating its surface.',
+    ],
+    keyIdeas: [
+      'A new particle releases **volume free energy** but costs **surface energy**. Only nuclei bigger than the **critical radius** r* are stable and keep growing.',
+      'More **undercooling** gives a larger driving force, so r* and the energy barrier ΔG* both **shrink**, and many more nuclei form.',
+      '**Heterogeneous nucleation** on walls, grain boundaries, inclusions or added **inoculants** needs a much lower barrier than **homogeneous** nucleation, so it is what usually happens.',
+      'Growth needs atoms to move, which depends on diffusion. Deep undercooling therefore **slows growth**, even as it speeds nucleation.',
+      'Together these give a **C-shaped** overall transformation rate, which is fastest at an intermediate temperature.',
+      'The fraction transformed over time follows an **S-shaped (sigmoidal) curve**, described by the **Avrami equation**.',
+      '**Fast nucleation with slow growth gives fine grains**, which is why foundries add grain refiners.',
+    ],
+    equations: ['critical-radius', 'nucleation-barrier', 'avrami'],
+    terms: [
+      { term: 'Nucleus', definition: 'A tiny particle of a new phase that can grow if it is larger than the critical size.' },
+      { term: 'Critical radius', definition: 'The smallest nucleus size that grows rather than dissolves.' },
+      { term: 'Undercooling', definition: 'How far below the equilibrium transformation temperature the material is.' },
+      { term: 'Heterogeneous nucleation', definition: 'Nucleation on existing surfaces or particles, which lowers the energy barrier.' },
+      { term: 'Inoculant', definition: 'An additive that supplies nucleation sites to refine the grain size of castings.' },
+      { term: 'Avrami equation', definition: 'An equation for the fraction transformed versus time, giving an S-shaped curve.' },
+    ],
+    sources: ['Porter & Easterling, ch. 4 (Solidification) and ch. 5 (Diffusional Transformations in Solids)', 'Callister & Rethwisch, ch. 10'],
+  },
+  {
+    nodeId: 'ttt-cct',
+    overview: [
+      'The Fe–C diagram shows what forms at equilibrium, but real steels are cooled at finite rates. **TTT** (isothermal) and **CCT** (continuous cooling) diagrams show **when** austenite transforms and **into what**, depending on time and temperature.',
+      'These diagrams are the key tool for designing heat treatments: they show how fast a steel must be cooled to make martensite, and what forms if it is cooled more slowly.',
+    ],
+    keyIdeas: [
+      'A **TTT diagram** has C-shaped start and finish curves. The **nose** (around 550 °C for eutectoid steel) is where transformation is fastest.',
+      'Just below 727 °C, austenite forms **coarse pearlite**. Nearer the nose it forms **fine pearlite**, which is harder.',
+      'Below the nose, **bainite** forms: fine needles or plates of ferrite with cementite, giving strength with good toughness.',
+      'Below **Mₛ**, **martensite** forms **without diffusion** by a shear mechanism. It is BCT, supersaturated with carbon, very hard and brittle. The amount depends on temperature, not time.',
+      'A **CCT diagram** suits real, continuous cooling. Its curves sit lower and further right, and the **critical cooling rate** is the slowest cooling that still gives all martensite.',
+      '**Alloying elements** (Cr, Mo, Ni, Mn) move the curves to the **right**, so martensite forms with slower cooling: this is higher **hardenability**.',
+      'Long holds just below the eutectoid temperature give **spheroidite**: cementite balls in ferrite, the softest and most ductile form.',
+    ],
+    equations: [],
+    diagram: 'ttt_eutectoid',
+    terms: [
+      { term: 'Isothermal transformation', definition: 'A phase change at constant temperature, as shown on a TTT diagram.' },
+      { term: 'Bainite', definition: 'A fine ferrite–cementite microstructure that forms below the TTT nose.' },
+      { term: 'Martensite', definition: 'A hard, supersaturated BCT phase formed from austenite by diffusionless shear.' },
+      { term: 'Mₛ temperature', definition: 'The temperature at which martensite starts to form on cooling.' },
+      { term: 'Critical cooling rate', definition: 'The slowest cooling rate that still gives a fully martensitic structure.' },
+      { term: 'Spheroidite', definition: 'Spheres of cementite in ferrite, formed by long heating just below 727 °C.' },
+      { term: 'Hardenability', definition: 'A steel\'s ability to form martensite to some depth on quenching.' },
+    ],
+    sources: ['Callister & Rethwisch, ch. 10 (Phase Transformations)', 'Porter & Easterling, ch. 5–6', 'Krauss, Steels'],
+  },
+]

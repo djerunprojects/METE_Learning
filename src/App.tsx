@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { lessons, nodes } from './content'
 import type { Question } from './content'
 import { buildLesson, buildReview } from './game/lesson'
@@ -10,6 +10,7 @@ import type { LessonOutcome } from './game/scoring'
 import { Lesson } from './screens/Lesson'
 import { LessonReader } from './screens/LessonReader'
 import { Results } from './screens/Results'
+import type { LibraryView } from './screens/LibraryScreen'
 import { SkillsScreen } from './screens/SkillsScreen'
 import { TreeScreen } from './screens/TreeScreen'
 import { PlayerBar } from './ui/PlayerBar'
@@ -32,11 +33,15 @@ type Screen =
       remaining?: number
     }
 
+// The Library is loaded on first open, to keep the main bundle small.
+const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
+
 let runCounter = 0
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const [tab, setTab] = useState<Tab>('tree')
+  const [libraryView, setLibraryView] = useState<LibraryView>({ kind: 'topics' })
   const [progress, setProgress] = useState<Progress>(loadProgress)
   const [saveFailed, setSaveFailed] = useState(false)
 
@@ -54,6 +59,11 @@ function App() {
   const switchTab = (t: Tab) => {
     homeScroll.current = 0
     setTab(t)
+    window.scrollTo(0, 0)
+  }
+
+  const openLibrary = (v: LibraryView) => {
+    setLibraryView(v)
     window.scrollTo(0, 0)
   }
 
@@ -164,7 +174,7 @@ function App() {
         levelUp={screen.levelAfter > screen.levelBefore ? screen.levelAfter : null}
         onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
         onHome={toHome}
-        homeLabel={tab === 'tree' ? 'Back to tree' : 'Back to my skills'}
+        homeLabel={tab === 'tree' ? 'Back to tree' : tab === 'library' ? 'Back to library' : 'Back to my skills'}
       />
     )
   }
@@ -188,6 +198,10 @@ function App() {
             }
           }}
         />
+      ) : tab === 'library' ? (
+        <Suspense fallback={<main className="library"><p className="skills-intro">Opening the Library…</p></main>}>
+          <LibraryScreen view={libraryView} onView={openLibrary} onRead={read} />
+        </Suspense>
       ) : (
         <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />
       )}
