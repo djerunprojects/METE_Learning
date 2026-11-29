@@ -221,9 +221,9 @@ describe('library', () => {
     expect(new Set(chapterList.map((c) => c.nodeId)).size).toBe(chapterList.length)
   })
 
-  it('covers the Foundations and Core topics', () => {
+  it('covers every finished topic', () => {
     const have = new Set(chapterList.map((c) => c.nodeId))
-    const core = nodes.filter((n) => ['root', 'structure', 'thermo', 'kinetics', 'properties', 'characterization'].includes(branchOf.get(n.id)!))
+    const core = nodes.filter((n) => ['root', 'structure', 'thermo', 'kinetics', 'properties', 'characterization', 'physmet', 'extractive', 'processing', 'ceramics'].includes(branchOf.get(n.id)!))
     expect(core.filter((n) => !have.has(n.id)).map((n) => n.id)).toEqual([])
   })
 
