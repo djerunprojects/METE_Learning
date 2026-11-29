@@ -20,6 +20,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     (registered in `lessons/index.ts`). Cards may show a formula or diagram; **bold** marks key terms.
   - `library/*.ts`: Library chapters (reading only, no questions or XP): one textbook-based summary per skill
     with overview, key ideas, key equations, diagram, key terms and sources (registered in `library/index.ts`).
+    `library/index.ts` builds the topic and chapter model; extra topics outside the tree go in `extraTopics`.
+    Read and bookmarked chapters are saved in progress (`progress.library`).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.
   - `types.ts`: the data formats.
 - Game logic lives in `src/game/` (pure, tested): `lesson.ts` (build/grade), `scoring.ts` (XP, ranks),

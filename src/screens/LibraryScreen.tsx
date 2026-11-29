@@ -1,70 +1,90 @@
 import { useState } from 'react'
-import { branches, lessons, nodes } from '../content'
-import { chapters } from '../content/library'
-import type { Branch, Layer, LibraryChapter, SkillNode } from '../content'
+import { lessons } from '../content'
+import { entryById, libraryEntries, libraryTopics, topicById } from '../content/library'
+import type { LibraryEntry, LibraryTopic } from '../content/library'
+import type { Progress } from '../game/progress'
 import { Formula } from '../ui/Formula'
 import { LessonText } from '../ui/LessonText'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
-export type LibraryView = { kind: 'topics' } | { kind: 'topic'; branch: string } | { kind: 'chapter'; nodeId: string }
+export type LibraryView = { kind: 'topics' } | { kind: 'topic'; topicId: string } | { kind: 'chapter'; id: string }
 
-const LAYERS: { layer: Layer; title: string }[] = [
-  { layer: 'root', title: 'Foundations' },
-  { layer: 'core', title: 'Core' },
-  { layer: 'discipline', title: 'Disciplines' },
-  { layer: 'application', title: 'Applications' },
-]
+type LibraryState = Progress['library']
+type Toggle = (list: keyof LibraryState, id: string) => void
 
-const nodesIn = (branchId: string) => nodes.filter((n) => n.branch === branchId)
-const branchById = (id: string) => branches.find((b) => b.id === id)!
-const nodeById = (id: string) => nodes.find((n) => n.id === id)!
+const groups = [...new Set(libraryTopics.map((t) => t.group))]
 
 /** All searchable text of a chapter, lower-cased once. */
 const searchText = new Map(
-  Object.values(chapters).map((c) => {
-    const n = nodeById(c.nodeId)
-    const text = [n.title, n.summary, ...c.overview, ...c.keyIdeas, ...c.terms.flatMap((t) => [t.term, t.definition])]
-    return [c.nodeId, text.join(' ').replace(/\*\*/g, '').toLowerCase()]
+  libraryEntries.map((e) => {
+    const b = e.body
+    const text = [e.title, e.summary, ...b.overview, ...b.keyIdeas, ...b.terms.flatMap((t) => [t.term, t.definition])]
+    return [e.id, text.join(' ').replace(/\*\*/g, '').toLowerCase()]
   }),
 )
 
-function search(query: string): SkillNode[] {
+function search(query: string): LibraryEntry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   if (!words.length) return []
-  const score = (n: SkillNode) => {
-    const title = n.title.toLowerCase()
-    const terms = chapters[n.id].terms.map((t) => t.term.toLowerCase()).join(' ')
+  const score = (e: LibraryEntry) => {
+    const title = e.title.toLowerCase()
+    const terms = e.body.terms.map((t) => t.term.toLowerCase()).join(' ')
     return words.reduce((s, w) => s + (title.includes(w) ? 4 : 0) + (terms.includes(w) ? 2 : 0), 0)
   }
-  return nodes
-    .filter((n) => chapters[n.id] && words.every((w) => searchText.get(n.id)!.includes(w)))
-    .sort((a, b) => score(b) - score(a))
+  return libraryEntries.filter((e) => words.every((w) => searchText.get(e.id)!.includes(w))).sort((a, b) => score(b) - score(a))
 }
 
-function ChapterLink({ node, onOpen, showTopic }: { node: SkillNode; onOpen: () => void; showTopic?: boolean }) {
-  const ready = Boolean(chapters[node.id])
+function ChapterLink({
+  entry,
+  onOpen,
+  read,
+  showTopic,
+}: {
+  entry: LibraryEntry
+  onOpen: () => void
+  read: boolean
+  showTopic?: boolean
+}) {
   return (
     <li>
-      <button type="button" className="chapter-link" onClick={onOpen} disabled={!ready}>
-        {showTopic && <span className="lesson-branch">{branchById(node.branch).name}</span>}
+      <button type="button" className={`chapter-link${read ? ' is-read' : ''}`} onClick={onOpen}>
+        {showTopic && <span className="lesson-branch">{topicById.get(entry.topicId)!.name}</span>}
         <span className="chapter-link-title">
-          <RichText text={node.title} />
+          <RichText text={entry.title} />
+          {read && (
+            <span className="read-mark" aria-label="read">
+              {' '}
+              ✓
+            </span>
+          )}
         </span>
-        <span className="chapter-link-summary">{ready ? <RichText text={node.summary} /> : 'Coming soon'}</span>
+        <span className="chapter-link-summary">
+          <RichText text={entry.summary} />
+        </span>
       </button>
     </li>
   )
 }
 
-function Topics({ onView }: { onView: (v: LibraryView) => void }) {
+function Topics({ library, onView }: { library: LibraryState; onView: (v: LibraryView) => void }) {
   const [query, setQuery] = useState('')
   const results = search(query)
+  const read = new Set(library.read)
+  const readCount = libraryEntries.filter((e) => read.has(e.id)).length
+  const bookmarks = [...library.bookmarks].reverse().flatMap((id) => entryById.get(id) ?? [])
+  const open = (e: LibraryEntry) => onView({ kind: 'chapter', id: e.id })
+
   return (
     <main className="library">
       <h1>Library</h1>
-      <p className="skills-intro">Chapter summaries from standard materials textbooks, by topic. Read anything, any time.</p>
+      <p className="skills-intro">
+        Chapter summaries from standard materials textbooks, by topic. Read anything, any time.{' '}
+        <strong>
+          {readCount}/{libraryEntries.length} chapters read.
+        </strong>
+      </p>
       <input
         type="search"
         className="library-search"
@@ -80,59 +100,73 @@ function Topics({ onView }: { onView: (v: LibraryView) => void }) {
             {results.length} chapter{results.length === 1 ? '' : 's'} found
           </h2>
           <ul className="chapter-list">
-            {results.map((n) => (
-              <ChapterLink key={n.id} node={n} showTopic onOpen={() => onView({ kind: 'chapter', nodeId: n.id })} />
+            {results.map((e) => (
+              <ChapterLink key={e.id} entry={e} read={read.has(e.id)} showTopic onOpen={() => open(e)} />
             ))}
           </ul>
         </section>
       ) : (
-        LAYERS.map(({ layer, title }) => (
-          <section key={layer} className="library-layer" aria-labelledby={`lib-${layer}`}>
-            <h2 id={`lib-${layer}`} className="section-title">
-              {title}
-            </h2>
-            <ul className="topic-grid">
-              {branches
-                .filter((b) => b.layer === layer)
-                .map((b) => (
-                  <TopicCard key={b.id} branch={b} onOpen={() => onView({ kind: 'topic', branch: b.id })} />
+        <>
+          {bookmarks.length > 0 && (
+            <section className="library-layer" aria-labelledby="lib-bookmarks">
+              <h2 id="lib-bookmarks" className="section-title">
+                ★ Bookmarks
+              </h2>
+              <ul className="chapter-list">
+                {bookmarks.map((e) => (
+                  <ChapterLink key={e.id} entry={e} read={read.has(e.id)} showTopic onOpen={() => open(e)} />
                 ))}
-            </ul>
-          </section>
-        ))
+              </ul>
+            </section>
+          )}
+          {groups.map((g) => (
+            <section key={g} className="library-layer" aria-labelledby={`lib-${g}`}>
+              <h2 id={`lib-${g}`} className="section-title">
+                {g}
+              </h2>
+              <ul className="topic-grid">
+                {libraryTopics
+                  .filter((t) => t.group === g)
+                  .map((t) => (
+                    <TopicCard key={t.id} topic={t} read={read} onOpen={() => onView({ kind: 'topic', topicId: t.id })} />
+                  ))}
+              </ul>
+            </section>
+          ))}
+        </>
       )}
     </main>
   )
 }
 
-function TopicCard({ branch, onOpen }: { branch: Branch; onOpen: () => void }) {
-  const all = nodesIn(branch.id)
-  const ready = all.filter((n) => chapters[n.id]).length
-  const plural = (k: number) => `${k} chapter${k === 1 ? '' : 's'}`
+function TopicCard({ topic, read, onOpen }: { topic: LibraryTopic; read: Set<string>; onOpen: () => void }) {
+  const total = topic.entries.length
+  const done = topic.entries.filter((e) => read.has(e.id)).length
   return (
     <li>
-      <button type="button" className={`topic-card${ready === 0 ? ' is-soon' : ''}`} onClick={onOpen}>
-        <span className="topic-name">{branch.name}</span>
-        <span className="topic-desc">{branch.description}</span>
+      <button type="button" className={`topic-card${done === total ? ' is-done' : ''}`} onClick={onOpen}>
+        <span className="topic-name">{topic.name}</span>
+        <span className="topic-desc">{topic.description}</span>
         <span className="topic-count">
-          {ready === 0 ? 'Coming soon' : ready === all.length ? plural(all.length) : `${ready} of ${plural(all.length)}`}
+          {total} chapter{total === 1 ? '' : 's'}
+          {done > 0 && (done === total ? ' · all read ✓' : ` · ${done} read`)}
         </span>
       </button>
     </li>
   )
 }
 
-function Topic({ branch, onView }: { branch: Branch; onView: (v: LibraryView) => void }) {
+function Topic({ topic, library, onView }: { topic: LibraryTopic; library: LibraryState; onView: (v: LibraryView) => void }) {
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topics' })}>
         ← Library
       </button>
-      <h1>{branch.name}</h1>
-      <p className="skills-intro">{branch.description}</p>
+      <h1>{topic.name}</h1>
+      <p className="skills-intro">{topic.description}</p>
       <ol className="chapter-list is-numbered">
-        {nodesIn(branch.id).map((n) => (
-          <ChapterLink key={n.id} node={n} onOpen={() => onView({ kind: 'chapter', nodeId: n.id })} />
+        {topic.entries.map((e) => (
+          <ChapterLink key={e.id} entry={e} read={library.read.includes(e.id)} onOpen={() => onView({ kind: 'chapter', id: e.id })} />
         ))}
       </ol>
     </main>
@@ -140,33 +174,50 @@ function Topic({ branch, onView }: { branch: Branch; onView: (v: LibraryView) =>
 }
 
 function Chapter({
-  node,
-  chapter,
+  entry,
+  library,
+  onToggle,
   onView,
   onRead,
 }: {
-  node: SkillNode
-  chapter: LibraryChapter
+  entry: LibraryEntry
+  library: LibraryState
+  onToggle: Toggle
   onView: (v: LibraryView) => void
   onRead: (nodeId: string) => void
 }) {
-  const branch = branchById(node.branch)
-  const siblings = nodesIn(branch.id)
-  const index = siblings.findIndex((n) => n.id === node.id)
-  const prev = siblings.slice(0, index).reverse().find((n) => chapters[n.id])
-  const next = siblings.slice(index + 1).find((n) => chapters[n.id])
+  const topic = topicById.get(entry.topicId)!
+  const index = topic.entries.findIndex((e) => e.id === entry.id)
+  const prev = topic.entries[index - 1]
+  const next = topic.entries[index + 1]
+  const isRead = library.read.includes(entry.id)
+  const isBookmarked = library.bookmarks.includes(entry.id)
+  const chapter = entry.body
 
   return (
     <main className="library chapter">
-      <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topic', branch: branch.id })}>
-        ← {branch.name}
+      <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topic', topicId: topic.id })}>
+        ← {topic.name}
       </button>
-      <p className="lesson-node">
-        {branch.name} · Chapter {index + 1}
-      </p>
-      <h1>
-        <RichText text={node.title} />
-      </h1>
+      <div className="chapter-head">
+        <div>
+          <p className="lesson-node">
+            {topic.name} · Chapter {index + 1}
+            {isRead && <span className="read-badge">✓ Read</span>}
+          </p>
+          <h1>
+            <RichText text={entry.title} />
+          </h1>
+        </div>
+        <button
+          type="button"
+          className={`bookmark-button${isBookmarked ? ' is-on' : ''}`}
+          aria-pressed={isBookmarked}
+          onClick={() => onToggle('bookmarks', entry.id)}
+        >
+          <span aria-hidden="true">{isBookmarked ? '★' : '☆'}</span> {isBookmarked ? 'Bookmarked' : 'Bookmark'}
+        </button>
+      </div>
 
       <section className="chapter-section">
         <h2>Overview</h2>
@@ -227,10 +278,19 @@ function Chapter({
         <p className="chapter-hint">Summarized in our own words; see the books for full treatment.</p>
       </section>
 
-      {lessons[node.id] && (
+      <button
+        type="button"
+        className={`${isRead ? 'secondary' : 'primary'} mark-read`}
+        aria-pressed={isRead}
+        onClick={() => onToggle('read', entry.id)}
+      >
+        {isRead ? '✓ Read · tap to undo' : 'Mark as read'}
+      </button>
+
+      {entry.nodeId && lessons[entry.nodeId] && (
         <p className="chapter-related">
-          Related skill in the tree: <strong>{node.title}</strong>.{' '}
-          <button type="button" className="link-button" onClick={() => onRead(node.id)}>
+          Related skill in the tree: <strong>{entry.title}</strong>.{' '}
+          <button type="button" className="link-button" onClick={() => onRead(entry.nodeId!)}>
             Read its lesson
           </button>
         </p>
@@ -238,14 +298,14 @@ function Chapter({
 
       <nav className="chapter-nav" aria-label="Chapters">
         {prev ? (
-          <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', nodeId: prev.id })}>
+          <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', id: prev.id })}>
             ← {prev.title}
           </button>
         ) : (
           <span />
         )}
         {next && (
-          <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', nodeId: next.id })}>
+          <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', id: next.id })}>
             {next.title} →
           </button>
         )}
@@ -256,15 +316,24 @@ function Chapter({
 
 export default function LibraryScreen({
   view,
+  library,
   onView,
+  onToggle,
   onRead,
 }: {
   view: LibraryView
+  library: LibraryState
   onView: (v: LibraryView) => void
+  onToggle: Toggle
   onRead: (nodeId: string) => void
 }) {
-  if (view.kind === 'chapter' && chapters[view.nodeId])
-    return <Chapter node={nodeById(view.nodeId)} chapter={chapters[view.nodeId]} onView={onView} onRead={onRead} />
-  if (view.kind === 'topic') return <Topic branch={branchById(view.branch)} onView={onView} />
-  return <Topics onView={onView} />
+  if (view.kind === 'chapter') {
+    const entry = entryById.get(view.id)
+    if (entry) return <Chapter entry={entry} library={library} onToggle={onToggle} onView={onView} onRead={onRead} />
+  }
+  if (view.kind === 'topic') {
+    const topic = topicById.get(view.topicId)
+    if (topic) return <Topic topic={topic} library={library} onView={onView} />
+  }
+  return <Topics library={library} onView={onView} />
 }

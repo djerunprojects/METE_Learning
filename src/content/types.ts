@@ -209,3 +209,18 @@ export interface LibraryChapter {
   /** Textbook chapters this summary is based on, e.g. "Callister & Rethwisch, ch. 9". */
   sources: string[]
 }
+
+/** A Library chapter that is not tied to a skill in the tree (topics "beyond the tree"). */
+export interface StandaloneChapter extends Omit<LibraryChapter, 'nodeId'> {
+  id: string
+  title: string
+  summary: string
+}
+
+/** A Library topic that is not a branch of the skill tree. */
+export interface ExtraTopic {
+  id: string
+  name: string
+  description: string
+  chapters: StandaloneChapter[]
+}

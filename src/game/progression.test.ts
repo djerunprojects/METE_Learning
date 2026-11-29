@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { nodes } from '../content'
 import { levelInfo, totalXpForLevel } from './levels'
-import { applyLesson, currentStreak, emptyProgress, parseProgress, RECENT_LIMIT } from './progress'
+import { applyLesson, currentStreak, emptyProgress, parseProgress, RECENT_LIMIT, toggleLibrary } from './progress'
 import { lessonOutcome } from './scoring'
 import { isUnlocked, nodeById, nodeStatus, requirements } from './unlock'
 
@@ -97,6 +97,22 @@ describe('progress', () => {
     const clean = parseProgress(messy)
     expect(clean.xp).toBe(0)
     expect(clean.ranks).toEqual({ diffusion: 2 })
+  })
+
+  it('toggles read and bookmarked Library chapters and keeps them through import', () => {
+    let p = toggleLibrary(emptyProgress(), 'read', 'diffusion')
+    p = toggleLibrary(p, 'bookmarks', 'xrd')
+    p = toggleLibrary(p, 'bookmarks', 'diffusion')
+    p = toggleLibrary(p, 'bookmarks', 'xrd')
+    expect(p.library).toEqual({ read: ['diffusion'], bookmarks: ['diffusion'] })
+    expect(parseProgress(JSON.stringify(p)).library).toEqual(p.library)
+    const messy = JSON.stringify({ ...p, library: { read: ['ok-id', 'ok-id', 5, 'Bad Id!'], bookmarks: 'x' } })
+    expect(parseProgress(messy).library).toEqual({ read: ['ok-id'], bookmarks: [] })
+  })
+
+  it('loads older saves without Library data', () => {
+    const { library: _, ...old } = emptyProgress()
+    expect(parseProgress(JSON.stringify(old)).library).toEqual({ read: [], bookmarks: [] })
   })
 
   it('rejects files that are not progress', () => {

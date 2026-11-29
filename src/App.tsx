@@ -3,7 +3,7 @@ import { lessons, nodes } from './content'
 import type { Question } from './content'
 import { buildLesson, buildReview } from './game/lesson'
 import { levelInfo } from './game/levels'
-import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress } from './game/progress'
+import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary } from './game/progress'
 import type { AnswerRecord, Progress } from './game/progress'
 import { lessonOutcome, XP_PER_CORRECT } from './game/scoring'
 import type { LessonOutcome } from './game/scoring'
@@ -200,7 +200,13 @@ function App() {
         />
       ) : tab === 'library' ? (
         <Suspense fallback={<main className="library"><p className="skills-intro">Opening the Library…</p></main>}>
-          <LibraryScreen view={libraryView} onView={openLibrary} onRead={read} />
+          <LibraryScreen
+            view={libraryView}
+            library={progress.library}
+            onView={openLibrary}
+            onToggle={(list, id) => updateProgress(toggleLibrary(progress, list, id))}
+            onRead={read}
+          />
         </Suspense>
       ) : (
         <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />

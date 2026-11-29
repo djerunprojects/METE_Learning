@@ -1825,13 +1825,9 @@ button {
   font-size: 0.92rem;
 }
 
-.topic-card.is-soon {
-  background: var(--surface-2);
-  box-shadow: none;
-}
-
-.topic-card.is-soon .topic-count {
-  color: var(--muted);
+.topic-card.is-done .topic-count,
+.read-mark {
+  color: var(--good);
 }
 
 .topic-count {
@@ -1859,11 +1855,47 @@ button {
   color: var(--muted);
 }
 
-.chapter-link:disabled {
-  cursor: default;
-  box-shadow: none;
-  background: var(--surface-2);
-  opacity: 0.75;
+.chapter-link.is-read {
+  border-left: 4px solid var(--good);
+}
+
+.chapter-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.read-badge {
+  margin-left: 8px;
+  color: var(--good);
+}
+
+.bookmark-button {
+  flex: none;
+  margin-top: 4px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bookmark-button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.mark-read {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 24px auto 0;
 }
 
 .back-link {
@@ -1946,4 +1978,10 @@ button {
 
 .chapter-nav .secondary {
   max-width: 48%;
+}
+
+.mark-read.secondary {
+  color: var(--good);
+  border-color: var(--good);
+  background: var(--good-soft);
 }

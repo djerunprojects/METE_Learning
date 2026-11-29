@@ -14,6 +14,8 @@ export interface Progress {
   streak: { count: number; lastDay: string | null }
   /** Ids of questions answered wrong and not yet answered right since, oldest first. */
   mistakes: string[]
+  /** Library chapter ids the learner has marked as read, and bookmarked chapters (newest last). */
+  library: { read: string[]; bookmarks: string[] }
 }
 
 /** One answered question. */
@@ -34,6 +36,7 @@ export const emptyProgress = (): Progress => ({
   lastPlayed: {},
   streak: { count: 0, lastDay: null },
   mistakes: [],
+  library: { read: [], bookmarks: [] },
 })
 
 export const MISTAKE_LIMIT = 200
@@ -113,6 +116,13 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
   }
 }
 
+/** Adds or removes a Library chapter from the read list or the bookmarks. */
+export function toggleLibrary(p: Progress, list: keyof Progress['library'], chapterId: string): Progress {
+  const current = p.library[list]
+  const next = current.includes(chapterId) ? current.filter((id) => id !== chapterId) : [...current, chapterId]
+  return { ...p, library: { ...p.library, [list]: next } }
+}
+
 // ---------------------------------------------------------------------------
 // Saving, export and import
 // ---------------------------------------------------------------------------
@@ -154,8 +164,17 @@ export function parseProgress(json: string): Progress {
       -MISTAKE_LIMIT,
     )
   }
+  if (isObj(raw.library)) {
+    // Chapter ids are checked loosely here (the Library content is loaded separately); unknown ids are ignored.
+    const ids = (v: unknown) =>
+      Array.isArray(v) ? [...new Set(v.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT) : []
+    p.library = { read: ids(raw.library.read), bookmarks: ids(raw.library.bookmarks) }
+  }
   return p
 }
+
+const CHAPTER_ID = /^[a-z0-9-]{1,60}$/
+const LIBRARY_LIMIT = 500
 
 export function loadProgress(): Progress {
   try {
