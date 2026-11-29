@@ -96,6 +96,7 @@ export const glossary: Record<string, string> = {
   PEMFC: 'Proton-Exchange Membrane Fuel Cell',
   PV: 'Photovoltaic',
   LED: 'Light-Emitting Diode',
+  MOSFET: 'Metal–Oxide–Semiconductor Field-Effect Transistor',
   DC: 'Direct Current',
   AC: 'Alternating Current',
   MRI: 'Magnetic Resonance Imaging',
