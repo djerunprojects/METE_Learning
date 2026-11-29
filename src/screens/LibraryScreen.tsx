@@ -7,9 +7,17 @@ import { Formula } from '../ui/Formula'
 import { LessonText } from '../ui/LessonText'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
+import { materials } from '../content/library/materials'
+import type { MaterialEntry } from '../content/library/materials'
+import { MaterialDetail, MaterialsList } from './MaterialsView'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
-export type LibraryView = { kind: 'topics' } | { kind: 'topic'; topicId: string } | { kind: 'chapter'; id: string }
+export type LibraryView =
+  | { kind: 'topics' }
+  | { kind: 'topic'; topicId: string }
+  | { kind: 'chapter'; id: string }
+  | { kind: 'materials' }
+  | { kind: 'material'; id: string }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -34,6 +42,15 @@ function search(query: string): LibraryEntry[] {
     return words.reduce((s, w) => s + (title.includes(w) ? 4 : 0) + (terms.includes(w) ? 2 : 0), 0)
   }
   return libraryEntries.filter((e) => words.every((w) => searchText.get(e.id)!.includes(w))).sort((a, b) => score(b) - score(a))
+}
+
+function searchMaterials(query: string): MaterialEntry[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  if (!words.length) return []
+  return materials.filter((m) => {
+    const text = [m.name, m.group, m.composition, ...m.uses].join(' ').toLowerCase()
+    return words.every((w) => text.includes(w))
+  })
 }
 
 function ChapterLink({
@@ -71,6 +88,7 @@ function ChapterLink({
 function Topics({ library, onView }: { library: LibraryState; onView: (v: LibraryView) => void }) {
   const [query, setQuery] = useState('')
   const results = search(query)
+  const materialResults = searchMaterials(query)
   const read = new Set(library.read)
   const readCount = libraryEntries.filter((e) => read.has(e.id)).length
   const bookmarks = [...library.bookmarks].reverse().flatMap((id) => entryById.get(id) ?? [])
@@ -104,9 +122,37 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
               <ChapterLink key={e.id} entry={e} read={read.has(e.id)} showTopic onOpen={() => open(e)} />
             ))}
           </ul>
+          {materialResults.length > 0 && (
+            <>
+              <h2 className="section-title library-layer">
+                {materialResults.length} material{materialResults.length === 1 ? '' : 's'} found
+              </h2>
+              <ul className="chapter-list">
+                {materialResults.map((m) => (
+                  <li key={m.id}>
+                    <button type="button" className="chapter-link" onClick={() => onView({ kind: 'material', id: m.id })}>
+                      <span className="lesson-branch">{m.group}</span>
+                      <span className="chapter-link-title">
+                        <RichText text={m.name} />
+                      </span>
+                      <span className="chapter-link-summary">{m.condition}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
       ) : (
         <>
+          <button type="button" className="topic-card encyclopedia-card" onClick={() => onView({ kind: 'materials' })}>
+            <span className="topic-name">Materials encyclopedia</span>
+            <span className="topic-desc">
+              Typical properties, uses and selection notes for {materials.length} engineering materials. Filter by class and sort by any
+              property.
+            </span>
+            <span className="topic-count">Open →</span>
+          </button>
           {bookmarks.length > 0 && (
             <section className="library-layer" aria-labelledby="lib-bookmarks">
               <h2 id="lib-bookmarks" className="section-title">
@@ -327,6 +373,9 @@ export default function LibraryScreen({
   onToggle: Toggle
   onRead: (nodeId: string) => void
 }) {
+  if (view.kind === 'materials')
+    return <MaterialsList onOpen={(id) => onView({ kind: 'material', id })} onBack={() => onView({ kind: 'topics' })} />
+  if (view.kind === 'material') return <MaterialDetail id={view.id} onBack={() => onView({ kind: 'materials' })} />
   if (view.kind === 'chapter') {
     const entry = entryById.get(view.id)
     if (entry) return <Chapter entry={entry} library={library} onToggle={onToggle} onView={onView} onRead={onRead} />

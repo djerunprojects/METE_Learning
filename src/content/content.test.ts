@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { branches, diagrams, findCapsTokens, formulas, glossary, lessonList, nodes, parseExpression, questions } from './index'
 import type { Question, SkillNode } from './types'
 import { chapterList, extraTopics, libraryEntries } from './library'
+import { FAMILY_NAMES, materials } from './library/materials'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -273,3 +274,28 @@ describe('library', () => {
     expect([...missing]).toEqual([])
   })
 })
+
+describe('materials encyclopedia', () => {
+  it('has unique ids and at least 40 materials', () => {
+    expect(new Set(materials.map((m) => m.id)).size).toBe(materials.length)
+    expect(materials.length).toBeGreaterThanOrEqual(40)
+  })
+
+  it('has valid families and positive property values', () => {
+    for (const m of materials) {
+      expect(Object.keys(FAMILY_NAMES), m.id).toContain(m.family)
+      for (const v of [m.density, m.modulus, m.strength, m.conductivity]) expect(v, m.id).toBeGreaterThan(0)
+      for (const v of [m.yield, m.elongation, m.toughness]) if (v !== undefined) expect(v, m.id).toBeGreaterThan(0)
+      if (m.yield !== undefined && m.strengthKind === 'tensile') expect(m.yield, m.id).toBeLessThanOrEqual(m.strength)
+      expect(m.uses.length, m.id).toBeGreaterThanOrEqual(2)
+      expect(m.why.trim().length, m.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('defines every acronym used', () => {
+    const texts = materials.flatMap((m) => [m.name, m.group, m.composition, m.condition, m.why, ...m.uses])
+    const missing = new Set(texts.flatMap(findCapsTokens).filter((t) => !(t in glossary)))
+    expect([...missing]).toEqual([])
+  })
+})
+
