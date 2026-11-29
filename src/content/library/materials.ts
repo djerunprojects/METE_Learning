@@ -2,7 +2,19 @@
 // Values are representative of the stated condition. Sources: Callister & Rethwisch, Appendix B;
 // ASM Handbook data; Ashby, Materials Selection in Mechanical Design (data tables); producer data sheets.
 
-export type MaterialFamily = 'metal' | 'ceramic' | 'polymer' | 'composite'
+import { newMetals } from './materials-metals'
+
+export type MaterialFamily = 'metal' | 'ceramic' | 'polymer' | 'composite' | 'natural'
+
+/** 1–5 ratings. Judgment-based estimates; see RATING_SCALES. */
+export interface MaterialRatings {
+  /** How widely it is used, by tonnage and breadth of applications. */
+  usage: 1 | 2 | 3 | 4 | 5
+  /** Typical price band per kg. */
+  cost: 1 | 2 | 3 | 4 | 5
+  /** How hard it is to produce and process into parts. */
+  difficulty: 1 | 2 | 3 | 4 | 5
+}
 
 export interface MaterialEntry {
   id: string
@@ -38,6 +50,11 @@ export interface MaterialEntry {
   expansion: number
   uses: string[]
   why: string
+  ratings: MaterialRatings
+  /** Optional one-line comment on the ratings (cost drivers, production route). */
+  ratingNote?: string
+  /** "In the body" note; marks the material as biomedical. */
+  bio?: string
 }
 
 const steels: MaterialEntry[] = [
@@ -59,6 +76,8 @@ const steels: MaterialEntry[] = [
     expansion: 11.7,
     uses: ['Structural sections and plate', 'Shafts and pins', 'Carburized gears'],
     why: 'Cheap, easy to weld, form and machine, with good toughness; the default structural metal.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
+    ratingNote: 'Made in huge volumes by integrated or electric arc furnace routes, then hot rolled.',
   },
   {
     id: 'steel-1040',
@@ -78,6 +97,7 @@ const steels: MaterialEntry[] = [
     expansion: 11.3,
     uses: ['Crankshafts and axles', 'Bolts and couplings', 'Forged parts'],
     why: 'More carbon gives more strength and enough hardenability to quench and temper small sections.',
+    ratings: { usage: 4, cost: 1, difficulty: 2 },
   },
   {
     id: 'steel-4140',
@@ -97,6 +117,7 @@ const steels: MaterialEntry[] = [
     expansion: 12.3,
     uses: ['Gears and shafts', 'Bolts and studs', 'Tool holders and drill collars'],
     why: 'Cr and Mo give high hardenability, so thick sections can be quenched and tempered to high strength.',
+    ratings: { usage: 4, cost: 2, difficulty: 3 },
   },
   {
     id: 'steel-304',
@@ -116,6 +137,7 @@ const steels: MaterialEntry[] = [
     expansion: 17.2,
     uses: ['Kitchen equipment and sinks', 'Food and chemical process plant', 'Architectural trim'],
     why: 'A passive chromium oxide film gives good general corrosion resistance; FCC structure keeps it tough and formable.',
+    ratings: { usage: 5, cost: 2, difficulty: 2 },
   },
   {
     id: 'steel-316',
@@ -135,6 +157,8 @@ const steels: MaterialEntry[] = [
     expansion: 15.9,
     uses: ['Marine fittings', 'Pharmaceutical and chemical equipment', 'Temporary surgical implants'],
     why: 'Molybdenum improves resistance to pitting by chlorides; low carbon avoids sensitization during welding.',
+    ratings: { usage: 4, cost: 3, difficulty: 2 },
+    bio: 'Used for temporary devices such as fracture plates, screws and wires; less corrosion resistant in the body than titanium or CoCr, so rarely used for permanent implants.',
   },
   {
     id: 'steel-17-4ph',
@@ -154,6 +178,7 @@ const steels: MaterialEntry[] = [
     expansion: 10.8,
     uses: ['Aerospace fittings and shafts', 'Valve and pump parts', 'Metal 3D-printed parts'],
     why: 'Copper-rich precipitates in a martensitic matrix give high strength with stainless-level corrosion resistance.',
+    ratings: { usage: 3, cost: 3, difficulty: 3 },
   },
   {
     id: 'cast-iron-gray',
@@ -172,6 +197,7 @@ const steels: MaterialEntry[] = [
     expansion: 11.4,
     uses: ['Engine blocks', 'Brake discs and drums', 'Machine tool bases'],
     why: 'Graphite flakes make it easy to cast and machine and give excellent vibration damping, but it is brittle in tension.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'cast-iron-ductile',
@@ -191,6 +217,7 @@ const steels: MaterialEntry[] = [
     expansion: 11.2,
     uses: ['Water and sewer pipe', 'Crankshafts', 'Suspension parts and valve bodies'],
     why: 'Magnesium turns graphite into spheres, so the iron is castable like gray iron but much tougher and more ductile.',
+    ratings: { usage: 4, cost: 1, difficulty: 2 },
   },
 ]
 
@@ -213,6 +240,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 23.6,
     uses: ['Foil and packaging', 'Heat exchanger fins', 'Chemical equipment'],
     why: 'Commercially pure aluminum: very formable, highly conductive and corrosion resistant, but weak.',
+    ratings: { usage: 4, cost: 2, difficulty: 1 },
   },
   {
     id: 'al-2024',
@@ -232,6 +260,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 22.9,
     uses: ['Aircraft fuselage skins', 'Lower wing skins', 'Truck wheels and rivets'],
     why: 'Good fatigue resistance and damage tolerance for tension-loaded airframe parts; often clad for corrosion protection.',
+    ratings: { usage: 3, cost: 3, difficulty: 3 },
   },
   {
     id: 'al-6061',
@@ -251,6 +280,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 23.6,
     uses: ['Extruded frames and profiles', 'Bicycle frames', 'Marine and truck structures'],
     why: 'A versatile, weldable, corrosion-resistant heat-treatable alloy that extrudes well.',
+    ratings: { usage: 5, cost: 2, difficulty: 2 },
   },
   {
     id: 'al-7075',
@@ -270,6 +300,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 23.4,
     uses: ['Upper wing skins and spars', 'High-performance sporting goods', 'Molds and tooling plate'],
     why: 'One of the strongest aluminum alloys; overaged T7 tempers are used where stress corrosion cracking is a risk.',
+    ratings: { usage: 4, cost: 3, difficulty: 3 },
   },
   {
     id: 'al-a356',
@@ -289,6 +320,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 21.5,
     uses: ['Car wheels', 'Cylinder heads', 'Aircraft and pump castings'],
     why: 'Silicon makes it very fluid for casting complex shapes; magnesium allows age hardening.',
+    ratings: { usage: 4, cost: 2, difficulty: 2 },
   },
   {
     id: 'mg-az31',
@@ -308,6 +340,7 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 26,
     uses: ['Laptop and camera housings', 'Aerospace and automotive panels', 'Hand tools'],
     why: 'The lightest structural metal, but its HCP structure limits cold forming and it needs corrosion protection.',
+    ratings: { usage: 2, cost: 3, difficulty: 3 },
   },
   {
     id: 'ti-grade2',
@@ -327,6 +360,8 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 8.6,
     uses: ['Chemical process equipment', 'Heat exchanger tubes in seawater', 'Dental implants'],
     why: 'An outstanding passive film gives excellent corrosion resistance and biocompatibility.',
+    ratings: { usage: 2, cost: 4, difficulty: 3 },
+    bio: 'Dental implants and pacemaker cases: excellent corrosion resistance and osseointegration, but lower strength than Ti-6Al-4V.',
   },
   {
     id: 'ti-6al-4v',
@@ -347,6 +382,9 @@ const lightAlloys: MaterialEntry[] = [
     expansion: 8.6,
     uses: ['Jet engine fan blades and discs', 'Airframe fittings and landing gear', 'Hip and knee implants'],
     why: 'High specific strength, corrosion resistance and fatigue strength; the most widely used titanium alloy.',
+    ratings: { usage: 3, cost: 4, difficulty: 4 },
+    ratingNote: 'Titanium is costly because the Kroll process is a slow, energy-hungry batch process, and the alloy is hard to machine.',
+    bio: 'Stems of hip implants, bone plates and spinal devices; bone bonds to its oxide (osseointegration). It is stiffer than bone, which can cause stress shielding.',
   },
 ]
 
@@ -369,6 +407,8 @@ const otherMetals: MaterialEntry[] = [
     expansion: 13,
     uses: ['Gas turbine discs and shafts', 'Rocket engine parts', 'Fasteners for hot sections'],
     why: 'Nb-rich precipitates keep it strong up to about 650 °C, and it is weldable without strain-age cracking.',
+    ratings: { usage: 3, cost: 4, difficulty: 4 },
+    ratingNote: 'Needs vacuum melting and remelting to control cleanliness and segregation.',
   },
   {
     id: 'ni-200',
@@ -388,6 +428,7 @@ const otherMetals: MaterialEntry[] = [
     expansion: 13.3,
     uses: ['Caustic soda handling equipment', 'Battery connectors', 'Electronic parts'],
     why: 'Commercially pure nickel resists alkalis and many reducing chemicals and is ferromagnetic.',
+    ratings: { usage: 2, cost: 4, difficulty: 2 },
   },
   {
     id: 'cu-c11000',
@@ -407,6 +448,7 @@ const otherMetals: MaterialEntry[] = [
     expansion: 17,
     uses: ['Electrical wire and busbars', 'Roofing', 'Heat exchangers'],
     why: 'Second only to silver in electrical conductivity; ductile and easy to join.',
+    ratings: { usage: 5, cost: 3, difficulty: 1 },
   },
   {
     id: 'cu-brass',
@@ -426,6 +468,7 @@ const otherMetals: MaterialEntry[] = [
     expansion: 19.9,
     uses: ['Ammunition cases', 'Radiator cores and lamp fittings', 'Plumbing hardware'],
     why: 'Exceptional ductility for deep drawing, with an attractive color and good corrosion resistance.',
+    ratings: { usage: 4, cost: 3, difficulty: 1 },
   },
   {
     id: 'cu-beryllium',
@@ -445,6 +488,7 @@ const otherMetals: MaterialEntry[] = [
     expansion: 16.7,
     uses: ['Springs and electrical contacts', 'Non-sparking tools', 'Bearings and bushings'],
     why: 'Age hardening gives steel-like strength with good conductivity and no sparking.',
+    ratings: { usage: 2, cost: 4, difficulty: 3 },
   },
   {
     id: 'tungsten',
@@ -464,6 +508,8 @@ const otherMetals: MaterialEntry[] = [
     expansion: 4.5,
     uses: ['Lamp filaments and heating elements', 'Welding electrodes', 'Radiation shielding and counterweights'],
     why: 'The highest melting point of all metals, very dense and stiff; made by powder metallurgy and brittle at room temperature.',
+    ratings: { usage: 2, cost: 4, difficulty: 4 },
+    ratingNote: 'Too high-melting to cast, so it is made by powder metallurgy.',
   },
 ]
 
@@ -485,6 +531,8 @@ const ceramics: MaterialEntry[] = [
     expansion: 7.4,
     uses: ['Spark plug insulators and substrates', 'Cutting tool inserts and wear parts', 'Hip joint heads'],
     why: 'Hard, stiff, wear resistant and electrically insulating, at modest cost.',
+    ratings: { usage: 4, cost: 2, difficulty: 3 },
+    bio: 'Femoral heads and cups in hip replacements: very hard and wear resistant, so little wear debris; its brittleness is the main risk.',
   },
   {
     id: 'zirconia',
@@ -503,6 +551,9 @@ const ceramics: MaterialEntry[] = [
     expansion: 10.3,
     uses: ['Dental crowns', 'Knives and pump seals', 'Oxygen sensors and fuel cell electrolytes'],
     why: 'Transformation toughening makes it the toughest common oxide ceramic; its low conductivity suits thermal barriers.',
+    ratings: { usage: 3, cost: 4, difficulty: 4 },
+    ratingNote: 'Needs fine, pure powders and careful sintering to keep the tough tetragonal phase.',
+    bio: 'Dental crowns and femoral heads; tougher than alumina, but can slowly degrade in body fluids (low-temperature aging).',
   },
   {
     id: 'silicon-carbide',
@@ -522,6 +573,7 @@ const ceramics: MaterialEntry[] = [
     expansion: 4.1,
     uses: ['Abrasives and grinding wheels', 'Mechanical seals and armor', 'Power electronics and kiln furniture'],
     why: 'Very hard, stiff and thermally conductive, with low expansion, so it resists thermal shock. Decomposes rather than melts.',
+    ratings: { usage: 3, cost: 3, difficulty: 4 },
   },
   {
     id: 'silicon-nitride',
@@ -541,6 +593,8 @@ const ceramics: MaterialEntry[] = [
     expansion: 3.1,
     uses: ['Rolling bearing balls', 'Turbocharger rotors', 'Cutting tools for cast iron'],
     why: 'Interlocking elongated grains give high strength and toughness for a ceramic, plus excellent thermal shock resistance. Decomposes rather than melts.',
+    ratings: { usage: 2, cost: 4, difficulty: 4 },
+    ratingNote: 'Needs sintering aids, hot pressing or gas-pressure sintering to densify.',
   },
   {
     id: 'wc-co',
@@ -558,11 +612,12 @@ const ceramics: MaterialEntry[] = [
     expansion: 5.5,
     uses: ['Cutting tool inserts', 'Drill bits and mining tools', 'Wear parts and dies'],
     why: 'Hard tungsten carbide particles bonded by tough cobalt: extremely hard yet tough enough for cutting.',
+    ratings: { usage: 3, cost: 4, difficulty: 4 },
   },
   {
     id: 'concrete',
     name: 'Concrete (normal strength)',
-    family: 'composite',
+    family: 'natural',
     group: 'Construction material',
     composition: 'Portland cement, sand, gravel, water',
     condition: '28 days cured',
@@ -575,6 +630,8 @@ const ceramics: MaterialEntry[] = [
     expansion: 12,
     uses: ['Buildings, bridges and dams', 'Foundations and pavements', 'Precast pipes and panels'],
     why: 'Cheap and moldable, strong in compression but about ten times weaker in tension, so it is reinforced with steel.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
+    ratingNote: 'The most used material on Earth by volume; cheap ingredients mixed on site.',
   },
   {
     id: 'glass-soda-lime',
@@ -593,6 +650,7 @@ const ceramics: MaterialEntry[] = [
     expansion: 9,
     uses: ['Windows', 'Bottles and jars', 'Light bulbs'],
     why: 'Cheap, transparent and easy to form; tempering puts the surface in compression to make it stronger.',
+    ratings: { usage: 5, cost: 1, difficulty: 2 },
   },
   {
     id: 'glass-borosilicate',
@@ -611,6 +669,7 @@ const ceramics: MaterialEntry[] = [
     expansion: 3.3,
     uses: ['Laboratory glassware', 'Ovenware', 'Sealed-beam lamps and telescope mirrors'],
     why: 'Low thermal expansion gives much better thermal shock resistance than soda-lime glass.',
+    ratings: { usage: 3, cost: 2, difficulty: 2 },
   },
   {
     id: 'glass-fused-silica',
@@ -629,6 +688,7 @@ const ceramics: MaterialEntry[] = [
     expansion: 0.5,
     uses: ['Optical fibers and lenses', 'Semiconductor furnace tubes', 'Crucibles'],
     why: 'Near-zero thermal expansion, high transparency into the ultraviolet and high use temperature.',
+    ratings: { usage: 3, cost: 3, difficulty: 3 },
   },
 ]
 
@@ -652,6 +712,7 @@ const polymers: MaterialEntry[] = [
     expansion: 120,
     uses: ['Milk bottles and fuel tanks', 'Water and gas pipe', 'Cutting boards'],
     why: 'Cheap, tough and chemically resistant; linear chains crystallize well, making it stiffer than LDPE.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'ldpe',
@@ -672,6 +733,7 @@ const polymers: MaterialEntry[] = [
     expansion: 180,
     uses: ['Plastic bags and film', 'Squeeze bottles', 'Cable insulation'],
     why: 'Branching lowers crystallinity, giving a soft, flexible, clear film material.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'pp',
@@ -692,6 +754,7 @@ const polymers: MaterialEntry[] = [
     expansion: 90,
     uses: ['Food containers and caps', 'Car bumpers and interior trim', 'Living hinges and ropes'],
     why: 'Low density, good fatigue resistance (living hinges) and chemical resistance at very low cost.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'pvc',
@@ -711,6 +774,7 @@ const polymers: MaterialEntry[] = [
     expansion: 75,
     uses: ['Pipes and gutters', 'Window frames', 'Cable insulation (when plasticized)'],
     why: 'Stiff, durable and flame resistant; plasticizers turn it into a flexible material.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'polystyrene',
@@ -729,6 +793,7 @@ const polymers: MaterialEntry[] = [
     expansion: 70,
     uses: ['Disposable cutlery and cases', 'Foam packaging and insulation', 'Lab ware'],
     why: 'Clear, stiff, cheap and easy to mold, but brittle; foamed, it is an excellent insulator.',
+    ratings: { usage: 4, cost: 1, difficulty: 1 },
   },
   {
     id: 'pmma',
@@ -748,6 +813,8 @@ const polymers: MaterialEntry[] = [
     expansion: 70,
     uses: ['Windows, signs and light guides', 'Lenses', 'Bone cement'],
     why: 'Excellent clarity and weather resistance; a lighter, more shatter-resistant alternative to glass.',
+    ratings: { usage: 3, cost: 2, difficulty: 1 },
+    bio: 'Bone cement that fixes joint replacements in place; it cures with heat release and does not bond to bone.',
   },
   {
     id: 'pet',
@@ -768,6 +835,7 @@ const polymers: MaterialEntry[] = [
     expansion: 117,
     uses: ['Drink bottles', 'Polyester fibers for clothing', 'Food packaging film'],
     why: 'Strong, clear and a good gas barrier when stretched; widely recycled.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
   {
     id: 'nylon-66',
@@ -788,6 +856,7 @@ const polymers: MaterialEntry[] = [
     expansion: 80,
     uses: ['Gears and bearings', 'Fibers, ropes and fabrics', 'Under-hood car parts'],
     why: 'Tough, wear resistant and strong; hydrogen bonds between chains raise its melting point. Absorbs water.',
+    ratings: { usage: 4, cost: 2, difficulty: 2 },
   },
   {
     id: 'polycarbonate',
@@ -807,6 +876,7 @@ const polymers: MaterialEntry[] = [
     expansion: 68,
     uses: ['Safety glasses and visors', 'Machine guards and glazing', 'Electronic housings'],
     why: 'Transparent and extremely impact resistant, with a high glass transition temperature.',
+    ratings: { usage: 4, cost: 2, difficulty: 2 },
   },
   {
     id: 'ptfe',
@@ -825,6 +895,7 @@ const polymers: MaterialEntry[] = [
     expansion: 125,
     uses: ['Non-stick coatings', 'Seals and low-friction bearings', 'Chemical-resistant linings'],
     why: 'Very low friction and almost complete chemical inertness; too viscous to melt-process, so it is sintered.',
+    ratings: { usage: 3, cost: 3, difficulty: 3 },
   },
   {
     id: 'peek',
@@ -845,6 +916,9 @@ const polymers: MaterialEntry[] = [
     expansion: 47,
     uses: ['Aerospace brackets and composite matrices', 'Spinal implants', 'Pump and valve parts'],
     why: 'Keeps its strength and chemical resistance to about 250 °C; biocompatible and radiolucent.',
+    ratings: { usage: 2, cost: 4, difficulty: 3 },
+    ratingNote: 'High processing temperatures (about 380 °C) and expensive monomers.',
+    bio: 'Spinal cages and trauma devices: stiffness closer to bone than metals and invisible on X-ray, so healing is easy to check.',
   },
   {
     id: 'epoxy',
@@ -863,6 +937,7 @@ const polymers: MaterialEntry[] = [
     expansion: 60,
     uses: ['Matrix for carbon and glass fiber composites', 'Structural adhesives', 'Coatings and electronic potting'],
     why: 'Bonds strongly to most surfaces, cures with little shrinkage, and resists heat and chemicals once crosslinked.',
+    ratings: { usage: 4, cost: 3, difficulty: 2 },
   },
   {
     id: 'natural-rubber',
@@ -881,6 +956,7 @@ const polymers: MaterialEntry[] = [
     expansion: 220,
     uses: ['Truck and aircraft tires', 'Anti-vibration mounts', 'Seals and gloves'],
     why: 'Huge reversible stretch and low heat build-up; crosslinks stop the chains from flowing.',
+    ratings: { usage: 4, cost: 2, difficulty: 2 },
   },
 ]
 
@@ -901,6 +977,8 @@ const composites: MaterialEntry[] = [
     expansion: -0.3,
     uses: ['Aircraft wings and fuselages', 'Racing car chassis and bicycle frames', 'Wind turbine spar caps'],
     why: 'Highest specific stiffness and strength of common structural materials; properties across the fibers are far lower.',
+    ratings: { usage: 3, cost: 4, difficulty: 4 },
+    ratingNote: 'Carbon fiber is made by slowly oxidizing and carbonizing precursor fibers; parts are often autoclave cured.',
   },
   {
     id: 'gfrp-ud',
@@ -918,6 +996,7 @@ const composites: MaterialEntry[] = [
     expansion: 6.6,
     uses: ['Boat hulls and wind turbine blades', 'Pipes and tanks', 'Circuit boards'],
     why: 'Strong and cheap with good impact resistance; not as stiff as CFRP.',
+    ratings: { usage: 4, cost: 2, difficulty: 3 },
   },
   {
     id: 'aramid-ud',
@@ -935,11 +1014,12 @@ const composites: MaterialEntry[] = [
     expansion: -4,
     uses: ['Ballistic protection', 'Pressure vessels', 'Sporting goods and helicopter blades'],
     why: 'Very tough and light, with excellent impact and cut resistance; weak in compression.',
+    ratings: { usage: 2, cost: 4, difficulty: 4 },
   },
   {
     id: 'wood-douglas-fir',
     name: 'Douglas fir (along the grain)',
-    family: 'composite',
+    family: 'natural',
     group: 'Natural material',
     composition: 'Cellulose fibers in lignin and hemicellulose',
     condition: '12% moisture, parallel to grain',
@@ -951,15 +1031,42 @@ const composites: MaterialEntry[] = [
     expansion: 3.8,
     uses: ['Building frames and beams', 'Plywood', 'Poles and bridges'],
     why: 'A natural fiber composite with excellent specific stiffness along the grain; renewable and cheap.',
+    ratings: { usage: 5, cost: 1, difficulty: 1 },
   },
 ]
 
 /** Every material in the encyclopedia. */
-export const materials: MaterialEntry[] = [...steels, ...lightAlloys, ...otherMetals, ...ceramics, ...polymers, ...composites]
+export const materials: MaterialEntry[] = [...steels, ...lightAlloys, ...otherMetals, ...newMetals, ...ceramics, ...polymers, ...composites]
 
 export const FAMILY_NAMES: Record<MaterialFamily, string> = {
   metal: 'Metals',
   ceramic: 'Ceramics & glasses',
   polymer: 'Polymers',
-  composite: 'Composites & others',
+  composite: 'Composites',
+  natural: 'Natural & construction',
+}
+
+export const RATING_NAMES: Record<keyof MaterialRatings, string> = {
+  usage: 'Industry usage',
+  cost: 'Production cost',
+  difficulty: 'Production difficulty',
+}
+
+/** What each rating level means. Index 0 is level 1. */
+export const RATING_SCALES: Record<keyof MaterialRatings, string[]> = {
+  usage: [
+    'Niche: specialist uses only',
+    'Limited: a few specialist industries',
+    'Common in one or two major industries',
+    'Widely used across many industries',
+    'Everywhere: millions of tonnes a year',
+  ],
+  cost: ['Under $1/kg', 'About $1–5/kg', 'About $5–20/kg', 'About $20–100/kg', 'Over $100/kg'],
+  difficulty: [
+    'Simple: standard casting, rolling or molding',
+    'Routine, with some process control',
+    'Needs controlled heat treatment, special melting or tooling',
+    'Demanding: vacuum processing, powder routes or tight control',
+    'Very hard: single crystals, vapor infiltration or multi-step consolidation',
+  ],
 }

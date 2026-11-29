@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { FAMILY_NAMES, materials } from '../content/library/materials'
-import type { MaterialEntry, MaterialFamily } from '../content/library/materials'
+import { FAMILY_NAMES, materials, RATING_NAMES, RATING_SCALES } from '../content/library/materials'
+import type { MaterialEntry, MaterialFamily, MaterialRatings } from '../content/library/materials'
 import { RichText } from '../ui/RichText'
 
 /** A sortable property: label, unit and how to read it from a material. */
@@ -29,17 +29,48 @@ const SORTS: SortKey[] = [
   { id: 'melting', label: 'Melting (or decomposition) point', unit: '°C', get: (m) => m.melting, desc: true },
   { id: 'conductivity', label: 'Thermal conductivity', unit: 'W/(m·K)', get: (m) => m.conductivity, desc: true },
   { id: 'expansion', label: 'Thermal expansion', unit: '10⁻⁶/°C', get: (m) => m.expansion, desc: false },
+  { id: 'usage', label: 'Industry usage', unit: '/ 5', get: (m) => m.ratings.usage, desc: true },
+  { id: 'cost', label: 'Production cost', unit: '/ 5', get: (m) => m.ratings.cost, desc: false },
+  { id: 'difficulty', label: 'Production difficulty', unit: '/ 5', get: (m) => m.ratings.difficulty, desc: false },
 ]
+
+const RATING_KEYS = Object.keys(RATING_NAMES) as (keyof MaterialRatings)[]
+const SHORT: Record<keyof MaterialRatings, string> = { usage: 'Usage', cost: 'Cost', difficulty: 'Difficulty' }
+
+/** Five dots, the first `value` filled. */
+function Dots({ value, label }: { value: number; label: string }) {
+  return (
+    <span className="rating-dots" role="img" aria-label={`${label}: ${value} of 5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={i <= value ? 'is-on' : ''} />
+      ))}
+    </span>
+  )
+}
+
+function RatingRow({ m }: { m: MaterialEntry }) {
+  return (
+    <span className="material-ratings">
+      {RATING_KEYS.map((k) => (
+        <span key={k} className="material-rating">
+          {SHORT[k]} <Dots value={m.ratings[k]} label={RATING_NAMES[k]} />
+        </span>
+      ))}
+    </span>
+  )
+}
+
+type Filter = MaterialFamily | 'all' | 'bio'
 
 const FAMILIES = Object.keys(FAMILY_NAMES) as MaterialFamily[]
 
 export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void; onBack: () => void }) {
-  const [family, setFamily] = useState<MaterialFamily | 'all'>('all')
+  const [family, setFamily] = useState<Filter>('all')
   const [sortId, setSortId] = useState('name')
   const sort = SORTS.find((s) => s.id === sortId)!
 
   const shown = materials
-    .filter((m) => family === 'all' || m.family === family)
+    .filter((m) => family === 'all' || (family === 'bio' ? Boolean(m.bio) : m.family === family))
     .sort((a, b) => {
       if (sort.id === 'name') return a.name.localeCompare(b.name)
       const va = sort.get(a)
@@ -56,12 +87,13 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
       </button>
       <h1>Materials encyclopedia</h1>
       <p className="skills-intro">
-        Typical room-temperature properties of {materials.length} common engineering materials. Real values vary with composition,
-        processing and direction, so use these for comparison, not design.
+        Typical room-temperature properties of {materials.length} engineering materials, with 1–5 ratings for industry usage,
+        production cost and production difficulty. Real values vary with composition, processing and direction, and ratings are
+        approximate estimates, so use these for comparison, not design.
       </p>
 
       <div className="segmented material-filter" role="radiogroup" aria-label="Material class">
-        {(['all', ...FAMILIES] as const).map((f) => (
+        {(['all', ...FAMILIES, 'bio'] as Filter[]).map((f) => (
           <button
             key={f}
             type="button"
@@ -70,7 +102,7 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
             className={family === f ? 'is-active' : ''}
             onClick={() => setFamily(f)}
           >
-            {f === 'all' ? 'All' : FAMILY_NAMES[f]}
+            {f === 'all' ? 'All' : f === 'bio' ? 'Biomedical' : FAMILY_NAMES[f]}
           </button>
         ))}
       </div>
@@ -112,7 +144,8 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
                     σ <b>{fmt(m.strength)}</b> MPa
                   </span>
                 </span>
-                {sort.id !== 'name' && !['density', 'modulus', 'strength'].includes(sort.id) && (
+                <RatingRow m={m} />
+                {sort.id !== 'name' && !['density', 'modulus', 'strength', 'usage', 'cost', 'difficulty'].includes(sort.id) && (
                   <span className="material-sorted">
                     {sort.label}: <b>{v === undefined ? 'n/a' : fmt(v)}</b> {v === undefined ? '' : sort.unit}
                   </span>
@@ -123,7 +156,7 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
         })}
       </ul>
       <p className="chapter-hint">
-        Sources: Callister & Rethwisch, Appendix B; ASM Handbook data; Ashby, Materials Selection in Mechanical Design; producer data
+        Shown: {shown.length}. Sources: Callister & Rethwisch, Appendix B; ASM Handbook data; Ashby, Materials Selection in Mechanical Design; producer data
         sheets.
       </p>
     </main>
@@ -180,6 +213,36 @@ export function MaterialDetail({ id, onBack }: { id: string; onBack: () => void 
         </table>
         <p className="chapter-hint">Room-temperature values for the stated condition. Real values vary with composition, processing and test direction.</p>
       </section>
+
+      <section className="chapter-section">
+        <h2>Ratings</h2>
+        <dl className="term-list">
+          {RATING_KEYS.map((k) => (
+            <div key={k} className="term rating-term">
+              <dt>
+                {RATING_NAMES[k]} <Dots value={m.ratings[k]} label={RATING_NAMES[k]} />{' '}
+                <span className="rating-score">{m.ratings[k]}/5</span>
+              </dt>
+              <dd>{RATING_SCALES[k][m.ratings[k] - 1]}</dd>
+            </div>
+          ))}
+        </dl>
+        {m.ratingNote && (
+          <p className="reader-text rating-note">
+            <RichText text={m.ratingNote} />
+          </p>
+        )}
+        <p className="chapter-hint">Approximate, judgment-based estimates; prices change with markets.</p>
+      </section>
+
+      {m.bio && (
+        <section className="chapter-section">
+          <h2>In the body</h2>
+          <p className="reader-text">
+            <RichText text={m.bio} />
+          </p>
+        </section>
+      )}
 
       <section className="chapter-section">
         <h2>Why it is chosen</h2>

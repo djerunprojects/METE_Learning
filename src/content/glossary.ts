@@ -22,6 +22,8 @@ export const glossary: Record<string, string> = {
   EBSD: 'Electron Backscatter Diffraction',
   NA: 'Numerical Aperture',
   AFM: 'Atomic Force Microscopy',
+  ELI: 'Extra-Low Interstitial (a purer grade of titanium alloy)',
+  CMSX: 'Cannon-Muskegon Single Crystal (a family of superalloy trade names)',
   ASTM: 'ASTM International (standards organization; formerly American Society for Testing and Materials)',
 
   // Properties and failure

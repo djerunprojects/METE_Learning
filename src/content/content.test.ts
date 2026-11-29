@@ -276,9 +276,9 @@ describe('library', () => {
 })
 
 describe('materials encyclopedia', () => {
-  it('has unique ids and at least 40 materials', () => {
+  it('has unique ids and at least 110 materials', () => {
     expect(new Set(materials.map((m) => m.id)).size).toBe(materials.length)
-    expect(materials.length).toBeGreaterThanOrEqual(40)
+    expect(materials.length).toBeGreaterThanOrEqual(110)
   })
 
   it('has valid families and positive property values', () => {
@@ -289,11 +289,12 @@ describe('materials encyclopedia', () => {
       if (m.yield !== undefined && m.strengthKind === 'tensile') expect(m.yield, m.id).toBeLessThanOrEqual(m.strength)
       expect(m.uses.length, m.id).toBeGreaterThanOrEqual(2)
       expect(m.why.trim().length, m.id).toBeGreaterThan(0)
+      for (const r of Object.values(m.ratings)) expect([1, 2, 3, 4, 5], m.id).toContain(r)
     }
   })
 
   it('defines every acronym used', () => {
-    const texts = materials.flatMap((m) => [m.name, m.group, m.composition, m.condition, m.why, ...m.uses])
+    const texts = materials.flatMap((m) => [m.name, m.group, m.composition, m.condition, m.why, m.ratingNote ?? '', m.bio ?? '', ...m.uses])
     const missing = new Set(texts.flatMap(findCapsTokens).filter((t) => !(t in glossary)))
     expect([...missing]).toEqual([])
   })

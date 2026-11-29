@@ -2102,3 +2102,54 @@ button {
   color: var(--muted);
   width: 50%;
 }
+
+.material-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.material-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rating-dots {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.rating-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.rating-dots span.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.rating-term dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-score {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.rating-note {
+  margin: 10px 0 4px;
+}
