@@ -95,6 +95,7 @@ export const glossary: Record<string, string> = {
   SOFC: 'Solid Oxide Fuel Cell',
   PEMFC: 'Proton-Exchange Membrane Fuel Cell',
   PV: 'Photovoltaic',
+  CIGS: 'Copper Indium Gallium Selenide (a thin-film solar cell absorber)',
   LED: 'Light-Emitting Diode',
   MOSFET: 'Metal–Oxide–Semiconductor Field-Effect Transistor',
   DC: 'Direct Current',

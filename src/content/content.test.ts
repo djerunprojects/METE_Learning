@@ -214,17 +214,14 @@ describe('lessons', () => {
 })
 
 describe('library', () => {
-  const branchOf = new Map(nodes.map((n) => [n.id, n.branch]))
-
   it('has one chapter per existing skill', () => {
     for (const c of chapterList) expect(nodeIds, c.nodeId).toContain(c.nodeId)
     expect(new Set(chapterList.map((c) => c.nodeId)).size).toBe(chapterList.length)
   })
 
-  it('covers every finished topic', () => {
+  it('gives every skill in the tree a chapter', () => {
     const have = new Set(chapterList.map((c) => c.nodeId))
-    const core = nodes.filter((n) => ['root', 'structure', 'thermo', 'kinetics', 'properties', 'characterization', 'physmet', 'extractive', 'processing', 'ceramics', 'polymers', 'composites', 'corrosion', 'functional'].includes(branchOf.get(n.id)!))
-    expect(core.filter((n) => !have.has(n.id)).map((n) => n.id)).toEqual([])
+    expect(nodes.filter((n) => !have.has(n.id)).map((n) => n.id)).toEqual([])
   })
 
   it('has an overview, 5–8 key ideas, terms and sources', () => {

@@ -6,6 +6,8 @@ import { extractiveChapters, physmetChapters } from './physmet-extractive'
 import { ceramicsChapters, processingChapters } from './processing-ceramics'
 import { compositesChapters, polymersChapters } from './polymers-composites'
 import { corrosionChapters, functionalChapters } from './corrosion-functional'
+import { aeroChapters, bioChapters } from './bio-aero'
+import { energyChapters, failureChapters, selectionChapters } from './energy-failure-selection'
 
 /** Every Library chapter. Add new chapter files here. */
 export const chapterList: LibraryChapter[] = [
@@ -23,6 +25,11 @@ export const chapterList: LibraryChapter[] = [
   ...compositesChapters,
   ...corrosionChapters,
   ...functionalChapters,
+  ...bioChapters,
+  ...aeroChapters,
+  ...energyChapters,
+  ...failureChapters,
+  ...selectionChapters,
 ]
 
 /** Library chapters by skill node id. */
