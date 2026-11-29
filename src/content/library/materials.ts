@@ -3,6 +3,7 @@
 // ASM Handbook data; Ashby, Materials Selection in Mechanical Design (data tables); producer data sheets.
 
 import { newMetals } from './materials-metals'
+import { newNonMetals } from './materials-nonmetals'
 
 export type MaterialFamily = 'metal' | 'ceramic' | 'polymer' | 'composite' | 'natural'
 
@@ -1036,7 +1037,7 @@ const composites: MaterialEntry[] = [
 ]
 
 /** Every material in the encyclopedia. */
-export const materials: MaterialEntry[] = [...steels, ...lightAlloys, ...otherMetals, ...newMetals, ...ceramics, ...polymers, ...composites]
+export const materials: MaterialEntry[] = [...steels, ...lightAlloys, ...otherMetals, ...newMetals, ...ceramics, ...polymers, ...newNonMetals, ...composites]
 
 export const FAMILY_NAMES: Record<MaterialFamily, string> = {
   metal: 'Metals',

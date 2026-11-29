@@ -276,9 +276,9 @@ describe('library', () => {
 })
 
 describe('materials encyclopedia', () => {
-  it('has unique ids and at least 110 materials', () => {
+  it('has unique ids and at least 170 materials', () => {
     expect(new Set(materials.map((m) => m.id)).size).toBe(materials.length)
-    expect(materials.length).toBeGreaterThanOrEqual(110)
+    expect(materials.length).toBeGreaterThanOrEqual(170)
   })
 
   it('has valid families and positive property values', () => {

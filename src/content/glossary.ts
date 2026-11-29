@@ -79,6 +79,9 @@ export const glossary: Record<string, string> = {
   PLA: 'Polylactic Acid',
   PGA: 'Polyglycolic Acid',
   HA: 'Hydroxyapatite',
+  ABS: 'Acrylonitrile Butadiene Styrene',
+  PEG: 'Polyethylene Glycol',
+  PZT: 'Lead Zirconate Titanate',
 
   // Aerospace and energy
   TBC: 'Thermal Barrier Coating',
