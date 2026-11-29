@@ -9,6 +9,7 @@ import { compositesChapters, polymersChapters } from './polymers-composites'
 import { corrosionChapters, functionalChapters } from './corrosion-functional'
 import { aeroChapters, bioChapters } from './bio-aero'
 import { energyChapters, failureChapters, selectionChapters } from './energy-failure-selection'
+import { computational, nanomaterials, tribology } from './extra'
 
 /** Every Library chapter. Add new chapter files here. */
 export const chapterList: LibraryChapter[] = [
@@ -34,7 +35,7 @@ export const chapterList: LibraryChapter[] = [
 ]
 
 /** Library topics that are not branches of the skill tree. Add new topics here. */
-export const extraTopics: ExtraTopic[] = []
+export const extraTopics: ExtraTopic[] = [nanomaterials, tribology, computational]
 
 /** A chapter as the Library shows it, whether or not it belongs to a skill. */
 export interface LibraryEntry {

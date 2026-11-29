@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { branches, diagrams, findCapsTokens, formulas, glossary, lessonList, nodes, parseExpression, questions } from './index'
 import type { Question, SkillNode } from './types'
-import { chapterList } from './library'
+import { chapterList, extraTopics, libraryEntries } from './library'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -214,9 +214,12 @@ describe('lessons', () => {
 })
 
 describe('library', () => {
-  it('has one chapter per existing skill', () => {
+  const bodies = libraryEntries.map((e) => ({ id: e.id, ...e.body }))
+
+  it('has one chapter per existing skill, and unique chapter ids', () => {
     for (const c of chapterList) expect(nodeIds, c.nodeId).toContain(c.nodeId)
     expect(new Set(chapterList.map((c) => c.nodeId)).size).toBe(chapterList.length)
+    expect(new Set(libraryEntries.map((e) => e.id)).size).toBe(libraryEntries.length)
   })
 
   it('gives every skill in the tree a chapter', () => {
@@ -224,33 +227,49 @@ describe('library', () => {
     expect(nodes.filter((n) => !have.has(n.id)).map((n) => n.id)).toEqual([])
   })
 
+  it('has extra topics with unique ids, at least 3 chapters, titles and summaries', () => {
+    const topicIds = [...branchIds, ...extraTopics.map((t) => t.id)]
+    expect(new Set(topicIds).size).toBe(topicIds.length)
+    for (const t of extraTopics) {
+      expect(t.chapters.length, t.id).toBeGreaterThanOrEqual(3)
+      for (const c of t.chapters) {
+        expect(c.title.trim().length, c.id).toBeGreaterThan(0)
+        expect(c.summary.trim().length, c.id).toBeGreaterThan(0)
+        expect(c.id, c.id).toMatch(/^[a-z0-9-]+$/)
+      }
+    }
+  })
+
   it('has an overview, 5–8 key ideas, terms and sources', () => {
-    for (const c of chapterList) {
-      expect(c.overview.length, c.nodeId).toBeGreaterThanOrEqual(1)
-      expect(c.keyIdeas.length, c.nodeId).toBeGreaterThanOrEqual(5)
-      expect(c.keyIdeas.length, c.nodeId).toBeLessThanOrEqual(8)
-      expect(c.terms.length, c.nodeId).toBeGreaterThanOrEqual(4)
-      expect(c.sources.length, c.nodeId).toBeGreaterThanOrEqual(1)
-      for (const t of c.terms) expect(t.definition.trim().length, `${c.nodeId}: ${t.term}`).toBeGreaterThan(0)
+    for (const c of bodies) {
+      expect(c.overview.length, c.id).toBeGreaterThanOrEqual(1)
+      expect(c.keyIdeas.length, c.id).toBeGreaterThanOrEqual(5)
+      expect(c.keyIdeas.length, c.id).toBeLessThanOrEqual(8)
+      expect(c.terms.length, c.id).toBeGreaterThanOrEqual(4)
+      expect(c.sources.length, c.id).toBeGreaterThanOrEqual(1)
+      for (const t of c.terms) expect(t.definition.trim().length, `${c.id}: ${t.term}`).toBeGreaterThan(0)
     }
   })
 
   it('references existing formulas and diagrams', () => {
-    for (const c of chapterList) {
-      for (const f of c.equations) expect(Object.keys(formulas), c.nodeId).toContain(f)
-      if (c.diagram) expect(Object.keys(diagrams), c.nodeId).toContain(c.diagram)
+    for (const c of bodies) {
+      for (const f of c.equations) expect(Object.keys(formulas), c.id).toContain(f)
+      if (c.diagram) expect(Object.keys(diagrams), c.id).toContain(c.diagram)
     }
   })
 
   it('has balanced **bold** markers', () => {
-    for (const c of chapterList)
-      for (const p of [...c.overview, ...c.keyIdeas]) expect((p.match(/\*\*/g) ?? []).length % 2, `${c.nodeId}: ${p}`).toBe(0)
+    for (const c of bodies)
+      for (const p of [...c.overview, ...c.keyIdeas]) expect((p.match(/\*\*/g) ?? []).length % 2, `${c.id}: ${p}`).toBe(0)
   })
 
   it('defines every acronym used', () => {
-    const texts = chapterList.flatMap((c) => [...c.overview, ...c.keyIdeas, ...c.terms.flatMap((t) => [t.term, t.definition])])
+    const texts = [
+      ...extraTopics.flatMap((t) => [t.name, t.description]),
+      ...libraryEntries.flatMap((e) => [e.title, e.summary]),
+      ...bodies.flatMap((c) => [...c.overview, ...c.keyIdeas, ...c.terms.flatMap((t) => [t.term, t.definition])]),
+    ]
     const missing = new Set(texts.map((t) => t.replace(/\*\*/g, '')).flatMap(findCapsTokens).filter((t) => !(t in glossary)))
     expect([...missing]).toEqual([])
   })
 })
-

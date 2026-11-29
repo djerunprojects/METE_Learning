@@ -102,6 +102,14 @@ export const glossary: Record<string, string> = {
   AC: 'Alternating Current',
   MRI: 'Magnetic Resonance Imaging',
   SHE: 'Standard Hydrogen Electrode',
+
+  // Nanomaterials and computational materials
+  CNT: 'Carbon Nanotube',
+  DFT: 'Density Functional Theory',
+  MD: 'Molecular Dynamics',
+  FEM: 'Finite Element Method',
+  ICME: 'Integrated Computational Materials Engineering',
+  CALPHAD: 'Calculation of Phase Diagrams',
 }
 
 export interface TextSegment {
