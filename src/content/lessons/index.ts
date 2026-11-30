@@ -18,6 +18,7 @@ import { aeroLessons } from './aero'
 import { energyLessons } from './energy'
 import { failureLessons } from './failure'
 import { selectionLessons } from './selection'
+import { newSkillLessons } from './new-skills'
 
 const all: SkillLesson[] = [
   ...foundationsLessons,
@@ -39,6 +40,7 @@ const all: SkillLesson[] = [
   ...energyLessons,
   ...failureLessons,
   ...selectionLessons,
+  ...newSkillLessons,
 ]
 
 /** Lessons by skill node id. Add new lesson files above. */

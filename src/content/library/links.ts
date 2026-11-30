@@ -118,4 +118,17 @@ export const chapterMaterials: Record<string, string[]> = {
   'atomistic-simulation': ['silicon', 'hea-cantor', 'cu-c11000'],
   'microstructure-modeling': ['al-a356', 'ni-cmsx4', 'ti-6al-4v'],
   'materials-informatics': ['hea-cantor', 'steel-dp600', 'ni-cmsx4'],
+
+  // Skills added in version 1.7
+  'processing-structure-properties': ['steel-1080', 'steel-4140', 'al-6061', 'cu-c11000'],
+  'materials-data-units': ['steel-1020', 'al-6061', 'hdpe', 'alumina', 'cfrp-ud'],
+  'solid-solutions-mixing': ['cu-brass', 'cu-c11000', 'al-3003', 'ni-cmsx4'],
+  'ellingham-diagrams': ['alumina', 'cu-c11000', 'ti-grade2', 'mg-az31'],
+  'recovery-recrystallization': ['cu-c11000', 'al-1100', 'al-3003', 'steel-1020'],
+  'martensitic-transformations': ['steel-1080', 'steel-4140', 'nitinol', 'zirconia', 'steel-52100'],
+  'spectroscopy': ['steel-304', 'cu-brass', 'al-6061', 'silicon'],
+  'thermal-analysis': ['epoxy', 'peek', 'nylon-66', 'polycarbonate', 'hdpe'],
+  'nondestructive-testing': ['steel-a36', 'al-2024', 'cfrp-ud', 'ti-6al-4v'],
+  'wear-tribology': ['steel-52100', 'wc-co', 'uhmwpe', 'ptfe', 'steel-d2'],
+  'process-selection': ['zn-zamak3', 'al-a356', 'abs', 'ti-6al-4v', 'steel-4140'],
 }

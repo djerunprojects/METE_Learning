@@ -129,6 +129,13 @@ export const glossary: Record<string, string> = {
   DMA: 'Dynamic Mechanical Analysis',
   TMA: 'Thermomechanical Analysis',
   CT: 'Computed Tomography',
+
+  // Spectroscopy
+  XRF: 'X-ray Fluorescence',
+  XPS: 'X-ray Photoelectron Spectroscopy',
+  WDS: 'Wavelength-Dispersive X-ray Spectroscopy',
+  OES: 'Optical Emission Spectroscopy',
+  SI: 'International System of Units',
 }
 
 export interface TextSegment {

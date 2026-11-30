@@ -10,6 +10,7 @@ import { corrosionChapters, functionalChapters } from './corrosion-functional'
 import { aeroChapters, bioChapters } from './bio-aero'
 import { energyChapters, failureChapters, selectionChapters } from './energy-failure-selection'
 import { computational, nanomaterials, tribology } from './extra'
+import { newSkillChapters } from './new-skills'
 
 /** Every Library chapter. Add new chapter files here. */
 export const chapterList: LibraryChapter[] = [
@@ -32,6 +33,7 @@ export const chapterList: LibraryChapter[] = [
   ...energyChapters,
   ...failureChapters,
   ...selectionChapters,
+  ...newSkillChapters,
 ]
 
 /** Library topics that are not branches of the skill tree. Add new topics here. */

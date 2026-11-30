@@ -67,6 +67,8 @@ export const nodes: SkillNode[] = [
   // ---- Root ----
   ...chain('root', undefined, [
     { id: ROOT, title: 'Classes of Materials', summary: 'Metals, ceramics, polymers and composites — and what sets them apart.' },
+    { id: 'processing-structure-properties', title: 'Processing–Structure–Properties', summary: 'How making a material sets its structure, and structure sets its properties.' },
+    { id: 'materials-data-units', title: 'Materials Data & Units', summary: 'Reading property data sheets, units, typical values and scatter.' },
   ]),
 
   // ---- Layer 1: Core ----
@@ -80,11 +82,15 @@ export const nodes: SkillNode[] = [
     { id: 'gibbs-energy', title: 'Gibbs Energy & Equilibrium', summary: 'G = H − T·S and why systems move toward lower free energy.' },
     { id: 'phase-diagrams', title: 'Phase Diagrams', summary: 'Binary diagrams, phase fields, tie lines and the lever rule.' },
     { id: 'fe-c-diagram', title: 'The Fe–C Diagram', summary: 'Ferrite, austenite, cementite, pearlite and the eutectoid.' },
+    { id: 'solid-solutions-mixing', title: 'Solid Solutions & Mixing', summary: 'Hume-Rothery rules, mixing energy, miscibility gaps and ordering.' },
+    { id: 'ellingham-diagrams', title: 'Ellingham Diagrams', summary: 'Oxide stability against temperature and which metals reduce which oxides.' },
   ]),
   ...chain('kinetics', fromRoot, [
     { id: 'diffusion', title: 'Diffusion', summary: "Fick's laws, diffusion mechanisms and temperature dependence." },
     { id: 'nucleation-growth', title: 'Nucleation & Growth', summary: 'Homogeneous vs heterogeneous nucleation, undercooling and growth.', also: ['phase-diagrams'] },
     { id: 'ttt-cct', title: 'TTT & CCT Diagrams', summary: 'Transformation timing in steels: pearlite, bainite and martensite.', also: ['fe-c-diagram'] },
+    { id: 'recovery-recrystallization', title: 'Recovery, Recrystallization & Grain Growth', summary: 'What happens when cold-worked metal is annealed.', also: ['defects-dislocations'] },
+    { id: 'martensitic-transformations', title: 'Martensitic Transformations', summary: 'Diffusionless shear transformations in steels, shape-memory alloys and ceramics.' },
   ]),
   ...chain('properties', fromRoot, [
     { id: 'stress-strain', title: 'Stress, Strain & Elasticity', summary: "Engineering stress and strain, Hooke's law and elastic modulus." },
@@ -96,6 +102,8 @@ export const nodes: SkillNode[] = [
     { id: 'microscopy', title: 'Optical & Electron Microscopy', summary: 'Light microscopy, SEM and what each can reveal.' },
     { id: 'xrd', title: 'X-ray Diffraction', summary: "Bragg's law and identifying crystal structures and phases.", also: ['crystal-structures'] },
     { id: 'mechanical-testing', title: 'Mechanical Testing', summary: 'Tensile, hardness and impact tests and what they measure.', also: ['stress-strain'] },
+    { id: 'spectroscopy', title: 'Spectroscopy (EDS, XRF, XPS)', summary: 'Finding out which elements are present, and where, from emitted X-rays and electrons.' },
+    { id: 'thermal-analysis', title: 'Thermal Analysis (DSC, TGA, DMA)', summary: 'Measuring transitions, reactions and stiffness as temperature changes.' },
   ]),
 
   // ---- Layer 2: Disciplines ----
@@ -174,6 +182,8 @@ export const nodes: SkillNode[] = [
     { id: 'fractography', title: 'Fractography', summary: 'Reading fracture surfaces: dimples, cleavage and beach marks.' },
     { id: 'root-cause-analysis', title: 'Root Cause Analysis', summary: 'A systematic method to find why a part failed.', also: ['fatigue-creep', 'forms-of-corrosion'] },
     { id: 'failure-case-studies', title: 'Failure Case Studies', summary: 'Famous real-world failures and their lessons.' },
+    { id: 'nondestructive-testing', title: 'Nondestructive Testing', summary: 'Finding flaws without damage: ultrasound, radiography, eddy currents and more.' },
+    { id: 'wear-tribology', title: 'Wear & Tribology', summary: 'Friction, wear mechanisms and how surfaces are protected.' },
   ]),
   ...chain(
     'selection',
@@ -188,6 +198,7 @@ export const nodes: SkillNode[] = [
       { id: 'ashby-charts', title: 'Ashby Charts', summary: 'Property maps and performance indices (concept only).' },
       { id: 'selection-tradeoffs', title: 'Selection Trade-offs', summary: 'Balancing performance, cost, processing and availability.' },
       { id: 'sustainability-recycling', title: 'Sustainability & Recycling', summary: 'Embodied energy, life-cycle thinking and recyclability.' },
+      { id: 'process-selection', title: 'Process Selection', summary: 'Matching shape, size, tolerance and volume to the right manufacturing process.' },
     ],
   ),
 ]
