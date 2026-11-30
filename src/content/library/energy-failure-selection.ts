@@ -126,6 +126,7 @@ export const failureChapters: LibraryChapter[] = [
       '**Intergranular** surfaces suggest embrittlement, hydrogen, SCC or creep. **Corrosion products** on the surface show what happened in service.',
     ],
     equations: ['stress-intensity'],
+    diagram: 'fatigue_surface',
     terms: [
       { term: 'Fracture origin', definition: 'The point where a crack started.' },
       { term: 'Dimples', definition: 'Cup-shaped hollows from void growth and coalescence in ductile fracture.' },

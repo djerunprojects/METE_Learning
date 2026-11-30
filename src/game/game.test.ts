@@ -7,6 +7,14 @@ import { lessonOutcome, PERFECT_BONUS, XP_PER_CORRECT } from './scoring'
 const byType = <T extends Question['type']>(t: T) => questions.find((q) => q.type === t) as Extract<Question, { type: T }>
 
 describe('grade', () => {
+  it('grades put-in-order questions only when every step is in place', () => {
+    const q: Question = { id: 'o', nodeId: 'x', type: 'ordering', prompt: '', explanation: '', items: ['a', 'b', 'c'] }
+    expect(grade(q, { kind: 'order', order: [0, 1, 2] })).toBe(true)
+    expect(grade(q, { kind: 'order', order: [1, 0, 2] })).toBe(false)
+    expect(grade(q, { kind: 'order', order: [0, 1] })).toBe(false)
+    expect(grade(q, { kind: 'single', index: 0 })).toBe(false)
+  })
+
   it('grades multiple choice', () => {
     const q = byType('multiple_choice')
     expect(grade(q, { kind: 'single', index: q.answer })).toBe(true)

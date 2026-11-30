@@ -9,10 +9,12 @@ export interface RegionDiagramProps {
   onSelect: (id: string) => void
   checked: boolean
   answer: string
+  /** Read-only chart: no letters, no clicking, no legend. */
+  chart?: boolean
 }
 
 /** A diagram with clickable regions labelled A, B, C…; region names are revealed after checking. */
-export function RegionDiagram({ diagram, selected, onSelect, checked, answer }: RegionDiagramProps) {
+export function RegionDiagram({ diagram, selected, onSelect, checked, answer, chart = false }: RegionDiagramProps) {
   const def = diagrams[diagram]
   const art = diagramArt[diagram]
   const letter = (id: string) => String.fromCharCode(65 + def.regions.findIndex((r) => r.id === id))
@@ -26,19 +28,19 @@ export function RegionDiagram({ diagram, selected, onSelect, checked, answer }: 
   }
 
   return (
-    <figure className={`diagram${art.outlined ? ' is-outlined' : ''}`}>
-      <svg viewBox={art.viewBox} role="radiogroup" aria-label={def.title}>
+    <figure className={`diagram${art.outlined ? ' is-outlined' : ''}${chart ? ' is-chart' : ''}`}>
+      <svg viewBox={art.viewBox} role={chart ? 'img' : 'radiogroup'} aria-label={def.title}>
         {art.regions.map((r) => (
           <path
             key={r.id}
             d={r.d}
             className={`region-shape ${state(r.id)}`}
-            onClick={() => !checked && onSelect(r.id)}
+            onClick={() => !checked && !chart && onSelect(r.id)}
             aria-hidden="true"
           />
         ))}
         <g className="diagram-overlay">{art.overlay}</g>
-        {art.regions.map((r) => (
+        {!chart && art.regions.map((r) => (
           <g
             key={r.id}
             className={`region-label ${state(r.id)}`}
@@ -62,7 +64,7 @@ export function RegionDiagram({ diagram, selected, onSelect, checked, answer }: 
         ))}
       </svg>
       <figcaption className="diagram-title">{def.title}</figcaption>
-      {checked && (
+      {checked && !chart && (
         <div className="diagram-legend">
           {def.regions.map((r) => (
             <span key={r.id} className={r.id === answer ? 'is-answer' : ''}>

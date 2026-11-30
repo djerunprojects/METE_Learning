@@ -189,4 +189,54 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'alpha_theta', label: 'α + θ (CuAl₂)' },
     ],
   },
+  casting_section: {
+    id: 'casting_section',
+    title: 'Sketch: section through a solidified casting (etched)',
+    regions: [
+      { id: 'chill', label: 'Chill zone: fine grains at the mold wall' },
+      { id: 'columnar', label: 'Columnar grains growing toward the center' },
+      { id: 'equiaxed', label: 'Central equiaxed grains' },
+      { id: 'shrinkage', label: 'Shrinkage cavity (pipe) where the last liquid froze' },
+      { id: 'gas_pores', label: 'Gas porosity: small round pores' },
+    ],
+  },
+  weld_section: {
+    id: 'weld_section',
+    title: 'Sketch: cross-section of a butt weld between two steel plates (etched)',
+    regions: [
+      { id: 'base_metal', label: 'Unaffected base metal' },
+      { id: 'haz', label: 'Heat-affected zone (HAZ)' },
+      { id: 'fusion_zone', label: 'Fusion zone (weld metal)' },
+      { id: 'toe_crack', label: 'Crack at the weld toe' },
+    ],
+  },
+  fatigue_surface: {
+    id: 'fatigue_surface',
+    title: 'Sketch: fatigue fracture surface of a round shaft',
+    regions: [
+      { id: 'origin', label: 'Fatigue origin (at a surface stress concentration)' },
+      { id: 'beach_marks', label: 'Smooth fatigue zone with beach marks' },
+      { id: 'final_overload', label: 'Rough final overload (fast fracture) zone' },
+    ],
+  },
+  steel_micrograph: {
+    id: 'steel_micrograph',
+    title: 'Sketch: micrograph of an etched hypoeutectoid steel',
+    regions: [
+      { id: 'ferrite', label: 'Ferrite grain (light)' },
+      { id: 'pearlite', label: 'Pearlite colony (striped ferrite + cementite)' },
+      { id: 'inclusion', label: 'Elongated non-metallic inclusion (manganese sulfide stringer)' },
+      { id: 'crack', label: 'Intergranular crack along a grain boundary' },
+    ],
+  },
+  charpy_dbtt: {
+    id: 'charpy_dbtt',
+    title: 'Charpy impact energy against temperature: BCC steel (solid) and FCC metal (dashed)',
+    regions: [
+      { id: 'lower_shelf', label: 'Lower shelf: brittle cleavage fracture' },
+      { id: 'transition', label: 'Ductile-to-brittle transition region' },
+      { id: 'upper_shelf', label: 'Upper shelf: ductile fracture' },
+    ],
+  },
 }
+

@@ -4,6 +4,7 @@ import { grade } from '../game/lesson'
 import type { Response } from '../game/lesson'
 import { Formula } from '../ui/Formula'
 import { QuestionView } from '../ui/QuestionView'
+import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 
 export function Lesson({
@@ -28,9 +29,9 @@ export function Lesson({
   const isCorrect = checked && response !== null && grade(q, response)
   const done = index + (checked ? 1 : 0)
 
-  // Every type except "select all that apply" is answered by the tap itself.
+  // Every type except "select all that apply" and "put in order" is answered by the tap itself.
   // Matching reports a response only once every pair is made, so it also auto-submits.
-  const submitsOnTap = q.type !== 'cause_effect'
+  const submitsOnTap = q.type !== 'cause_effect' && q.type !== 'ordering'
 
   const check = (r: Response) => {
     setChecked(true)
@@ -80,12 +81,13 @@ export function Lesson({
           <RichText text={q.prompt} />
         </h1>
         {q.formula && <Formula id={q.formula} />}
+        {q.chart && <RegionDiagram diagram={q.chart} selected={null} onSelect={() => {}} checked={false} answer="" chart />}
         <QuestionView question={q} response={response} onChange={answer} checked={checked} />
 
         {!checked && !submitsOnTap && (
           <div className="submit-row">
             <button type="button" className="primary" onClick={() => response && check(response)} disabled={!response}>
-              Submit
+              {q.type === 'ordering' ? 'Check order' : 'Submit'}
             </button>
           </div>
         )}

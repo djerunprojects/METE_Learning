@@ -74,6 +74,7 @@ export const propertiesChapters: LibraryChapter[] = [
       'BCC steels show a **ductile-to-brittle transition (DBTT)**: their toughness drops sharply at low temperature. FCC metals do not.',
     ],
     equations: ['stress-intensity'],
+    diagram: 'charpy_dbtt',
     terms: [
       { term: 'Ductile fracture', definition: 'Fracture after significant plastic deformation, absorbing a lot of energy.' },
       { term: 'Brittle fracture', definition: 'Fast fracture with little plastic deformation.' },
@@ -130,6 +131,7 @@ export const characterizationChapters: LibraryChapter[] = [
       '**Scanning probe** methods such as **AFM** map surfaces with a sharp tip and can resolve atoms.',
     ],
     equations: ['resolution-limit'],
+    diagram: 'steel_micrograph',
     terms: [
       { term: 'Metallography', definition: 'Preparing and examining the microstructure of metals.' },
       { term: 'Resolution', definition: 'The smallest distance at which two features can still be told apart.' },

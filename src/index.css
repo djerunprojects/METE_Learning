@@ -1259,7 +1259,57 @@ button {
   stroke-width: 1.8;
 }
 
+.sketch-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.sketch-line.is-faint {
+  stroke-opacity: 0.4;
+}
+
+.sketch-line.is-dashed {
+  stroke-dasharray: 5 4;
+  stroke-width: 1.4;
+}
+
+.sketch-outline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.sketch-outline.is-thin {
+  stroke-width: 1.2;
+}
+
+.sketch-fill {
+  fill: var(--text);
+  fill-opacity: 0.8;
+  pointer-events: none;
+}
+
+.sketch-crack {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.is-chart .region-shape,
+.is-chart.is-outlined .region-shape {
+  pointer-events: none;
+  cursor: default;
+  fill-opacity: 0;
+  stroke: none;
+}
+
 .region-shape {
+  fill-rule: evenodd;
   fill: var(--primary);
   fill-opacity: 0.035;
   cursor: pointer;
@@ -2156,4 +2206,71 @@ button {
 
 .rating-note {
   margin: 10px 0 4px;
+}
+
+/* ---------- Put in order ---------- */
+
+.order-slots {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.order-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.order-slot.is-filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.order-slot.is-correct {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.order-slot.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.order-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.order-correction {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.order-pool .choice.is-used {
+  opacity: 0.35;
 }

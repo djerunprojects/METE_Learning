@@ -46,6 +46,8 @@ export type Response =
   /** `matches[i]` = index of the right-hand item paired with left item i. */
   | { kind: 'matching'; matches: number[] }
   | { kind: 'region'; id: string }
+  /** Item indices in the order the learner placed them. */
+  | { kind: 'order'; order: number[] }
 
 export function grade(q: Question, r: Response): boolean {
   switch (q.type) {
@@ -65,5 +67,7 @@ export function grade(q: Question, r: Response): boolean {
       return r.kind === 'matching' && r.matches.length === q.pairs.length && r.matches.every((m, i) => m === i)
     case 'pick_region':
       return r.kind === 'region' && r.id === q.answer
+    case 'ordering':
+      return r.kind === 'order' && r.order.length === q.items.length && r.order.every((v, i) => v === i)
   }
 }

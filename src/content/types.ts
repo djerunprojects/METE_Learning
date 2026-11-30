@@ -58,6 +58,8 @@ interface QuestionBase {
   formula?: string
   /** Shown after answering, right or wrong. Should link back to the concept or formula. */
   explanation: string
+  /** Optional read-only chart shown above the answers, for "read the chart" questions. */
+  chart?: DiagramId
 }
 
 /** Single correct option. */
@@ -98,6 +100,12 @@ export interface CauseEffectQuestion extends QuestionBase {
   answers: number[]
 }
 
+/** Put the steps in the right order. `items` is the correct order; the app shuffles them. */
+export interface OrderingQuestion extends QuestionBase {
+  type: 'ordering'
+  items: string[]
+}
+
 /** Pick the correct labelled region on a diagram. Diagrams are drawn by the UI from `diagram`. */
 export interface PickRegionQuestion extends QuestionBase {
   type: 'pick_region'
@@ -113,6 +121,7 @@ export type Question =
   | TrendQuestion
   | CauseEffectQuestion
   | PickRegionQuestion
+  | OrderingQuestion
 
 export type QuestionType = Question['type']
 
@@ -145,6 +154,11 @@ export type DiagramId =
   | 'goodman'
   | 'ashby_strength_density'
   | 'al_cu'
+  | 'casting_section'
+  | 'weld_section'
+  | 'fatigue_surface'
+  | 'steel_micrograph'
+  | 'charpy_dbtt'
 
 // ---------------------------------------------------------------------------
 // Formulas — written once in `formulas.ts` and referenced by id from questions

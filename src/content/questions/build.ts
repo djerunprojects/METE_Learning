@@ -30,5 +30,13 @@ export function forNode(nodeId: string) {
     pr: (id: string, prompt: string, diagram: DiagramId, answer: string, explanation: string): Question => ({
       id, nodeId, type: 'pick_region', prompt, diagram, answer, explanation,
     }),
+    /** Put in order: `items` in the correct order. */
+    or: (id: string, prompt: string, items: string[], explanation: string): Question => ({
+      id, nodeId, type: 'ordering', prompt, items, explanation,
+    }),
+    /** Read the chart: multiple choice with a chart shown above the options. */
+    ch: (id: string, prompt: string, chart: DiagramId, options: string[], answer: number, explanation: string): Question => ({
+      id, nodeId, type: 'multiple_choice', prompt, chart, options, answer, explanation,
+    }),
   }
 }

@@ -4,6 +4,7 @@ import type {
   CauseEffectQuestion,
   MatchingQuestion,
   MultipleChoiceQuestion,
+  OrderingQuestion,
   PickRegionQuestion,
   Question,
   TrendDirection,
@@ -49,6 +50,8 @@ export function QuestionView(props: QuestionProps) {
       return <Matching {...props} question={q} />
     case 'pick_region':
       return <PickRegion {...props} question={q} />
+    case 'ordering':
+      return <Ordering {...props} question={q} />
   }
 }
 
@@ -276,5 +279,81 @@ function PickRegion({ question: q, response, onChange, checked }: QuestionProps<
       checked={checked}
       answer={q.answer}
     />
+  )
+}
+
+function Ordering({ question: q, onChange, checked }: QuestionProps<OrderingQuestion>) {
+  const n = q.items.length
+  const [pool] = useState(() => {
+    // Never show the items already in the right order.
+    let order = shuffle(q.items.map((_, i) => i))
+    for (let tries = 0; tries < 5 && order.every((v, i) => v === i); tries++) order = shuffle(order)
+    return order
+  })
+  const [placed, setPlaced] = useState<number[]>([])
+
+  const update = (next: number[]) => {
+    setPlaced(next)
+    onChange(next.length === n ? { kind: 'order', order: next } : null)
+  }
+
+  return (
+    <div className="ordering">
+      <p className="hint">Tap the steps in order. Tap a placed step to take it back.</p>
+      <ol className="order-slots">
+        {Array.from({ length: n }, (_, pos) => {
+          const item = placed[pos]
+          if (item === undefined)
+            return (
+              <li key={pos} className="order-slot">
+                <span className="order-num">{pos + 1}</span>
+              </li>
+            )
+          const state = checked ? (item === pos ? ' is-correct' : ' is-wrong') : ''
+          return (
+            <li key={pos}>
+              <button
+                type="button"
+                className={`order-slot is-filled${state}`}
+                disabled={checked}
+                onClick={() => update(placed.filter((p) => p !== item))}
+              >
+                <span className="order-num">{pos + 1}</span>
+                <span>
+                  <RichText text={q.items[item]} />
+                  {checked && item !== pos && (
+                    <span className="order-correction">
+                      Should be: <RichText text={q.items[pos]} />
+                    </span>
+                  )}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+      {!checked && (
+        <div className="choices order-pool">
+          {pool.map((i) => {
+            const used = placed.includes(i)
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`choice${used ? ' is-used' : ''}`}
+                disabled={used}
+                onClick={() => update([...placed, i])}
+              >
+                <span className="choice-label">
+                  <InsideControl>
+                    <RichText text={q.items[i]} />
+                  </InsideControl>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
   )
 }

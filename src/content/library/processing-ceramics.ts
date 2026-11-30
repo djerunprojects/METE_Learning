@@ -19,6 +19,7 @@ export const processingChapters: LibraryChapter[] = [
       'Processes include **sand casting** (cheap, any size), **investment casting** (fine detail, turbine blades), **die casting** (high volume, thin walls) and **continuous casting**.',
     ],
     equations: ['chvorinov', 'critical-radius'],
+    diagram: 'casting_section',
     terms: [
       { term: 'Dendrite', definition: 'A tree-like crystal that grows into the liquid during solidification.' },
       { term: 'Columnar grains', definition: 'Long grains that grow parallel to the direction of heat flow.' },
@@ -71,6 +72,7 @@ export const processingChapters: LibraryChapter[] = [
       '**Friction stir welding** joins without melting, which suits aluminum alloys. **Brazing** and **soldering** use a filler that melts below the base metal.',
     ],
     equations: [],
+    diagram: 'weld_section',
     terms: [
       { term: 'Fusion zone', definition: 'The part of a weld that melted and resolidified.' },
       { term: 'Heat-affected zone', definition: 'Base metal next to the weld whose microstructure was changed by heat but not melted.' },

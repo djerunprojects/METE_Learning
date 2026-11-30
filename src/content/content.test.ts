@@ -88,10 +88,15 @@ describe('questions', () => {
         case 'pick_region':
           expect(diagrams[q.diagram].regions.map((r) => r.id), q.id).toContain(q.answer)
           break
+        case 'ordering':
+          expect(q.items.length, q.id).toBeGreaterThanOrEqual(3)
+          expect(new Set(q.items).size, q.id).toBe(q.items.length)
+          break
         case 'true_false':
         case 'trend':
           break
       }
+      if (q.chart) expect(Object.keys(diagrams), q.id).toContain(q.chart)
     }
   })
 })
@@ -127,6 +132,8 @@ function questionTexts(q: Question): string[] {
       return [...texts, ...q.pairs.flatMap((p) => [p.left, p.right])]
     case 'trend':
       return [...texts, q.change, q.target]
+    case 'ordering':
+      return [...texts, ...q.items]
     default:
       return texts
   }
