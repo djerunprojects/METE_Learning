@@ -1,45 +1,55 @@
 :root {
   color-scheme: light;
-  --bg: #f7f6f2;
-  --surface: #ffffff;
-  --surface-2: #f0eee8;
-  --text: #1d2125;
-  --muted: #5f6670;
-  --border: #dedad1;
-  --primary: #2563a8;
-  --primary-strong: #1d4f87;
-  --primary-soft: #e3edf8;
+  /* Editorial Grid theme: paper, ink, burgundy and gold. */
+  --bg: #f8f5ee;
+  --surface: #fffdf8;
+  --surface-2: #f0ebdf;
+  --text: #1f1b16;
+  --muted: #574e44;
+  --border: #d8cfbd;
+  --rule: #1f1b16;
+  --primary: #7a1f2b;
+  --primary-strong: #5a1520;
+  --primary-soft: #f4e4e2;
   --on-primary: #ffffff;
-  --good: #1e8a55;
-  --good-soft: #e1f4e9;
-  --bad: #c2412d;
-  --bad-soft: #fbe7e3;
-  --accent: #d98e04;
-  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 14px rgb(0 0 0 / 5%);
-  --radius: 14px;
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --good: #1d6b3f;
+  --good-soft: #e2efe3;
+  --bad: #a8321e;
+  --bad-soft: #f8e3dc;
+  --accent: #c99a2e;
+  --accent-strong: #7d5d12;
+  --on-accent: #1f1405;
+  --shadow: 0 1px 0 rgb(31 27 22 / 6%), 0 2px 8px rgb(31 27 22 / 5%);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Charter', 'Source Serif Pro', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #14171b;
-    --surface: #1d2126;
-    --surface-2: #262b31;
-    --text: #e9e7e2;
-    --muted: #a3a9b1;
-    --border: #353b43;
-    --primary: #6aa5e8;
-    --primary-strong: #8dbbf0;
-    --primary-soft: #1f3145;
-    --on-primary: #0d1b2a;
-    --good: #4cc488;
-    --good-soft: #173527;
-    --bad: #f07a66;
-    --bad-soft: #3d1f1a;
-    --accent: #f2b440;
-    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 14px rgb(0 0 0 / 25%);
+    --bg: #191612;
+    --surface: #221e19;
+    --surface-2: #2c2721;
+    --text: #efe8dc;
+    --muted: #bdb2a2;
+    --border: #41392f;
+    --rule: #efe8dc;
+    --primary: #e8a0a8;
+    --primary-strong: #f4c3c8;
+    --primary-soft: #3b2226;
+    --on-primary: #22100f;
+    --good: #82d39e;
+    --good-soft: #1d3324;
+    --bad: #f29a85;
+    --bad-soft: #3d2019;
+    --accent: #d9b35a;
+    --accent-strong: #f0cf83;
+    --on-accent: #1f1405;
+    --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 2px 10px rgb(0 0 0 / 25%);
   }
 }
 
@@ -83,7 +93,7 @@ button {
 .primary,
 .secondary {
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 12px 22px;
   font-weight: 700;
   white-space: nowrap;
@@ -121,7 +131,7 @@ button {
   color: var(--muted);
   cursor: pointer;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .icon-button:hover {
@@ -144,7 +154,7 @@ button {
   padding: 10px 12px;
   background: var(--text);
   color: var(--bg);
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.4;
@@ -254,7 +264,7 @@ button {
 .warning {
   background: var(--bad-soft);
   color: var(--bad);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 10px 12px;
 }
 
@@ -284,7 +294,7 @@ button {
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--primary);
   color: var(--on-primary);
   font-size: 1.25rem;
@@ -426,7 +436,7 @@ button {
   padding: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .branch-summary-name {
@@ -468,7 +478,7 @@ button {
 .segmented {
   display: inline-flex;
   background: var(--surface-2);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 3px;
 }
 
@@ -476,7 +486,7 @@ button {
   border: 0;
   background: transparent;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--muted);
@@ -783,7 +793,7 @@ button {
   background: var(--surface);
   border: 2px solid var(--border);
   border-bottom-width: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.15s ease;
 }
@@ -922,7 +932,7 @@ button {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   background: var(--surface);
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: 16px 18px 20px;
   box-shadow: 0 12px 40px rgb(0 0 0 / 30%);
   animation: sheet-up 0.2s ease-out;
@@ -997,7 +1007,7 @@ button {
 .sheet-note {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   color: var(--muted);
 }
@@ -1010,7 +1020,7 @@ button {
 
   .sheet {
     width: 100%;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
     padding-bottom: calc(20px + env(safe-area-inset-bottom));
   }
 
@@ -1135,13 +1145,15 @@ button {
   background: var(--surface);
   border: 2px solid var(--border);
   border-bottom-width: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease;
 }
 
-.choice:hover:not(:disabled):not(.is-selected):not(.is-paired) {
-  background: var(--surface-2);
+@media (hover: hover) {
+  .choice:hover:not(:disabled):not(.is-selected):not(.is-paired) {
+    background: var(--surface-2);
+  }
 }
 
 .choice:disabled {
@@ -1587,7 +1599,7 @@ button {
 .level-up {
   margin: 20px 0 0;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--text);
   animation: badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1693,7 +1705,7 @@ button {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   font-size: 1.02rem;
 }
 
@@ -1821,7 +1833,7 @@ button {
   padding: 12px 14px;
   margin-bottom: 8px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
 }
@@ -1857,7 +1869,7 @@ button {
   padding: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   cursor: pointer;
 }
@@ -1994,7 +2006,7 @@ button {
   padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 .term dt {
@@ -2016,7 +2028,7 @@ button {
   margin: 22px 0 0;
   padding: 12px 14px;
   background: var(--primary-soft);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .chapter-related .link-button {
@@ -2064,7 +2076,7 @@ button {
   font: inherit;
   font-weight: 400;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -2094,7 +2106,7 @@ button {
   padding: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   cursor: pointer;
 }
@@ -2125,7 +2137,7 @@ button {
   font-size: 0.9rem;
   color: var(--primary-strong);
   background: var(--primary-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 2px 8px;
   justify-self: start;
 }
@@ -2135,7 +2147,7 @@ button {
   border-collapse: collapse;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -2225,7 +2237,7 @@ button {
   min-height: 48px;
   padding: 8px 12px;
   border: 2px dashed var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   color: var(--muted);
 }
 
@@ -2477,7 +2489,7 @@ button {
   padding: 12px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .paper-year {
@@ -2513,4 +2525,500 @@ a.paper-title:hover {
 .paper-summary {
   margin: 2px 0 0;
   font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Editorial Grid theme
+   Serif headings and reading text, paper and ink colors, thin rules, small radii,
+   SVG icons, and touch targets of at least 44px. Later rules override earlier ones.
+   ========================================================================== */
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+
+.icon.is-filled {
+  fill: currentColor;
+}
+
+/* ---- Typography ---- */
+
+h1,
+h2,
+h3,
+.reader-title,
+.prompt,
+.topic-name,
+.chapter-link-title,
+.node-title,
+.skill-title,
+.case-question,
+.results h1,
+.sheet h2 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.005em;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+.tree-intro h1,
+.skills h1,
+.library h1,
+.chapter h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.skills-intro,
+.tree-intro p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* Long reading: serif body text at a comfortable measure. */
+.reader-text,
+.paper-summary,
+.case-card .reader-text,
+.chapter .term dd,
+.feedback-text {
+  font-family: var(--font-serif);
+}
+
+.reader-text {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.chapter,
+.reader-body {
+  max-width: 760px;
+}
+
+.section-title,
+.layer-head,
+.chapter-section h2 {
+  border-bottom: 3px double var(--border);
+  padding-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.layer-head h2 {
+  font-size: 1.45rem;
+}
+
+.lesson-branch,
+.lesson-node {
+  letter-spacing: 0.08em;
+}
+
+/* ---- Header ---- */
+
+.player-bar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+
+.player-bar-inner {
+  padding: 8px 16px;
+}
+
+.level-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.level-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.xp-bar {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.xp-fill {
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.streak {
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.streak.is-on {
+  color: var(--accent-strong);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px 8px;
+  white-space: nowrap;
+}
+
+/* Phones in landscape: keep the header short. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .player-bar-inner {
+    padding: 4px 16px;
+  }
+  .level-badge {
+    width: 40px;
+    height: 40px;
+  }
+  .tab {
+    min-height: 44px;
+    padding-top: 2px;
+    padding-bottom: 4px;
+  }
+}
+
+/* ---- Buttons and touch targets ---- */
+
+.primary,
+.secondary {
+  min-height: 48px;
+  border-radius: var(--radius);
+}
+
+.primary {
+  box-shadow: 0 2px 0 var(--primary-strong);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.segmented {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.segmented button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.material-sort select,
+.library-search {
+  min-height: 48px;
+  border-radius: var(--radius);
+}
+
+/* ---- Tree ---- */
+
+.legend {
+  font-size: 0.85rem;
+}
+
+.branch {
+  border-top: 3px solid var(--c, var(--primary));
+  border-radius: var(--radius);
+  padding: 12px 10px;
+}
+
+.branch-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.branch-count {
+  font-size: 0.8rem;
+}
+
+.branch-entry {
+  font-size: 0.8rem;
+}
+
+.connector {
+  width: 2px;
+  border-radius: 0;
+}
+
+.node {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-bottom-width: 1px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.node:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+.node-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.node-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.node-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.node-cross {
+  flex: none;
+  font-size: 0.75rem;
+  padding: 1px 6px;
+}
+
+.node.status-locked {
+  background: var(--surface-2);
+}
+
+.node.status-locked .node-icon {
+  background: var(--surface);
+}
+
+.node.status-available {
+  border-color: var(--primary);
+  box-shadow: inset 4px 0 0 var(--primary);
+}
+
+.node.status-available .node-icon {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.node.status-learned {
+  border-color: var(--primary-strong);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.node.status-learned .node-icon,
+.node.status-mastered .node-icon {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.node.status-mastered {
+  border-color: var(--accent-strong);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.node.status-mastered .pip {
+  border-color: var(--on-accent);
+}
+
+.node.status-mastered .pip.is-on {
+  background: var(--on-accent);
+}
+
+.progress-tools,
+.review-card {
+  border-radius: var(--radius);
+}
+
+/* ---- Lessons and feedback ---- */
+
+.prompt {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-arrow {
+  display: inline-grid;
+  place-items: center;
+}
+
+.results-badge.is-pass {
+  color: var(--on-accent);
+}
+
+.order-slot.is-empty {
+  min-height: 36px;
+  padding: 4px 10px;
+}
+
+.order-pool {
+  margin-bottom: 12px;
+}
+
+.sheet-reqs li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- Library ---- */
+
+.topic-card,
+.chapter-link,
+.material-card,
+.paper,
+.case-card,
+.term {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.topic-card:hover,
+.chapter-link:not(:disabled):hover,
+.material-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.topic-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.encyclopedia-card {
+  border-left-width: 4px;
+}
+
+.chapter-section h2 {
+  font-size: 1.25rem;
+}
+
+.term dt {
+  font-family: var(--font-serif);
+}
+
+.bookmark-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: var(--radius);
+}
+
+.read-badge,
+.read-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.paper-year {
+  font-family: var(--font-serif);
+}
+
+.paper-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.related-chip {
+  border-radius: var(--radius-sm);
+}
+
+.key-term {
+  border-radius: 2px;
+}
+
+.choice {
+  border-width: 1px;
+  border-bottom-width: 2px;
+  min-height: 52px;
+}
+
+.choice.is-selected,
+.choice.is-paired,
+.choice.is-correct,
+.choice.is-wrong,
+.choice.is-missed {
+  border-width: 2px;
+}
+
+/* Wider tree columns on phones so skill names wrap less. */
+.branch-row {
+  grid-auto-columns: minmax(200px, 1fr);
+}
+
+@media (min-width: 900px) {
+  .branch-row {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* Chapter and material titles: the rule spans the whole title row (title + bookmark). */
+.chapter .chapter-head {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+}
+
+.chapter .chapter-head h1 {
+  border-bottom: 0;
+  margin-bottom: 0;
 }

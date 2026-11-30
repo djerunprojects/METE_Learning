@@ -14,6 +14,7 @@ import { shuffle } from '../game/lesson'
 import type { Response } from '../game/lesson'
 import { InsideControl, RichText } from './RichText'
 import { RegionDiagram } from './RegionDiagram'
+import { Icon } from './Icon'
 
 export interface QuestionProps<Q extends Question = Question> {
   question: Q
@@ -127,10 +128,10 @@ function MultipleChoice({ question: q, response, onChange, checked }: QuestionPr
 }
 
 const TRENDS: { value: TrendDirection; arrow: string; label: string }[] = [
-  { value: 'increases', arrow: '↑', label: 'Increases' },
-  { value: 'decreases', arrow: '↓', label: 'Decreases' },
-  { value: 'no_change', arrow: '→', label: 'No change' },
-  { value: 'depends', arrow: '?', label: 'It depends' },
+  { value: 'increases', arrow: 'arrow-up', label: 'Increases' },
+  { value: 'decreases', arrow: 'arrow-down', label: 'Decreases' },
+  { value: 'no_change', arrow: 'arrow-right', label: 'No change' },
+  { value: 'depends', arrow: 'help', label: 'It depends' },
 ]
 
 function Trend({ question: q, response, onChange, checked }: QuestionProps<TrendQuestion>) {
@@ -144,8 +145,8 @@ function Trend({ question: q, response, onChange, checked }: QuestionProps<Trend
           key: i,
           label: (
             <>
-              <span className="trend-arrow" aria-hidden="true">
-                {t.arrow}
+              <span className="trend-arrow">
+                <Icon name={t.arrow} size={18} />
               </span>{' '}
               {t.label}
             </>
@@ -235,7 +236,7 @@ function Matching({ question: q, onChange, checked }: QuestionProps<MatchingQues
                   </InsideControl>
                   {checked && !ok && (
                     <span className="match-correction">
-                      → <RichText text={p.right} />
+                      <Icon name="arrow-right" size={14} /> <RichText text={p.right} />
                     </span>
                   )}
                 </span>
@@ -299,13 +300,35 @@ function Ordering({ question: q, onChange, checked }: QuestionProps<OrderingQues
 
   return (
     <div className="ordering">
-      <p className="hint">Tap the steps in order. Tap a placed step to take it back.</p>
+      <p className="hint">Tap the steps in order; they fill the numbered list below. Tap a placed step to take it back.</p>
+      {!checked && (
+        <div className="choices order-pool">
+          {pool.map((i) => {
+            const used = placed.includes(i)
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`choice${used ? ' is-used' : ''}`}
+                disabled={used}
+                onClick={() => update([...placed, i])}
+              >
+                <span className="choice-label">
+                  <InsideControl>
+                    <RichText text={q.items[i]} />
+                  </InsideControl>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
       <ol className="order-slots">
         {Array.from({ length: n }, (_, pos) => {
           const item = placed[pos]
           if (item === undefined)
             return (
-              <li key={pos} className="order-slot">
+              <li key={pos} className="order-slot is-empty">
                 <span className="order-num">{pos + 1}</span>
               </li>
             )
@@ -332,28 +355,6 @@ function Ordering({ question: q, onChange, checked }: QuestionProps<OrderingQues
           )
         })}
       </ol>
-      {!checked && (
-        <div className="choices order-pool">
-          {pool.map((i) => {
-            const used = placed.includes(i)
-            return (
-              <button
-                key={i}
-                type="button"
-                className={`choice${used ? ' is-used' : ''}`}
-                disabled={used}
-                onClick={() => update([...placed, i])}
-              >
-                <span className="choice-label">
-                  <InsideControl>
-                    <RichText text={q.items[i]} />
-                  </InsideControl>
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      )}
     </div>
   )
 }

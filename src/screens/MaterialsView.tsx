@@ -4,6 +4,7 @@ import type { MaterialEntry, MaterialFamily, MaterialRatings } from '../content/
 import { entryById } from '../content/library'
 import { chapterMaterials } from '../content/library/links'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 /** A sortable property: label, unit and how to read it from a material. */
 interface SortKey {
@@ -85,7 +86,7 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Library
+        <Icon name="chevron-left" size={18} />Library
       </button>
       <h1>Materials encyclopedia</h1>
       <p className="skills-intro">
@@ -201,7 +202,7 @@ export function MaterialDetail({
   return (
     <main className="library chapter">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← {backLabel}
+        <Icon name="chevron-left" size={18} />{backLabel}
       </button>
       <p className="lesson-node">
         {FAMILY_NAMES[m.family]} · {m.group}

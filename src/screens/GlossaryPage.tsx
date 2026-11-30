@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { entryById } from '../content/library'
 import { glossaryEntries, initial } from '../content/library/glossaryPage'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 const LETTERS = [...new Set(glossaryEntries.map((e) => initial(e.term)))]
 
@@ -17,7 +18,7 @@ export function GlossaryPage({ onBack, onOpenChapter }: { onBack: () => void; on
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Library
+        <Icon name="chevron-left" size={18} />Library
       </button>
       <h1>Glossary</h1>
       <p className="skills-intro">

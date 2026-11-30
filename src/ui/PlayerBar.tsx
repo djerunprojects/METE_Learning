@@ -1,4 +1,5 @@
 import { levelInfo } from '../game/levels'
+import { Icon } from './Icon'
 
 export type Tab = 'tree' | 'skills' | 'library'
 
@@ -19,7 +20,7 @@ export function PlayerBar({
     <header className="player-bar">
       <div className="player-bar-inner">
         <div className="level-badge" aria-label={`Level ${lvl.level}`}>
-          <span className="level-label">LVL</span>
+          <span className="level-label">LEVEL</span>
           {lvl.level}
         </div>
         <div className="xp-block">
@@ -41,7 +42,7 @@ export function PlayerBar({
           </div>
         </div>
         <div className={`streak${streak > 0 ? ' is-on' : ''}`} aria-label={`${streak} day streak`}>
-          <span aria-hidden="true">▲</span> {streak}
+          <Icon name="flame" size={18} /> {streak}
           <span className="streak-label">day{streak === 1 ? '' : 's'}</span>
         </div>
       </div>
@@ -49,11 +50,11 @@ export function PlayerBar({
         <div className="tabs-inner">
           {(
             [
-              ['tree', 'Skill tree'],
-              ['skills', 'My skills'],
-              ['library', 'Library'],
+              ['tree', 'Skill tree', 'tree'],
+              ['skills', 'My skills', 'award'],
+              ['library', 'Library', 'book'],
             ] as const
-          ).map(([id, label]) => (
+          ).map(([id, label, icon]) => (
             <button
               key={id}
               type="button"
@@ -61,6 +62,7 @@ export function PlayerBar({
               aria-current={tab === id ? 'page' : undefined}
               onClick={() => onTab(id)}
             >
+              <Icon name={icon} size={18} />
               {label}
             </button>
           ))}

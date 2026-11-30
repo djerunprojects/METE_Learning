@@ -7,6 +7,7 @@ import { CASE_XP } from '../game/progress'
 import { LessonText } from '../ui/LessonText'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 /** List of all case studies, with a ✓ on finished ones. */
 export function CaseList({ done, onOpen, onBack }: { done: string[]; onOpen: (id: string) => void; onBack: () => void }) {
@@ -14,7 +15,7 @@ export function CaseList({ done, onOpen, onBack }: { done: string[]; onOpen: (id
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Library
+        <Icon name="chevron-left" size={18} />Library
       </button>
       <h1>Case studies</h1>
       <p className="skills-intro">
@@ -34,7 +35,12 @@ export function CaseList({ done, onOpen, onBack }: { done: string[]; onOpen: (id
                 </span>
                 <span className="chapter-link-title">
                   <RichText text={c.title} />
-                  {isDone && <span className="read-mark"> ✓</span>}
+                  {isDone && (
+                    <span className="read-mark">
+                      {' '}
+                      <Icon name="check" size={16} />
+                    </span>
+                  )}
                 </span>
                 <span className="chapter-link-summary">
                   <RichText text={c.summary} />
@@ -71,7 +77,7 @@ export function CasePlayer({
   const top = (
     <>
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Case studies
+        <Icon name="chevron-left" size={18} />Case studies
       </button>
       <p className="lesson-node">
         {study.kind === 'failure' ? 'Failure investigation' : 'Material selection'}
@@ -221,7 +227,9 @@ export function CasePlayer({
       </div>
       {answered && (
         <div className={`feedback ${step.options[chosen].correct ? 'is-correct' : 'is-wrong'}`} role="status">
-          <div className="feedback-title">{step.options[chosen].correct ? '✓ Good call' : '✗ Not the best choice'}</div>
+          <div className="feedback-title">
+            <Icon name={step.options[chosen].correct ? 'check' : 'x'} /> {step.options[chosen].correct ? 'Good call' : 'Not the best choice'}
+          </div>
           <p className="feedback-text">
             <RichText text={step.options[chosen].feedback} />
           </p>

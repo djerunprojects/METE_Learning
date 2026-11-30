@@ -4,6 +4,7 @@ import { Formula } from '../ui/Formula'
 import { LessonText } from '../ui/LessonText'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 /**
  * Swipeable lesson cards for one skill. The last card lists the key points and offers
@@ -61,7 +62,7 @@ export function LessonReader({
     >
       <header className="lesson-top">
         <button type="button" className="icon-button" onClick={onQuit} aria-label="Close lesson">
-          ✕
+          <Icon name="x" />
         </button>
         <div className="dots" role="tablist" aria-label="Lesson cards">
           {Array.from({ length: total }, (_, i) => (

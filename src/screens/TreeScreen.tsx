@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { branches, lessons, nodes } from '../content'
 import type { Branch, Layer, Rank, SkillNode } from '../content'
 import { nodesWithQuestions } from '../game/lesson'
@@ -8,6 +9,7 @@ import { NodeSheet } from '../ui/NodeSheet'
 import { RankPips } from '../ui/RankPips'
 import { RichText } from '../ui/RichText'
 import { ReviewCard } from '../ui/ReviewCard'
+import { Icon } from '../ui/Icon'
 
 const LAYERS: { layer: Layer; title: string; description: string }[] = [
   { layer: 'root', title: 'Foundations', description: 'Every path starts here.' },
@@ -22,17 +24,21 @@ const LAYERS: { layer: Layer; title: string; description: string }[] = [
 
 const withContent = nodesWithQuestions()
 
+/** Accent color per branch: a thin stripe on its column (decorative only). */
+const BRANCH_COLORS: Record<string, string> = {
+  root: '#7a6f60', structure: '#2f5d8a', thermo: '#a0442a', kinetics: '#6b4c9a', properties: '#2f7a6d',
+  characterization: '#8a6a1f', physmet: '#5a5f6e', extractive: '#7a5230', processing: '#46628a', ceramics: '#9a5b3a',
+  polymers: '#3f7d4f', composites: '#5b4a8a', corrosion: '#8a3c3c', functional: '#2f6d8a', bio: '#8a3f6a',
+  aero: '#3a5f8a', energy: '#6f7d2f', failure: '#7a1f2b', selection: '#4a6a5a',
+}
+
 function StatusIcon({ status }: { status: ReturnType<typeof nodeStatus> }) {
-  if (status === 'locked')
-    return (
-      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" className="node-icon">
-        <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
-        <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    )
-  if (status === 'mastered') return <span className="node-icon" aria-hidden="true">★</span>
-  if (status === 'learned') return <span className="node-icon" aria-hidden="true">✓</span>
-  return null
+  const name = status === 'locked' ? 'lock' : status === 'mastered' ? 'star' : status === 'learned' ? 'check' : 'play'
+  return (
+    <span className="node-icon">
+      <Icon name={name} size={18} />
+    </span>
+  )
 }
 
 function NodeTile({ node, ranks, onOpen }: { node: SkillNode; ranks: Record<string, Rank>; onOpen: () => void }) {
@@ -48,16 +54,16 @@ function NodeTile({ node, ranks, onOpen }: { node: SkillNode; ranks: Record<stri
       onClick={onOpen}
       aria-label={`${node.title}: ${status}${soon ? ', lessons coming soon' : ''}`}
     >
-      <span className="node-top">
-        <StatusIcon status={status} />
-        {crossReqs.length > 0 && (
-          <span className="node-cross" title={`Also needs ${crossReqs.length} skill(s) from other branches`}>
-            +{crossReqs.length}
-          </span>
-        )}
+      <StatusIcon status={status} />
+      <span className="node-body">
+        <span className="node-title">{node.title}</span>
+        <RankPips rank={rank} />
       </span>
-      <span className="node-title">{node.title}</span>
-      <RankPips rank={rank} />
+      {crossReqs.length > 0 && (
+        <span className="node-cross" title={`Also needs ${crossReqs.length} skill(s) from other branches`}>
+          +{crossReqs.length}
+        </span>
+      )}
     </button>
   )
 }
@@ -67,7 +73,7 @@ function BranchColumn({ branch, ranks, onOpen }: { branch: Branch; ranks: Record
   const entry = list[0] ? requirements(list[0], ranks) : null
   const learnedCount = list.filter((n) => (ranks[n.id] ?? 0) >= 1).length
   return (
-    <div className={`branch branch-${branch.layer}`}>
+    <div className={`branch branch-${branch.layer}`} style={{ '--c': BRANCH_COLORS[branch.id] } as CSSProperties}>
       <div className="branch-head">
         <h3>{branch.name}</h3>
         <span className="branch-count">

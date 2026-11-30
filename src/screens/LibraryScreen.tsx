@@ -16,6 +16,7 @@ import { GlossaryPage } from './GlossaryPage'
 import { PaperCard, PapersPage } from './PapersPage'
 import { papers } from '../content/library/papers'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
+import { Icon } from '../ui/Icon'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
 export type LibraryView =
@@ -84,7 +85,7 @@ function ChapterLink({
           {read && (
             <span className="read-mark" aria-label="read">
               {' '}
-              ✓
+              <Icon name="check" size={16} />
             </span>
           )}
         </span>
@@ -162,29 +163,37 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
               Typical properties, uses and selection notes for {materials.length} engineering materials. Filter by class and sort by any
               property.
             </span>
-            <span className="topic-count">Open →</span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
           </button>
           <button type="button" className="topic-card encyclopedia-card cases-card" onClick={() => onView({ kind: 'cases' })}>
             <span className="topic-name">Case studies</span>
             <span className="topic-desc">
               {caseStudies.length} interactive failure investigations and material selection problems. Earn XP the first time you solve each.
             </span>
-            <span className="topic-count">Open →</span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
           </button>
           <button type="button" className="topic-card encyclopedia-card papers-card" onClick={() => onView({ kind: 'papers' })}>
             <span className="topic-name">Papers & journals</span>
             <span className="topic-desc">{papers.length} landmark papers with summaries and DOI links, and the major journals of the field.</span>
-            <span className="topic-count">Open →</span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
           </button>
           <button type="button" className="topic-card encyclopedia-card glossary-card" onClick={() => onView({ kind: 'glossary' })}>
             <span className="topic-name">Glossary</span>
             <span className="topic-desc">Every acronym and key term from the Library, A–Z, with links to the chapters that explain them.</span>
-            <span className="topic-count">Open →</span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
           </button>
           {bookmarks.length > 0 && (
             <section className="library-layer" aria-labelledby="lib-bookmarks">
               <h2 id="lib-bookmarks" className="section-title">
-                ★ Bookmarks
+                <Icon name="bookmark" size={18} filled /> Bookmarks
               </h2>
               <ul className="chapter-list">
                 {bookmarks.map((e) => (
@@ -223,7 +232,7 @@ function TopicCard({ topic, read, onOpen }: { topic: LibraryTopic; read: Set<str
         <span className="topic-desc">{topic.description}</span>
         <span className="topic-count">
           {total} chapter{total === 1 ? '' : 's'}
-          {done > 0 && (done === total ? ' · all read ✓' : ` · ${done} read`)}
+          {done > 0 && (done === total ? ' · all read' : ` · ${done} read`)}
         </span>
       </button>
     </li>
@@ -234,7 +243,7 @@ function Topic({ topic, library, onView }: { topic: LibraryTopic; library: Libra
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topics' })}>
-        ← Library
+        <Icon name="chevron-left" size={18} />Library
       </button>
       <h1>{topic.name}</h1>
       <p className="skills-intro">{topic.description}</p>
@@ -271,13 +280,17 @@ function Chapter({
   return (
     <main className="library chapter">
       <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topic', topicId: topic.id })}>
-        ← {topic.name}
+        <Icon name="chevron-left" size={18} />{topic.name}
       </button>
       <div className="chapter-head">
         <div>
           <p className="lesson-node">
             {topic.name} · Chapter {index + 1}
-            {isRead && <span className="read-badge">✓ Read</span>}
+            {isRead && (
+              <span className="read-badge">
+                <Icon name="check" size={14} /> Read
+              </span>
+            )}
           </p>
           <h1>
             <RichText text={entry.title} />
@@ -289,7 +302,7 @@ function Chapter({
           aria-pressed={isBookmarked}
           onClick={() => onToggle('bookmarks', entry.id)}
         >
-          <span aria-hidden="true">{isBookmarked ? '★' : '☆'}</span> {isBookmarked ? 'Bookmarked' : 'Bookmark'}
+          <Icon name="bookmark" size={18} filled={isBookmarked} /> {isBookmarked ? 'Bookmarked' : 'Bookmark'}
         </button>
       </div>
 
@@ -392,7 +405,13 @@ function Chapter({
         aria-pressed={isRead}
         onClick={() => onToggle('read', entry.id)}
       >
-        {isRead ? '✓ Read · tap to undo' : 'Mark as read'}
+        {isRead ? (
+          <>
+            <Icon name="check" size={18} /> Read · tap to undo
+          </>
+        ) : (
+          'Mark as read'
+        )}
       </button>
 
       {entry.nodeId && lessons[entry.nodeId] && (
@@ -407,14 +426,14 @@ function Chapter({
       <nav className="chapter-nav" aria-label="Chapters">
         {prev ? (
           <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', id: prev.id })}>
-            ← {prev.title}
+            <Icon name="arrow-left" size={16} /> {prev.title}
           </button>
         ) : (
           <span />
         )}
         {next && (
           <button type="button" className="secondary" onClick={() => onView({ kind: 'chapter', id: next.id })}>
-            {next.title} →
+            {next.title} <Icon name="arrow-right" size={16} />
           </button>
         )}
       </nav>

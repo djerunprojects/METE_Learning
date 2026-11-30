@@ -43,5 +43,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:
   `or` = put in order (items in the correct order), `ch` = multiple choice with a read-only chart (any diagram).
   "Spot the defect" questions are pick-region questions on the sketch diagrams (casting, weld, fatigue surface, micrograph).
+- UI style: "Editorial Grid" (see the theme section at the end of `src/index.css`): paper/ink colors, burgundy
+  primary, gold accent, serif headings and reading text, thin rules, small radii, light and dark mode via tokens.
+  Icons come from `src/ui/Icon.tsx` (SVG); do not use text symbols as icons. Touch targets are at least 44px.
 - Content language: English. Style: clean and friendly, accurate to the source material.
 - Run `npm test` after content changes (integrity checks in `src/content/content.test.ts`).

@@ -4,6 +4,7 @@ import { journals } from '../content/library/journals'
 import { papers } from '../content/library/papers'
 import type { Paper } from '../content'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 const AREAS = [...new Set(papers.map((p) => p.area))]
 
@@ -15,7 +16,7 @@ export function PaperCard({ paper, onOpenChapter, showChapters = true }: { paper
       <div className="paper-body">
         <a className="paper-title" href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer">
           {paper.title}
-          <span className="sr-only"> (opens the publisher's page)</span> ↗
+          <span className="sr-only"> (opens the publisher's page)</span> <Icon name="external" size={14} />
         </a>
         <span className="paper-meta">
           {paper.authors} · <em>{paper.journal}</em>
@@ -51,7 +52,7 @@ export function PapersPage({ onBack, onOpenChapter }: { onBack: () => void; onOp
   return (
     <main className="library">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Library
+        <Icon name="chevron-left" size={18} />Library
       </button>
       <h1>Papers & journals</h1>
       <p className="skills-intro">

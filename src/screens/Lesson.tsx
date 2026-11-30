@@ -6,6 +6,7 @@ import { Formula } from '../ui/Formula'
 import { QuestionView } from '../ui/QuestionView'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
+import { Icon } from '../ui/Icon'
 
 export function Lesson({
   label,
@@ -58,7 +59,7 @@ export function Lesson({
     <div className="lesson">
       <header className="lesson-top">
         <button type="button" className="icon-button" onClick={onQuit} aria-label="Quit lesson">
-          ✕
+          <Icon name="x" />
         </button>
         <div
           className="progress"
@@ -140,7 +141,9 @@ function Feedback({
 
   return (
     <div ref={ref} className={`feedback ${correct ? 'is-correct' : 'is-wrong'}`} role="status">
-      <div className="feedback-title">{correct ? '✓ Correct!' : '✗ Not quite'}</div>
+      <div className="feedback-title">
+        <Icon name={correct ? 'check' : 'x'} /> {correct ? 'Correct!' : 'Not quite'}
+      </div>
       <p className="feedback-text">
         <RichText text={explanation} />
       </p>

@@ -5,6 +5,7 @@ import { nodeStatus, requirements } from '../game/unlock'
 import type { Ranks } from '../game/unlock'
 import { RankPips } from './RankPips'
 import { RichText } from './RichText'
+import { Icon } from './Icon'
 
 const STATUS_TEXT = {
   locked: 'Locked',
@@ -59,7 +60,7 @@ export function NodeSheet({
         <div className="sheet-head">
           <span className="lesson-branch">{branch.name}</span>
           <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
         <h2 id="sheet-title">
@@ -79,7 +80,7 @@ export function NodeSheet({
             <ul>
               {req.all.map(({ node: r, met }) => (
                 <li key={r.id} className={met ? 'is-met' : ''}>
-                  <span aria-hidden="true">{met ? '✓' : '○'}</span> <RichText text={r.title} />
+                  <Icon name={met ? 'check' : 'circle'} size={16} /> <RichText text={r.title} />
                   <span className="sr-only">{met ? ' (learned)' : ' (not learned yet)'}</span>
                 </li>
               ))}
@@ -92,7 +93,7 @@ export function NodeSheet({
                 <ul>
                   {req.any.options.map(({ node: r, met }) => (
                     <li key={r.id} className={met ? 'is-met' : ''}>
-                      <span aria-hidden="true">{met ? '✓' : '○'}</span> <RichText text={r.title} />
+                      <Icon name={met ? 'check' : 'circle'} size={16} /> <RichText text={r.title} />
                       <span className="sr-only">{met ? ' (learned)' : ' (not learned yet)'}</span>
                     </li>
                   ))}

@@ -1,13 +1,14 @@
 import { MASTERY_THRESHOLD, PASS_THRESHOLD } from '../content'
 import { XP_PER_CORRECT } from '../game/scoring'
 import type { LessonOutcome } from '../game/scoring'
+import { Icon } from '../ui/Icon'
 
 function headline(o: LessonOutcome) {
-  if (o.newRank === 2 && o.previousRank < 2) return { title: 'Mastered!', icon: '★★' }
-  if (o.newRank === 1 && o.previousRank === 0) return { title: 'Skill learned!', icon: '★' }
-  if (o.perfect) return { title: 'Perfect run!', icon: '✦' }
-  if (o.passed) return { title: 'Nice practice!', icon: '✓' }
-  return { title: 'Keep going', icon: '↻' }
+  if (o.newRank === 2 && o.previousRank < 2) return { title: 'Mastered!', icon: 'award' }
+  if (o.newRank === 1 && o.previousRank === 0) return { title: 'Skill learned!', icon: 'star' }
+  if (o.perfect) return { title: 'Perfect run!', icon: 'sparkles' }
+  if (o.passed) return { title: 'Nice practice!', icon: 'check' }
+  return { title: 'Keep going', icon: 'redo' }
 }
 
 function rankNote(o: LessonOutcome) {
@@ -44,7 +45,7 @@ export function Results({
   return (
     <main className="results">
       <div className={`results-badge${outcome.passed ? ' is-pass' : ''}`} aria-hidden="true">
-        {h.icon}
+        <Icon name={h.icon} size={36} />
       </div>
       <h1>{h.title}</h1>
       <p className="results-node">{title}</p>
