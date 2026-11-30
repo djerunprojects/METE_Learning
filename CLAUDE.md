@@ -3,6 +3,27 @@
 ## Working rule
 Always plan the project with the user and get explicit approval before writing any code.
 
+## UI rules (apply to every new screen, component and feature)
+The app uses the **Editorial Grid** theme with a Swiss-style sans-serif font. Anything new must match it:
+- **Tokens only:** use the CSS variables in `:root` of `src/index.css` (`--bg`, `--surface`, `--surface-2`, `--text`,
+  `--muted`, `--border`, `--rule`, `--primary` burgundy, `--accent` gold, `--good`, `--bad`, `--radius`, `--radius-sm`,
+  `--shadow`, `--font-sans`, `--page-max`, `--gutter`). No hard-coded colors, fonts or radii. Both light and dark mode
+  must work through the tokens.
+- **Type:** one sans-serif family (Helvetica Neue / Helvetica / Arial). Bold, tightly spaced headings; small uppercase
+  labels with letter spacing for kickers (`.lesson-branch`); body text at least 16px, nothing under 12px.
+- **Shapes:** small radii (4–6px), thin borders, a rule under page titles and double rules under section headings,
+  almost no shadows. Cards are `--surface` on the `--bg` paper background.
+- **Icons:** SVG from `src/ui/Icon.tsx` (add new icons there in the same 24×24, 2px-stroke style). Never use emoji or
+  text symbols (✓ ★ → ✕ ▲) as icons.
+- **Accessibility:** text contrast at least 4.5:1 (3:1 for large text and icons), touch targets at least 44px,
+  visible keyboard focus, `prefers-reduced-motion` respected, labels on icon-only buttons, color never the only signal.
+- **Layout:** pages use `--page-max` with `--gutter`; grids grow with the screen (auto-fill columns) and never squeeze
+  text; reading text keeps a comfortable measure (~72ch) with side panels on wide screens; lessons and questions stay
+  a single focused column. No horizontal page scrolling at any width; long words must wrap, not overflow.
+- **Hover** effects only inside `@media (hover: hover)`.
+- **Check before delivering:** screenshots on phone (390px) and desktop (1440px+) in light and dark mode, a text-overflow
+  scan, and a contrast/touch-target audit. The `ui-ux-pro-max` skill (`.claude/skills/`) can be used for guidance.
+
 ## Project
 METE Learning: a personal web app for learning metallurgical & materials engineering
 through a skill tree with XP, player levels and two ranks per node (Learned, Mastered).
@@ -43,8 +64,5 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:
   `or` = put in order (items in the correct order), `ch` = multiple choice with a read-only chart (any diagram).
   "Spot the defect" questions are pick-region questions on the sketch diagrams (casting, weld, fatigue surface, micrograph).
-- UI style: "Editorial Grid" (see the theme section at the end of `src/index.css`): paper/ink colors, burgundy
-  primary, gold accent, one sans-serif typeface (Helvetica Neue / Helvetica / Arial) with bold tight headings, thin rules, small radii, light and dark mode via tokens.
-  Icons come from `src/ui/Icon.tsx` (SVG); do not use text symbols as icons. Touch targets are at least 44px.
 - Content language: English. Style: clean and friendly, accurate to the source material.
 - Run `npm test` after content changes (integrity checks in `src/content/content.test.ts`).
