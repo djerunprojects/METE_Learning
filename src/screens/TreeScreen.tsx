@@ -154,7 +154,7 @@ export function TreeScreen({
     <>
       <main className="tree">
         <div className="tree-intro">
-          <h1>METE Skill Tree</h1>
+          <h1>Metallurgical and Materials Engineering Skill Tree</h1>
           <p>
             {learned}/{nodes.length} skills learned · {mastered} mastered. Tap a skill to see what it needs.
           </p>

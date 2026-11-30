@@ -3676,3 +3676,8 @@ h3,
     text-decoration: underline;
   }
 }
+
+/* Long page titles wrap into even lines instead of leaving one word alone. */
+.tree-intro h1 {
+  text-wrap: balance;
+}
