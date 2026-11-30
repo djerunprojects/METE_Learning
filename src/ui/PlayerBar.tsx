@@ -1,7 +1,9 @@
 import { levelInfo } from '../game/levels'
 import { Icon } from './Icon'
 
-export type Tab = 'home' | 'tree' | 'skills' | 'library' | 'settings'
+import type { TabId } from '../game/route'
+
+export type Tab = TabId
 
 /** Sticky header: level, XP bar, streak and the Home / Tree / Skills / Library tabs. */
 export function PlayerBar({
@@ -66,21 +68,25 @@ export function PlayerBar({
         <div className="tabs-inner">
           {(
             [
-              ['home', 'Home', 'home'],
-              ['tree', 'Skill tree', 'tree'],
-              ['skills', 'My skills', 'award'],
-              ['library', 'Library', 'book'],
+              ['home', 'Home', 'Home', 'home'],
+              ['tree', 'Skill tree', 'Tree', 'tree'],
+              ['skills', 'My skills', 'Skills', 'award'],
+              ['library', 'Library', 'Library', 'book'],
+              ['tools', 'Tools', 'Tools', 'tool'],
+              ['cases', 'Case studies', 'Cases', 'clipboard'],
             ] as const
-          ).map(([id, label, icon]) => (
+          ).map(([id, label, short, icon]) => (
             <button
               key={id}
               type="button"
               className={`tab${tab === id ? ' is-active' : ''}`}
               aria-current={tab === id ? 'page' : undefined}
+              aria-label={label}
               onClick={() => onTab(id)}
             >
               <Icon name={icon} size={18} />
-              {label}
+              <span className="tab-label-long">{label}</span>
+              <span className="tab-label-short">{short}</span>
             </button>
           ))}
         </div>

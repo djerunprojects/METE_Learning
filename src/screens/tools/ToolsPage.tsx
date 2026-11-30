@@ -6,10 +6,6 @@ import { TOOLS } from '../toolsList'
 export function ToolsPage({ onView, used }: { onView: (v: LibraryView) => void; used: string[] }) {
   return (
     <main className="library tool-page">
-      <button type="button" className="link-button back-link" onClick={() => onView({ kind: 'topics' })}>
-        <Icon name="chevron-left" size={18} />
-        Library
-      </button>
       <h1>Tools</h1>
       <p className="skills-intro">Interactive explorers: no questions and no XP, just a place to try things and see what happens.</p>
       <ul className="tools-grid">

@@ -3204,11 +3204,6 @@ h1 {
   }
 }
 
-@media (min-width: 1400px) {
-  .library-features {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
 
 /* ---- Chapter: reading column plus a side panel on wide screens. ---- */
 
@@ -5132,5 +5127,38 @@ h3,
   .loading-bar {
     animation: none;
     background: var(--primary);
+  }
+}
+
+/* Six tabs: equal widths with the icon above the label up to tablet width; short labels on phones. */
+.tab-label-short {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .tabs-inner {
+    gap: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.8125rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 520px) {
+  .tab-label-long {
+    display: none;
+  }
+  .tab-label-short {
+    display: inline;
   }
 }

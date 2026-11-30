@@ -20,8 +20,8 @@ describe('routes', () => {
     '#/library/material/ti-6al-4v',
     '#/library/material/ti-6al-4v?from=metallic-implants',
     '#/library/glossary',
-    '#/library/cases',
-    '#/library/cases/pump-shaft',
+    '#/cases',
+    '#/cases/pump-shaft',
     '#/library/papers',
     '#/tools',
     '#/tools/compare',
@@ -47,13 +47,21 @@ describe('routes', () => {
       expect(parseHash(h).page).toBe('notfound')
   })
 
+  it('maps old case study addresses to the Case studies tab', () => {
+    expect(toHash(parseHash('#/library/cases'))).toBe('#/cases')
+    expect(toHash(parseHash('#/library/cases/pump-shaft'))).toBe('#/cases/pump-shaft')
+    expect(parseHash('#/cases/a/b').page).toBe('notfound')
+  })
+
   it('cleans compare ids and limits them to three', () => {
     const r = parseHash('#/tools/compare?m=a,b,BAD,c,d') as Extract<Route, { page: 'library' }>
     expect(r.view).toEqual({ kind: 'compare', ids: ['a', 'b', 'c'] })
   })
 
   it('knows tabs and quiz pages', () => {
-    expect(tabOf(parseHash('#/tools/chart'))).toBe('library')
+    expect(tabOf(parseHash('#/tools/chart'))).toBe('tools')
+    expect(tabOf(parseHash('#/cases/pump-shaft'))).toBe('cases')
+    expect(tabOf(parseHash('#/library/chapter/fe-c-diagram'))).toBe('library')
     expect(tabOf(parseHash('#/practice/diffusion'))).toBeNull()
     expect(isQuiz(parseHash('#/review'))).toBe(true)
     expect(isQuiz(parseHash('#/learn/diffusion'))).toBe(false)

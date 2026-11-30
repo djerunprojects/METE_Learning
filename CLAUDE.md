@@ -72,7 +72,10 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Header: search (lazy `SearchPanel.tsx`, also opened with "/") and Settings (`SettingsScreen.tsx`: theme, text size,
   daily goal, backup/restore, reset, about and what's new). Achievements show on My skills and Home; a toast announces
   new badges.
-- Tools (Library → Tools, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
+- Tabs: Home, Skill tree, My skills, Library, Tools, Case studies (phones show short labels: Tree, Skills, Cases).
+  Tools and Case studies are their own tabs (`#/tools…`, `#/cases…`) but still render inside the lazy Library
+  screen; `tabOf` in `route.ts` maps their views to the tab. Old `#/library/cases…` addresses redirect.
+- Tools (Tools tab, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
   chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer. Charts measure their width (`useWidth`) so SVG text
   stays at real size (at least 12px).
 - Routing (`src/game/route.ts`): every screen has a hash address (`#/home`, `#/library/chapter/<id>`,

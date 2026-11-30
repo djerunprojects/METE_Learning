@@ -20,8 +20,14 @@ const ID = /^[a-z0-9-]{1,80}$/
 const PHASE_IDS = ['cu-ni', 'pb-sn', 'fe-c']
 
 /** The main tab a route belongs to (for the tab bar and "Back to …" labels). */
-export function tabOf(r: Route): 'home' | 'tree' | 'skills' | 'library' | 'settings' | null {
-  if (r.page === 'home' || r.page === 'tree' || r.page === 'skills' || r.page === 'library' || r.page === 'settings') return r.page
+export type TabId = 'home' | 'tree' | 'skills' | 'library' | 'tools' | 'cases' | 'settings'
+
+const TOOL_VIEWS = new Set(['tools', 'compare', 'chart', 'phase', 'ttt'])
+const CASE_VIEWS = new Set(['cases', 'case'])
+
+export function tabOf(r: Route): TabId | null {
+  if (r.page === 'library') return TOOL_VIEWS.has(r.view.kind) ? 'tools' : CASE_VIEWS.has(r.view.kind) ? 'cases' : 'library'
+  if (r.page === 'home' || r.page === 'tree' || r.page === 'skills' || r.page === 'settings') return r.page
   return null
 }
 
@@ -50,6 +56,7 @@ export function parseHash(hash: string): Route {
     if (parts.length === 2) {
       if (b === 'materials') return lib({ kind: 'materials' })
       if (b === 'glossary') return lib({ kind: 'glossary' })
+      // Old addresses (before Case studies got its own tab); toHash gives the new ones.
       if (b === 'cases') return lib({ kind: 'cases' })
       if (b === 'papers') return lib({ kind: 'papers' })
     }
@@ -62,6 +69,11 @@ export function parseHash(hash: string): Route {
         return lib(from ? { kind: 'material', id: c, from } : { kind: 'material', id: c })
       }
     }
+    return notFound
+  }
+  if (a === 'cases') {
+    if (parts.length === 1) return lib({ kind: 'cases' })
+    if (parts.length === 2 && id(b)) return lib({ kind: 'case', id: b })
     return notFound
   }
   if (a === 'tools') {
@@ -94,9 +106,9 @@ export function libraryHash(v: LibraryView): string {
     case 'glossary':
       return '#/library/glossary'
     case 'cases':
-      return '#/library/cases'
+      return '#/cases'
     case 'case':
-      return `#/library/cases/${v.id}`
+      return `#/cases/${v.id}`
     case 'papers':
       return '#/library/papers'
     case 'tools':

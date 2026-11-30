@@ -10,13 +10,10 @@ import { RichText } from '../ui/RichText'
 import { Icon } from '../ui/Icon'
 
 /** List of all case studies, with a ✓ on finished ones. */
-export function CaseList({ done, onOpen, onBack }: { done: string[]; onOpen: (id: string) => void; onBack: () => void }) {
+export function CaseList({ done, onOpen }: { done: string[]; onOpen: (id: string) => void }) {
   const finished = caseStudies.filter((c) => done.includes(c.id)).length
   return (
     <main className="library">
-      <button type="button" className="link-button back-link" onClick={onBack}>
-        <Icon name="chevron-left" size={18} />Library
-      </button>
       <h1>Case studies</h1>
       <p className="skills-intro">
         Work through real-style investigations step by step. Each case gives <strong>{CASE_XP} XP</strong> the first time you finish it.{' '}

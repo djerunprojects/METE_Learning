@@ -69,7 +69,14 @@ function initialRoute(): Route {
     window.history.replaceState(null, '', '#/home')
     return { page: 'home' }
   }
+  canonicalize(r)
   return r
+}
+
+/** Rewrites old or alternative addresses (e.g. #/library/cases) to the current one, without a history entry. */
+function canonicalize(r: Route) {
+  const hash = toHash(r)
+  if (r.page !== 'notfound' && window.location.hash && hash !== window.location.hash) window.history.replaceState(null, '', hash)
 }
 
 /** One practice or review session. Questions are picked once when it starts. */
@@ -208,6 +215,7 @@ function App() {
         next = { page: 'home' }
         window.history.replaceState(null, '', '#/home')
       }
+      canonicalize(next)
       if (tabOf(next)) setOrigin(next)
       if (isQuiz(next)) setRun((n) => n + 1)
       setRoute(next)
@@ -218,7 +226,16 @@ function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  const goTab = (t: Tab) => navigate(t === 'library' ? { page: 'library', view: { kind: 'topics' } } : { page: t })
+  const goTab = (t: Tab) =>
+    navigate(
+      t === 'library'
+        ? { page: 'library', view: { kind: 'topics' } }
+        : t === 'tools'
+          ? { page: 'library', view: { kind: 'tools' } }
+          : t === 'cases'
+            ? { page: 'library', view: { kind: 'cases' } }
+            : { page: t },
+    )
   const openLibrary = (view: LibraryView) => navigate({ page: 'library', view })
   const backToOrigin = () => navigate(origin, { replace: true })
   const toHome = () => navigate({ page: 'home' })
@@ -383,7 +400,19 @@ function App() {
           levelUp={results.levelAfter > results.levelBefore ? results.levelAfter : null}
           onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
           onHome={backToOrigin}
-          homeLabel={back === 'tree' ? 'Back to tree' : back === 'library' ? 'Back to library' : back === 'skills' ? 'Back to my skills' : 'Back to home'}
+          homeLabel={
+            back === 'tree'
+              ? 'Back to tree'
+              : back === 'library'
+                ? 'Back to library'
+                : back === 'tools'
+                  ? 'Back to tools'
+                  : back === 'cases'
+                    ? 'Back to case studies'
+                    : back === 'skills'
+                      ? 'Back to my skills'
+                      : 'Back to home'
+          }
         />
       )
     }

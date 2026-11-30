@@ -171,29 +171,11 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
       ) : (
         <>
           <div className="library-features">
-          <button type="button" className="topic-card encyclopedia-card tools-card" onClick={() => onView({ kind: 'tools' })}>
-            <span className="topic-name">Tools</span>
-            <span className="topic-desc">
-              Compare materials, explore a material selection chart, and play with phase diagrams and TTT/CCT curves.
-            </span>
-            <span className="topic-count">
-              Open <Icon name="arrow-right" size={16} />
-            </span>
-          </button>
           <button type="button" className="topic-card encyclopedia-card" onClick={() => onView({ kind: 'materials' })}>
             <span className="topic-name">Materials encyclopedia</span>
             <span className="topic-desc">
               Typical properties, uses and selection notes for {materials.length} engineering materials. Filter by class and sort by any
               property.
-            </span>
-            <span className="topic-count">
-              Open <Icon name="arrow-right" size={16} />
-            </span>
-          </button>
-          <button type="button" className="topic-card encyclopedia-card cases-card" onClick={() => onView({ kind: 'cases' })}>
-            <span className="topic-name">Case studies</span>
-            <span className="topic-desc">
-              {caseStudies.length} interactive failure investigations and material selection problems. Earn XP the first time you solve each.
             </span>
             <span className="topic-count">
               Open <Icon name="arrow-right" size={16} />
@@ -522,7 +504,7 @@ export default function LibraryScreen({
       />
     )
   if (view.kind === 'ttt') return <TttExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ttt')} />
-  if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} onBack={() => onView({ kind: 'topics' })} />
+  if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} />
   if (view.kind === 'case') {
     const study = caseStudies.find((c) => c.id === view.id)
     if (study)
