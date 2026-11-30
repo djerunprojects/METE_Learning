@@ -28,6 +28,8 @@ import { appPlusA } from './app-plus-a'
 import { appPlusB } from './app-plus-b'
 import { diagramPlus } from './diagram-plus'
 import { newTypeQuestions } from './new-types'
+import { deepStructure } from './deep-structure'
+import { deepThermoKinetics } from './deep-thermo-kinetics'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -60,4 +62,6 @@ export const questions: Question[] = [
   ...appPlusB,
   ...diagramPlus,
   ...newTypeQuestions,
+  ...deepStructure,
+  ...deepThermoKinetics,
 ]
