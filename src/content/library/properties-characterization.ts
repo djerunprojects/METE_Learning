@@ -100,7 +100,7 @@ export const propertiesChapters: LibraryChapter[] = [
       'The **Larson–Miller parameter** combines temperature and time so short tests can predict long service lives.',
     ],
     equations: ['creep-rate', 'paris-law', 'larson-miller'],
-    diagram: 's_n',
+    diagram: ['s_n', 'goodman', 'creep_curve'],
     terms: [
       { term: 'Fatigue', definition: 'Failure caused by repeated stress cycles below the static strength.' },
       { term: 'Fatigue limit', definition: 'The stress amplitude below which some steels survive an indefinite number of cycles.' },

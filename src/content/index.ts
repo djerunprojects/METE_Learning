@@ -26,6 +26,7 @@ import { discPlusC } from './questions/disc-plus-c'
 import { discPlusD } from './questions/disc-plus-d'
 import { appPlusA } from './questions/app-plus-a'
 import { appPlusB } from './questions/app-plus-b'
+import { diagramPlus } from './questions/diagram-plus'
 
 export { branches, nodes } from './tree'
 export { lessons, lessonList } from './lessons'
@@ -63,4 +64,5 @@ export const questions: Question[] = [
   ...discPlusD,
   ...appPlusA,
   ...appPlusB,
+  ...diagramPlus,
 ]

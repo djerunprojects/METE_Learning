@@ -138,6 +138,13 @@ export type DiagramId =
   | 'cu_ni'
   | 'jominy'
   | 's_n'
+  | 'ellingham'
+  | 'pourbaix_fe'
+  | 'cct_eutectoid'
+  | 'creep_curve'
+  | 'goodman'
+  | 'ashby_strength_density'
+  | 'al_cu'
 
 // ---------------------------------------------------------------------------
 // Formulas — written once in `formulas.ts` and referenced by id from questions
@@ -203,8 +210,8 @@ export interface LibraryChapter {
   keyIdeas: string[]
   /** Formula ids from `formulas.ts`. */
   equations: string[]
-  /** Optional diagram shown with all regions labelled. */
-  diagram?: DiagramId
+  /** Optional diagram(s) shown with all regions labelled. */
+  diagram?: DiagramId | DiagramId[]
   terms: LibraryTerm[]
   /** Textbook chapters this summary is based on, e.g. "Callister & Rethwisch, ch. 9". */
   sources: string[]

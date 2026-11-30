@@ -7,5 +7,5 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   // The bundle is mostly lesson text (~160 kB gzipped), which is fine for a single-page app.
-  build: { chunkSizeWarningLimit: 1000 },
+  build: { chunkSizeWarningLimit: 1500 },
 })

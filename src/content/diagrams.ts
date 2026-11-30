@@ -116,4 +116,77 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'below_limit', label: 'Below the steel’s fatigue (endurance) limit' },
     ],
   },
+  ellingham: {
+    id: 'ellingham',
+    title: 'Ellingham diagram (schematic): standard Gibbs energy of oxide formation per mol O₂',
+    regions: [
+      { id: 'noble', label: 'Easily reduced oxides (Cu₂O, NiO): high, near ΔG° = 0' },
+      { id: 'middle', label: 'Oxides reduced by carbon or CO at high temperature (FeO, Cr₂O₃)' },
+      { id: 'stable', label: 'Very stable oxides (Al₂O₃, CaO): carbon cannot reduce them at practical temperatures' },
+      { id: 'crossing', label: 'Where the C → CO line crosses the Fe → FeO line: above this temperature carbon reduces FeO' },
+    ],
+  },
+  pourbaix_fe: {
+    id: 'pourbaix_fe',
+    title: 'Simplified Pourbaix diagram for iron in water at 25 °C (dashed: water stability limits)',
+    regions: [
+      { id: 'immunity', label: 'Immunity: metallic Fe is stable' },
+      { id: 'corrosion_fe2', label: 'Corrosion: soluble Fe²⁺ ions' },
+      { id: 'corrosion_fe3', label: 'Corrosion: soluble Fe³⁺ ions (acidic and oxidizing)' },
+      { id: 'passivation', label: 'Passivation: solid iron oxides (Fe₂O₃, Fe₃O₄)' },
+    ],
+  },
+  cct_eutectoid: {
+    id: 'cct_eutectoid',
+    title: 'CCT diagram for a eutectoid steel, with slow, critical and fast cooling curves',
+    regions: [
+      { id: 'stable_austenite', label: 'Stable austenite (above 727 °C)' },
+      { id: 'pearlite', label: 'Pearlite forms during cooling' },
+      { id: 'austenite', label: 'Austenite not yet transformed' },
+      { id: 'martensite', label: 'Martensite (below Mₛ)' },
+    ],
+  },
+  creep_curve: {
+    id: 'creep_curve',
+    title: 'Creep curve: strain against time at constant load and high temperature',
+    regions: [
+      { id: 'primary', label: 'Primary creep (rate decreasing)' },
+      { id: 'secondary', label: 'Secondary (steady-state) creep: minimum, constant rate' },
+      { id: 'tertiary', label: 'Tertiary creep (rate increasing: necking, voids)' },
+      { id: 'rupture', label: 'Rupture' },
+    ],
+  },
+  goodman: {
+    id: 'goodman',
+    title: 'Goodman diagram: alternating stress against mean stress (dashed: Gerber parabola; dotted: Soderberg line to the yield strength)',
+    regions: [
+      { id: 'safe', label: 'Safe region: infinite life predicted' },
+      { id: 'failure', label: 'Fatigue failure predicted' },
+      { id: 'fatigue_limit', label: 'Fatigue limit (fully reversed loading, zero mean stress)' },
+      { id: 'uts', label: 'Tensile strength (static failure, no alternating stress)' },
+    ],
+  },
+  ashby_strength_density: {
+    id: 'ashby_strength_density',
+    title: 'Ashby chart: strength against density (log scales), with a line of constant σ/ρ',
+    regions: [
+      { id: 'foams', label: 'Foams' },
+      { id: 'elastomers', label: 'Elastomers' },
+      { id: 'polymers', label: 'Polymers' },
+      { id: 'woods', label: 'Woods (along the grain)' },
+      { id: 'composites', label: 'Composites (CFRP, GFRP)' },
+      { id: 'metals', label: 'Metals and alloys' },
+      { id: 'ceramics', label: 'Technical ceramics (compressive strength)' },
+    ],
+  },
+  al_cu: {
+    id: 'al_cu',
+    title: 'Aluminum-rich end of the Al–Cu phase diagram (dashed line: Al–4 wt% Cu alloy)',
+    regions: [
+      { id: 'liquid', label: 'L (liquid)' },
+      { id: 'alpha_l', label: 'α + L' },
+      { id: 'alpha', label: 'α (aluminum-rich solid solution)' },
+      { id: 'alpha_theta', label: 'α + θ (CuAl₂)' },
+    ],
+  },
 }

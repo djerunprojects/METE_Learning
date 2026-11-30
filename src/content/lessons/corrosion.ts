@@ -26,8 +26,10 @@ export const corrosionLessons: SkillLesson[] = [
       },
       {
         title: 'Passivity and rate',
+        diagram: 'pourbaix_fe',
         body: [
           '**Passivity**: a few-nanometer protective oxide film greatly slows corrosion (stainless steel with at least about 11–12% Cr, aluminum, titanium).',
+          'A **Pourbaix diagram** maps, by potential and pH, where a metal is **immune**, **corrodes** or **passivates**.',
           'Corrosion usually speeds up with **temperature**. Since it is electrochemical, mass loss follows **Faraday’s law**: more corrosion current → more metal lost.',
         ],
         formula: 'faraday',

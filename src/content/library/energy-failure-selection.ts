@@ -207,7 +207,7 @@ export const selectionChapters: LibraryChapter[] = [
       'Charts can include **cost** and **embodied energy**, so economic and environmental targets fit the same method.',
     ],
     equations: ['index-tie', 'index-beam', 'index-panel'],
-    diagram: 'ashby_modulus_density',
+    diagram: ['ashby_modulus_density', 'ashby_strength_density'],
     terms: [
       { term: 'Material property chart', definition: 'A log–log plot of two properties for many materials.' },
       { term: 'Performance index', definition: 'A combination of properties that measures how well a material suits a design goal.' },

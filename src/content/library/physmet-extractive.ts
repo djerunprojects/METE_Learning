@@ -99,7 +99,7 @@ export const physmetChapters: LibraryChapter[] = [
       'These alloys **lose strength in service** if heated too much, which limits their temperature range. Welding can overage the HAZ.',
     ],
     equations: [],
-    diagram: 'aging_curve',
+    diagram: ['al_cu', 'aging_curve'],
     terms: [
       { term: 'Solution heat treatment', definition: 'Heating to dissolve the solute into a single solid solution.' },
       { term: 'Supersaturated solid solution', definition: 'A solid solution holding more solute than equilibrium allows.' },
@@ -156,6 +156,7 @@ export const extractiveChapters: LibraryChapter[] = [
       'Very stable oxides (Al, Mg, Ti) cannot be reduced by carbon at practical temperatures, so they need **electrolysis** or a **metallothermic** route instead.',
     ],
     equations: ['gibbs-free-energy'],
+    diagram: 'ellingham',
     terms: [
       { term: 'Ellingham diagram', definition: 'A plot of the standard Gibbs energy of oxide formation against temperature.' },
       { term: 'Roasting', definition: 'Heating an ore in air to convert sulfides into oxides.' },

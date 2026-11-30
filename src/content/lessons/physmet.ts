@@ -124,6 +124,7 @@ export const physmetLessons: SkillLesson[] = [
     cards: [
       {
         title: 'Three steps',
+        diagram: 'al_cu',
         body: [
           '1. **Solution treat**: heat to dissolve the alloying elements into a single phase.',
           '2. **Quench**: trap them in a **supersaturated** solid solution, before coarse particles can form.',

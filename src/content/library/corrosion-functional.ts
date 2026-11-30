@@ -19,6 +19,7 @@ export const corrosionChapters: LibraryChapter[] = [
       'The **Pourbaix diagram** maps potential against pH to show where a metal is **immune**, **corroding** or **passive**.',
     ],
     equations: ['faraday'],
+    diagram: 'pourbaix_fe',
     terms: [
       { term: 'Anode', definition: 'The electrode where oxidation happens and metal dissolves.' },
       { term: 'Cathode', definition: 'The electrode where reduction happens and electrons are consumed.' },

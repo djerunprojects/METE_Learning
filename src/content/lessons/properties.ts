@@ -143,6 +143,7 @@ export const propertiesLessons: SkillLesson[] = [
       },
       {
         title: 'Creep',
+        diagram: 'creep_curve',
         body: [
           '**Creep** is slow, time-dependent deformation under constant load. For metals it matters above about **0.4 T_m** (in kelvin); lead creeps even at room temperature.',
           'A creep curve has a **primary** stage (rate falling), a **secondary** stage (nearly constant rate) and a **tertiary** stage (rate accelerating to rupture).',

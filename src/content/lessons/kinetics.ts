@@ -117,6 +117,7 @@ export const kineticsLessons: SkillLesson[] = [
       },
       {
         title: 'Continuous cooling and hardenability',
+        diagram: 'cct_eutectoid',
         body: [
           'Real parts cool continuously, so **CCT diagrams** are used for heat treatment. Their curves sit at longer times and lower temperatures than TTT curves.',
           'The **critical cooling rate** is the slowest cooling that still avoids the nose and gives martensite.',

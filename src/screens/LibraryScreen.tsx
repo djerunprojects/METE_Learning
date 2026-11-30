@@ -293,8 +293,10 @@ function Chapter({
 
       {chapter.diagram && (
         <section className="chapter-section">
-          <h2>Diagram</h2>
-          <RegionDiagram diagram={chapter.diagram} selected={null} onSelect={() => {}} checked answer="" />
+          <h2>{Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram'}</h2>
+          {[chapter.diagram].flat().map((d) => (
+            <RegionDiagram key={d} diagram={d} selected={null} onSelect={() => {}} checked answer="" />
+          ))}
         </section>
       )}
 

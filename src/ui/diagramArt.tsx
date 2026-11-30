@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { DiagramId } from '../content'
+import { moreDiagramArt } from './diagramArtMore'
 
 // SVG drawings for pick_region diagrams. Region ids must match `src/content/diagrams.ts`.
 // Each region is a clickable path; `label` is where its letter (A, B, …) is drawn.
@@ -550,4 +551,5 @@ export const diagramArt: Record<DiagramId, DiagramArt> = {
   cu_ni: cuNi,
   jominy,
   s_n: sn,
+  ...moreDiagramArt,
 }

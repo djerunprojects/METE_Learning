@@ -178,6 +178,7 @@ export const aeroChapters: LibraryChapter[] = [
       'Discs need strength and fatigue resistance rather than creep resistance, so they use fine-grained **powder metallurgy** or wrought alloys.',
     ],
     equations: ['creep-rate', 'larson-miller'],
+    diagram: 'creep_curve',
     terms: [
       { term: 'Superalloy', definition: 'An alloy (usually Ni, Co or Fe-Ni based) designed for strength at very high temperature.' },
       { term: 'γ′ (gamma prime)', definition: 'The ordered Ni₃(Al,Ti) precipitate that strengthens nickel superalloys.' },

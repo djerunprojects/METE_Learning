@@ -155,7 +155,7 @@ export const kineticsChapters: LibraryChapter[] = [
       'Long holds just below the eutectoid temperature give **spheroidite**: cementite balls in ferrite, the softest and most ductile form.',
     ],
     equations: [],
-    diagram: 'ttt_eutectoid',
+    diagram: ['ttt_eutectoid', 'cct_eutectoid'],
     terms: [
       { term: 'Isothermal transformation', definition: 'A phase change at constant temperature, as shown on a TTT diagram.' },
       { term: 'Bainite', definition: 'A fine ferrite–cementite microstructure that forms below the TTT nose.' },

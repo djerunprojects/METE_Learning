@@ -255,7 +255,7 @@ describe('library', () => {
   it('references existing formulas and diagrams', () => {
     for (const c of bodies) {
       for (const f of c.equations) expect(Object.keys(formulas), c.id).toContain(f)
-      if (c.diagram) expect(Object.keys(diagrams), c.id).toContain(c.diagram)
+      for (const d of [c.diagram ?? []].flat()) expect(Object.keys(diagrams), c.id).toContain(d)
     }
   })
 

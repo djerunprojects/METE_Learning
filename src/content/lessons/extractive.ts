@@ -45,6 +45,7 @@ export const extractiveLessons: SkillLesson[] = [
     cards: [
       {
         title: 'Reading an Ellingham diagram',
+        diagram: 'ellingham',
         body: [
           'The Ellingham diagram plots **ΔG° for forming oxides** against temperature. **Lower lines = more stable oxides** (e.g. Al₂O₃, CaO), harder to reduce.',
           'A metal can reduce another metal’s oxide if **its own oxide line lies lower** at that temperature. Aluminum reduces Cr₂O₃ in the thermite process.',
