@@ -35,6 +35,7 @@ import { deepMetallurgy } from './deep-metallurgy'
 import { deepProcessingCeramics } from './deep-processing-ceramics'
 import { deepPolymersComposites } from './deep-polymers-composites'
 import { deepCorrosionFunctional } from './deep-corrosion-functional'
+import { deepBio } from './deep-bio'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -74,4 +75,5 @@ export const questions: Question[] = [
   ...deepProcessingCeramics,
   ...deepPolymersComposites,
   ...deepCorrosionFunctional,
+  ...deepBio,
 ]
