@@ -157,6 +157,7 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
         </section>
       ) : (
         <>
+          <div className="library-features">
           <button type="button" className="topic-card encyclopedia-card" onClick={() => onView({ kind: 'materials' })}>
             <span className="topic-name">Materials encyclopedia</span>
             <span className="topic-desc">
@@ -190,6 +191,7 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
               Open <Icon name="arrow-right" size={16} />
             </span>
           </button>
+          </div>
           {bookmarks.length > 0 && (
             <section className="library-layer" aria-labelledby="lib-bookmarks">
               <h2 id="lib-bookmarks" className="section-title">
@@ -306,122 +308,124 @@ function Chapter({
         </button>
       </div>
 
-      <section className="chapter-section">
-        <h2>Overview</h2>
-        <div className="reader-text">
-          <LessonText body={chapter.overview} />
-        </div>
-      </section>
-
-      <section className="chapter-section">
-        <h2>Key ideas</h2>
-        <div className="reader-text">
-          <LessonText body={chapter.keyIdeas.map((k) => `- ${k}`)} />
-        </div>
-      </section>
-
-      {chapter.equations.length > 0 && (
-        <section className="chapter-section">
-          <h2>Key equations</h2>
-          <p className="chapter-hint">Hover or tap a formula to see its symbols and units.</p>
-          <div className="chapter-equations">
-            {chapter.equations.map((id) => (
-              <Formula key={id} id={id} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {chapter.diagram && (
-        <section className="chapter-section">
-          <h2>{Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram'}</h2>
-          {[chapter.diagram].flat().map((d) => (
-            <RegionDiagram key={d} diagram={d} selected={null} onSelect={() => {}} checked answer="" />
-          ))}
-        </section>
-      )}
-
-      <section className="chapter-section">
-        <h2>Key terms</h2>
-        <dl className="term-list">
-          {chapter.terms.map((t) => (
-            <div key={t.term} className="term">
-              <dt>
-                <RichText text={t.term} />
-              </dt>
-              <dd>
-                <RichText text={t.definition} />
-              </dd>
+      <div className="chapter-layout">
+        <article className="chapter-main">
+          <section className="chapter-section">
+            <h2>Overview</h2>
+            <div className="reader-text">
+              <LessonText body={chapter.overview} />
             </div>
-          ))}
-        </dl>
-      </section>
+          </section>
 
-      <section className="chapter-section chapter-sources">
-        <h2>Sources</h2>
-        <ul>
-          {chapter.sources.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <p className="chapter-hint">Summarized in our own words; see the books for full treatment.</p>
-      </section>
+          <section className="chapter-section">
+            <h2>Key ideas</h2>
+            <div className="reader-text">
+              <LessonText body={chapter.keyIdeas.map((k) => `- ${k}`)} />
+            </div>
+          </section>
 
-      {(chapterMaterials[entry.id] ?? []).length > 0 && (
-        <section className="chapter-section">
-          <h2>Related materials</h2>
-          <ul className="related-materials">
-            {chapterMaterials[entry.id].map((id) => {
-              const m = materials.find((x) => x.id === id)!
-              return (
-                <li key={id}>
-                  <button type="button" className="related-chip" onClick={() => onView({ kind: 'material', id, from: entry.id })}>
-                    <RichText text={m.name} />
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
+          {chapter.equations.length > 0 && (
+            <section className="chapter-section">
+              <h2>Key equations</h2>
+              <p className="chapter-hint">Hover or tap a formula to see its symbols and units.</p>
+              <div className="chapter-equations">
+                {chapter.equations.map((id) => (
+                  <Formula key={id} id={id} />
+                ))}
+              </div>
+            </section>
+          )}
 
-      {papers.some((p) => p.chapters.includes(entry.id)) && (
-        <section className="chapter-section">
-          <h2>Landmark papers</h2>
-          <ul className="paper-list">
-            {papers
-              .filter((p) => p.chapters.includes(entry.id))
-              .sort((a, b) => a.year - b.year)
-              .map((p) => (
-                <PaperCard key={p.doi} paper={p} showChapters={false} />
+          {chapter.diagram && (
+            <section className="chapter-section">
+              <h2>{Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram'}</h2>
+              {[chapter.diagram].flat().map((d) => (
+                <RegionDiagram key={d} diagram={d} selected={null} onSelect={() => {}} checked answer="" />
               ))}
-          </ul>
-        </section>
-      )}
+            </section>
+          )}
 
-      <button
-        type="button"
-        className={`${isRead ? 'secondary' : 'primary'} mark-read`}
-        aria-pressed={isRead}
-        onClick={() => onToggle('read', entry.id)}
-      >
-        {isRead ? (
-          <>
-            <Icon name="check" size={18} /> Read · tap to undo
-          </>
-        ) : (
-          'Mark as read'
-        )}
-      </button>
+          <section className="chapter-section">
+            <h2>Key terms</h2>
+            <dl className="term-list">
+              {chapter.terms.map((t) => (
+                <div key={t.term} className="term">
+                  <dt>
+                    <RichText text={t.term} />
+                  </dt>
+                  <dd>
+                    <RichText text={t.definition} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-      {entry.nodeId && lessons[entry.nodeId] && (
-        <p className="chapter-related">
-          Related skill in the tree: <strong>{entry.title}</strong>.{' '}
-          <button type="button" className="link-button" onClick={() => onRead(entry.nodeId!)}>
-            Read its lesson
+          <section className="chapter-section chapter-sources">
+            <h2>Sources</h2>
+            <ul>
+              {chapter.sources.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <p className="chapter-hint">Summarized in our own words; see the books for full treatment.</p>
+          </section>
+          <button
+            type="button"
+            className={`${isRead ? 'secondary' : 'primary'} mark-read`}
+            aria-pressed={isRead}
+            onClick={() => onToggle('read', entry.id)}
+          >
+            {isRead ? (
+              <>
+                <Icon name="check" size={18} /> Read · tap to undo
+              </>
+            ) : (
+              'Mark as read'
+            )}
           </button>
-        </p>
-      )}
+        </article>
+        <aside className="chapter-aside" aria-label="Related">
+          {entry.nodeId && lessons[entry.nodeId] && (
+            <p className="chapter-related">
+              Related skill in the tree: <strong>{entry.title}</strong>.{' '}
+              <button type="button" className="link-button" onClick={() => onRead(entry.nodeId!)}>
+                Read its lesson
+              </button>
+            </p>
+          )}
+          {(chapterMaterials[entry.id] ?? []).length > 0 && (
+            <section className="chapter-section">
+              <h2>Related materials</h2>
+              <ul className="related-materials">
+                {chapterMaterials[entry.id].map((id) => {
+                  const m = materials.find((x) => x.id === id)!
+                  return (
+                    <li key={id}>
+                      <button type="button" className="related-chip" onClick={() => onView({ kind: 'material', id, from: entry.id })}>
+                        <RichText text={m.name} />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
+          {papers.some((p) => p.chapters.includes(entry.id)) && (
+            <section className="chapter-section">
+              <h2>Landmark papers</h2>
+              <ul className="paper-list">
+                {papers
+                  .filter((p) => p.chapters.includes(entry.id))
+                  .sort((a, b) => a.year - b.year)
+                  .map((p) => (
+                    <PaperCard key={p.doi} paper={p} showChapters={false} />
+                  ))}
+              </ul>
+            </section>
+          )}
+        </aside>
+      </div>
 
       <nav className="chapter-nav" aria-label="Chapters">
         {prev ? (

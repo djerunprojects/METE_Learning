@@ -22,6 +22,8 @@
   --shadow: 0 1px 0 rgb(31 27 22 / 6%), 0 2px 8px rgb(31 27 22 / 5%);
   --radius: 6px;
   --radius-sm: 4px;
+  --page-max: 1680px;
+  --gutter: clamp(16px, 3.5vw, 48px);
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Iowan Old Style', 'Charter', 'Source Serif Pro', 'Source Serif 4', Georgia, 'Times New Roman', serif;
   font-family: var(--font-sans);
@@ -3021,4 +3023,178 @@ h1 {
 .chapter .chapter-head h1 {
   border-bottom: 0;
   margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   Layout: use the screen width. Pages grow to --page-max with fluid gutters;
+   reading text keeps a comfortable measure and side panels use the extra space.
+   ========================================================================== */
+
+.player-bar-inner,
+.tabs-inner,
+.tree,
+.skills,
+.library {
+  max-width: var(--page-max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.tree,
+.skills,
+.library {
+  padding-top: 24px;
+}
+
+/* ---- Skill tree: columns wrap into rows on wide screens instead of squeezing. ---- */
+
+.branch-row {
+  grid-auto-columns: minmax(230px, 78vw);
+}
+
+@media (min-width: 760px) {
+  .branch-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    overflow-x: visible;
+    align-items: start;
+  }
+}
+
+.layer-root .branch-row {
+  grid-template-columns: minmax(230px, 300px);
+  grid-auto-columns: minmax(230px, 300px);
+}
+
+.node-title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.node-body {
+  min-width: 0;
+}
+
+.branch {
+  min-width: 0;
+}
+
+/* ---- My skills: two columns of skill rows on wide screens. ---- */
+
+@media (min-width: 1100px) {
+  .skill-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Library ---- */
+
+.topic-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.material-list {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (min-width: 1100px) {
+  .paper-list:not(.chapter-aside .paper-list) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chapter-list:not(.is-numbered) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.encyclopedia-card + .encyclopedia-card {
+  margin-top: 0;
+}
+
+/* Feature cards (encyclopedia, cases, papers, glossary) sit in a grid. */
+.library > .encyclopedia-card {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .library-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .library-features .encyclopedia-card {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .library-features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Chapter: reading column plus a side panel on wide screens. ---- */
+
+.chapter {
+  max-width: var(--page-max);
+}
+
+.chapter-head {
+  max-width: none;
+}
+
+.chapter-layout {
+  display: grid;
+  gap: 8px 48px;
+}
+
+.chapter-main {
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.chapter-aside {
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .chapter-layout {
+    grid-template-columns: minmax(0, 72ch) minmax(300px, 1fr);
+    align-items: start;
+  }
+  .chapter-aside {
+    position: sticky;
+    top: 130px;
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    padding: 4px 4px 16px 24px;
+    border-left: 1px solid var(--border);
+  }
+  .chapter-aside .chapter-section:first-child,
+  .chapter-aside .chapter-related:first-child {
+    margin-top: 0;
+  }
+}
+
+.chapter-nav {
+  max-width: none;
+}
+
+/* Material detail and case pages read like chapters. */
+.library.chapter.case .case-card,
+.library.chapter .property-table {
+  max-width: 900px;
+}
+
+.chapter-nav .secondary {
+  white-space: normal;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.material-sort select {
+  max-width: 420px;
 }
