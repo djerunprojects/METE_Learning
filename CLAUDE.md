@@ -96,7 +96,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   reasoning, never arithmetic. Every question needs an explanation.
 - Content is based on standard textbooks (Callister & Rethwisch, Askeland, Porter & Easterling, Dieter, Cullity);
   each question file names its sources. Every skill with content needs at least 10 questions.
-  Every skill has at least 20 questions (checked by the tests).
+  Every skill has at least 35 questions (checked by the tests). The `deep-*.ts` files hold the second wave of questions
+  per branch (ids `dp-…`).
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:
   `or` = put in order (items in the correct order), `ch` = multiple choice with a read-only chart (any diagram).
   "Spot the defect" questions are pick-region questions on the sketch diagrams (casting, weld, fatigue surface, micrograph).

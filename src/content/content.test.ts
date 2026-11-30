@@ -99,8 +99,12 @@ describe('questions', () => {
           expect(q.items.length, q.id).toBeGreaterThanOrEqual(3)
           expect(new Set(q.items).size, q.id).toBe(q.items.length)
           break
-        case 'true_false':
         case 'trend':
+          // TypeScript checks this too, but tests run without type checking.
+          expect(['increases', 'decreases', 'no_change', 'depends'], q.id).toContain(q.answer)
+          break
+        case 'true_false':
+          expect(typeof q.answer, q.id).toBe('boolean')
           break
       }
       if (q.chart) expect(Object.keys(diagrams), q.id).toContain(q.chart)
@@ -168,10 +172,10 @@ describe('coverage', () => {
     expect(short).toEqual([])
   })
 
-  it('gives every skill at least 20 questions', () => {
+  it('gives every skill at least 35 questions', () => {
     const counts = new Map<string, number>()
     for (const q of questions) counts.set(q.nodeId, (counts.get(q.nodeId) ?? 0) + 1)
-    const short = nodes.filter((n) => (counts.get(n.id) ?? 0) < 20).map((n) => `${n.id}: ${counts.get(n.id) ?? 0}`)
+    const short = nodes.filter((n) => (counts.get(n.id) ?? 0) < 35).map((n) => `${n.id}: ${counts.get(n.id) ?? 0}`)
     expect(short).toEqual([])
   })
 
