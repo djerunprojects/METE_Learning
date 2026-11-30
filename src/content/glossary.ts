@@ -121,6 +121,7 @@ export const glossary: Record<string, string> = {
   // Steels
   HSLA: 'High-Strength Low-Alloy (steel)',
   TWIP: 'Twinning-Induced Plasticity',
+  TRIP: 'Transformation-Induced Plasticity',
 
   // Polymers and testing
   PEX: 'Crosslinked Polyethylene',
@@ -136,6 +137,7 @@ export const glossary: Record<string, string> = {
   WDS: 'Wavelength-Dispersive X-ray Spectroscopy',
   OES: 'Optical Emission Spectroscopy',
   SI: 'International System of Units',
+  ZAF: 'Atomic number (Z), Absorption and Fluorescence correction in X-ray microanalysis',
 }
 
 export interface TextSegment {

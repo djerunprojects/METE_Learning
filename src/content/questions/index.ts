@@ -39,6 +39,7 @@ import { deepBio } from './deep-bio'
 import { deepAero } from './deep-aero'
 import { deepEnergyFailureSelection } from './deep-energy-failure-selection'
 import { newSkillsA } from './new-skills-a'
+import { newSkillsB } from './new-skills-b'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -82,4 +83,5 @@ export const questions: Question[] = [
   ...deepAero,
   ...deepEnergyFailureSelection,
   ...newSkillsA,
+  ...newSkillsB,
 ]
