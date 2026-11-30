@@ -33,6 +33,7 @@ import { deepThermoKinetics } from './deep-thermo-kinetics'
 import { deepMechanical } from './deep-mechanical'
 import { deepMetallurgy } from './deep-metallurgy'
 import { deepProcessingCeramics } from './deep-processing-ceramics'
+import { deepPolymersComposites } from './deep-polymers-composites'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -70,4 +71,5 @@ export const questions: Question[] = [
   ...deepMechanical,
   ...deepMetallurgy,
   ...deepProcessingCeramics,
+  ...deepPolymersComposites,
 ]

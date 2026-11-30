@@ -121,6 +121,14 @@ export const glossary: Record<string, string> = {
   // Steels
   HSLA: 'High-Strength Low-Alloy (steel)',
   TWIP: 'Twinning-Induced Plasticity',
+
+  // Polymers and testing
+  PEX: 'Crosslinked Polyethylene',
+  PAN: 'Polyacrylonitrile (carbon fiber precursor)',
+  TGA: 'Thermogravimetric Analysis',
+  DMA: 'Dynamic Mechanical Analysis',
+  TMA: 'Thermomechanical Analysis',
+  CT: 'Computed Tomography',
 }
 
 export interface TextSegment {
