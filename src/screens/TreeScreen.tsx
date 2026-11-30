@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import { branches, lessons, nodes } from '../content'
+import { branches, LESSON_NODES, nodes } from '../content'
+
+const hasLesson = new Set(LESSON_NODES)
 import type { Branch, Layer, Rank, SkillNode } from '../content'
 import { nodesWithQuestions } from '../game/lesson'
 import { nodeStatus, requirements } from '../game/unlock'
@@ -188,7 +190,7 @@ export function TreeScreen({
           hasContent={withContent.has(open.id)}
           onClose={() => setOpenId(null)}
           onStart={() => onStart(open.id)}
-          onRead={lessons[open.id] ? () => onRead(open.id) : undefined}
+          onRead={hasLesson.has(open.id) ? () => onRead(open.id) : undefined}
         />
       )}
     </>

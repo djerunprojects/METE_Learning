@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { branches, lessons, nodes } from '../content'
+import { branches, nodes } from '../content'
+import { lessons } from '../content/bank'
 import { libraryEntries, topicById } from '../content/library'
 import { caseStudies } from '../content/library/cases'
 import { glossaryEntries } from '../content/library/glossaryPage'

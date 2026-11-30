@@ -1,18 +1,31 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { lessons, nodes } from './content'
+import { LESSON_NODES, nodes, PLAYABLE_NODES } from './content'
 import type { Question } from './content'
+import { loadBank } from './content/loader'
 import { buildLesson, buildReview } from './game/lesson'
 import { levelInfo } from './game/levels'
-import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary, applyCase, setDailyGoal, emptyProgress, recordToolUse, markBadgesSeen } from './game/progress'
-import type { ToolId } from './game/progress'
+import {
+  applyCase,
+  applyLesson,
+  applyReview,
+  currentStreak,
+  emptyProgress,
+  loadProgress,
+  markBadgesSeen,
+  parseProgress,
+  pruneMistakes,
+  recordToolUse,
+  saveProgress,
+  setDailyGoal,
+  toggleLibrary,
+} from './game/progress'
+import type { AnswerRecord, Progress, ToolId } from './game/progress'
 import { newBadges } from './game/achievements'
 import type { Achievement } from './game/achievements'
 import { applySettings, loadSettings, saveSettings } from './game/settings'
 import type { Settings } from './game/settings'
-import { SettingsScreen } from './screens/SettingsScreen'
-import type { SearchTarget } from './screens/SearchPanel'
-import { BadgeToast } from './ui/Badges'
-import type { AnswerRecord, Progress } from './game/progress'
+import { isQuiz, parseHash, tabOf, toHash } from './game/route'
+import type { Route } from './game/route'
 import { lessonOutcome, XP_PER_CORRECT } from './game/scoring'
 import type { LessonOutcome } from './game/scoring'
 import { HomeScreen } from './screens/HomeScreen'
@@ -20,39 +33,80 @@ import { Lesson } from './screens/Lesson'
 import { LessonReader } from './screens/LessonReader'
 import { Results } from './screens/Results'
 import type { LibraryView } from './screens/LibraryScreen'
+import type { SearchTarget } from './screens/SearchPanel'
+import { SettingsScreen } from './screens/SettingsScreen'
 import { SkillsScreen } from './screens/SkillsScreen'
 import { TreeScreen } from './screens/TreeScreen'
+import { BadgeToast } from './ui/Badges'
+import { CrashTest, ErrorBoundary, Loading, NotFound } from './ui/ErrorBoundary'
 import { PlayerBar } from './ui/PlayerBar'
 import type { Tab } from './ui/PlayerBar'
-
-type Screen =
-  | { name: 'home' }
-  | { name: 'lesson'; nodeId: string; questions: Question[]; run: number }
-  /** Practicing earlier mistakes from any skills. */
-  | { name: 'review'; questions: Question[]; run: number }
-  /** Reading a skill's lesson cards. `thenPractice`: continue into the questions afterwards. */
-  | { name: 'learn'; nodeId: string; thenPractice: boolean }
-  | {
-      name: 'results'
-      /** Skill node id, or null for a mistake review. */
-      nodeId: string | null
-      outcome: LessonOutcome
-      levelBefore: number
-      levelAfter: number
-      remaining?: number
-    }
+import { WithBank } from './ui/WithBank'
 
 // The Library is loaded on first open, to keep the main bundle small.
 const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
 // Search loads its index (all content) the first time it opens.
 const SearchPanel = lazy(() => import('./screens/SearchPanel'))
 
-let runCounter = 0
+interface ResultsState {
+  /** Skill node id, or null for a mistake review. */
+  nodeId: string | null
+  outcome: LessonOutcome
+  levelBefore: number
+  levelAfter: number
+  remaining?: number
+}
+
+const hasLesson = new Set(LESSON_NODES)
+const playable = new Set(PLAYABLE_NODES)
+const nodeById = new Map(nodes.map((n) => [n.id, n]))
+const LEAVE_QUIZ = 'Leave this lesson? Your answers so far won’t count.'
+
+/** The route from the address bar; a results page can't be restored after a reload, so it opens Home. */
+function initialRoute(): Route {
+  const r = parseHash(window.location.hash)
+  if (r.page === 'results') {
+    window.history.replaceState(null, '', '#/home')
+    return { page: 'home' }
+  }
+  return r
+}
+
+/** One practice or review session. Questions are picked once when it starts. */
+function QuizRun({
+  pick,
+  label,
+  onQuit,
+  onFinish,
+}: {
+  pick: () => Question[]
+  label: string
+  onQuit: () => void
+  onFinish: (questions: Question[], answers: boolean[]) => void
+}) {
+  const [questions] = useState(pick)
+  if (!questions.length)
+    return (
+      <main className="error-page">
+        <h1>Nothing to review</h1>
+        <p>Your mistake list is empty. Questions you answer wrong are added here for another try.</p>
+        <div className="settings-buttons">
+          <button type="button" className="primary" onClick={onQuit}>
+            Back
+          </button>
+        </div>
+      </main>
+    )
+  return <Lesson label={label} questions={questions} onQuit={onQuit} onFinish={(answers) => onFinish(questions, answers)} />
+}
 
 function App() {
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
-  const [tab, setTab] = useState<Tab>('home')
-  const [libraryView, setLibraryView] = useState<LibraryView>({ kind: 'topics' })
+  const [route, setRoute] = useState<Route>(initialRoute)
+  // Where lessons and results return to: the last page with a tab.
+  const [origin, setOrigin] = useState<Route>(() => (tabOf(route) ? route : { page: 'home' }))
+  const [run, setRun] = useState(0)
+  const [results, setResults] = useState<ResultsState | null>(null)
+
   // Badges already earned by saved progress are announced once, on load.
   const [initial] = useState(() => {
     const p = loadProgress()
@@ -68,6 +122,34 @@ function App() {
     if (initial.fresh.length) saveProgress(initial.progress)
   }, [initial])
 
+  // Start downloading the question bank as soon as the app is on screen; then drop saved mistakes
+  // whose questions no longer exist.
+  const progressRef = useRef(progress)
+  useEffect(() => {
+    progressRef.current = progress
+  })
+  useEffect(() => {
+    let live = true
+    const t = window.setTimeout(() => {
+      loadBank().then(
+        (bank) => {
+          if (!live) return
+          const p = progressRef.current
+          const next = pruneMistakes(p, new Set(bank.questions.map((q) => q.id)))
+          if (next !== p) {
+            setProgress(next)
+            saveProgress(next)
+          }
+        },
+        () => undefined,
+      )
+    }, 300)
+    return () => {
+      live = false
+      window.clearTimeout(t)
+    }
+  }, [])
+
   /** Saves progress and announces any badges it newly earns. */
   const updateProgress = (value: Progress) => {
     const fresh = newBadges(value)
@@ -76,6 +158,86 @@ function App() {
     setProgress(next)
     setSaveFailed(!saveProgress(next))
   }
+
+  // ---------------------------------------------------------------------------
+  // Navigation: every screen has an address; Back and Forward move between them.
+  // ---------------------------------------------------------------------------
+
+  const routeRef = useRef(route)
+  const resultsRef = useRef(results)
+  const scrolls = useRef(new Map<string, number>())
+  useEffect(() => {
+    routeRef.current = route
+    resultsRef.current = results
+  })
+
+  const enter = (r: Route) => {
+    if (tabOf(r)) setOrigin(r)
+    if (isQuiz(r)) setRun((n) => n + 1)
+    setRoute(r)
+  }
+
+  const navigate = (r: Route, opts: { replace?: boolean } = {}) => {
+    const hash = toHash(r)
+    scrolls.current.set(window.location.hash || '#/home', window.scrollY)
+    if (opts.replace) window.history.replaceState(null, '', hash)
+    else if (hash !== window.location.hash) window.history.pushState(null, '', hash)
+    enter(r)
+    window.scrollTo(0, 0)
+  }
+
+  /** Changes the address without a new history entry (e.g. the materials chosen in Compare). */
+  const replaceView = useCallback((v: LibraryView) => {
+    const r: Route = { page: 'library', view: v }
+    const hash = toHash(r)
+    if (hash === window.location.hash) return
+    window.history.replaceState(null, '', hash)
+    routeRef.current = r
+  }, [])
+
+  useEffect(() => {
+    const onPop = () => {
+      const current = routeRef.current
+      let next = parseHash(window.location.hash)
+      if (isQuiz(current) && toHash(next) !== toHash(current) && !window.confirm(LEAVE_QUIZ)) {
+        // Stay: put the lesson's address back.
+        window.history.pushState(null, '', toHash(current))
+        return
+      }
+      if (next.page === 'results' && !resultsRef.current) {
+        next = { page: 'home' }
+        window.history.replaceState(null, '', '#/home')
+      }
+      if (tabOf(next)) setOrigin(next)
+      if (isQuiz(next)) setRun((n) => n + 1)
+      setRoute(next)
+      const y = scrolls.current.get(window.location.hash) ?? 0
+      window.requestAnimationFrame(() => window.scrollTo(0, y))
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const goTab = (t: Tab) => navigate(t === 'library' ? { page: 'library', view: { kind: 'topics' } } : { page: t })
+  const openLibrary = (view: LibraryView) => navigate({ page: 'library', view })
+  const backToOrigin = () => navigate(origin, { replace: true })
+  const toHome = () => navigate({ page: 'home' })
+
+  /** First time on a skill: read the lesson, then practice. Afterwards: straight to practice. */
+  const start = (nodeId: string) => {
+    const firstTime = (progress.ranks[nodeId] ?? 0) === 0 && !progress.lastPlayed[nodeId]
+    navigate(firstTime && hasLesson.has(nodeId) ? { page: 'learn', nodeId, practice: true } : { page: 'practice', nodeId })
+  }
+  const practice = (nodeId: string) => navigate({ page: 'practice', nodeId })
+  const review = () => navigate({ page: 'review' })
+  const read = (nodeId: string) => navigate({ page: 'learn', nodeId, practice: false })
+
+  const showResults = (r: ResultsState) => {
+    setResults(r)
+    navigate({ page: 'results' }, { replace: true })
+  }
+
+  // ---------------------------------------------------------------------------
 
   const changeSettings = (next: Settings) => {
     setSettings(next)
@@ -103,235 +265,229 @@ function App() {
     if (next !== progress) updateProgress(next)
   }
 
-  // Keep the home scroll position when coming back from a lesson.
-  const homeScroll = useRef(0)
-  useEffect(() => {
-    window.scrollTo(0, screen.name === 'home' ? homeScroll.current : 0)
-  }, [screen])
-
-  const switchTab = (t: Tab) => {
-    homeScroll.current = 0
-    setTab(t)
-    window.scrollTo(0, 0)
-  }
-
-  const openLibrary = (v: LibraryView) => {
-    setLibraryView(v)
-    window.scrollTo(0, 0)
-  }
-
-  const practice = (nodeId: string) =>
-    setScreen({ name: 'lesson', nodeId, questions: buildLesson(nodeId), run: ++runCounter })
-
-  /** First time on a skill: read the lesson, then practice. Afterwards: straight to practice. */
-  const start = (nodeId: string) => {
-    if (screen.name === 'home') homeScroll.current = window.scrollY
-    const firstTime = (progress.ranks[nodeId] ?? 0) === 0 && !progress.lastPlayed[nodeId]
-    if (firstTime && lessons[nodeId]) setScreen({ name: 'learn', nodeId, thenPractice: true })
-    else practice(nodeId)
-  }
-
-  const review = () => {
-    if (screen.name === 'home') homeScroll.current = window.scrollY
-    const qs = buildReview(progress.mistakes)
-    if (qs.length) setScreen({ name: 'review', questions: qs, run: ++runCounter })
-  }
-
-  const read = (nodeId: string) => {
-    if (screen.name === 'home') homeScroll.current = window.scrollY
-    setScreen({ name: 'learn', nodeId, thenPractice: false })
-  }
-  const toHome = () => setScreen({ name: 'home' })
-
   const openSearchResult = (t: SearchTarget) => {
     setSearchOpen(false)
     if (t.kind === 'skill') {
-      if (lessons[t.id]) read(t.id)
-      else {
-        setScreen({ name: 'home' })
-        switchTab('tree')
-      }
-    } else {
-      setScreen({ name: 'home' })
-      setLibraryView(t.view)
-      switchTab('library')
-    }
+      if (hasLesson.has(t.id)) read(t.id)
+      else goTab('tree')
+    } else openLibrary(t.view)
   }
 
   const overlay = (
     <>
       <BadgeToast badges={toast} onClose={closeToast} />
       {searchOpen && (
-        <Suspense fallback={null}>
-          <SearchPanel onClose={() => setSearchOpen(false)} onOpen={openSearchResult} />
-        </Suspense>
+        <ErrorBoundary onHome={() => setSearchOpen(false)}>
+          <Suspense fallback={null}>
+            <SearchPanel onClose={() => setSearchOpen(false)} onOpen={openSearchResult} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </>
   )
 
-  if (screen.name === 'learn') {
-    const node = nodes.find((n) => n.id === screen.nodeId)!
-    return (
-      <>
-      {overlay}
-      <LessonReader
-        key={node.id}
-        node={node}
-        lesson={lessons[node.id]}
-        finishLabel={screen.thenPractice ? 'Start practice' : 'Done'}
-        onFinish={() => (screen.thenPractice ? practice(node.id) : toHome())}
-        onQuit={toHome}
-      />
-      </>
-    )
+  const notFound = (path: string) => <NotFound path={path} onHome={toHome} onLibrary={() => openLibrary({ kind: 'topics' })} />
+
+  /** Full-screen pages (lessons, questions, results) have no header. */
+  const fullScreen = (): React.ReactNode | null => {
+    if (route.page === 'learn') {
+      const node = nodeById.get(route.nodeId)
+      if (!node || !hasLesson.has(node.id)) return notFound(toHash(route).slice(1))
+      const thenPractice = route.practice && playable.has(node.id)
+      return (
+        <WithBank onHome={toHome}>
+          {(bank) => (
+            <LessonReader
+              key={node.id}
+              node={node}
+              lesson={bank.lessons[node.id]}
+              finishLabel={thenPractice ? 'Start practice' : 'Done'}
+              onFinish={() => (thenPractice ? navigate({ page: 'practice', nodeId: node.id }, { replace: true }) : backToOrigin())}
+              onQuit={backToOrigin}
+            />
+          )}
+        </WithBank>
+      )
+    }
+
+    if (route.page === 'practice') {
+      const node = nodeById.get(route.nodeId)
+      if (!node || !playable.has(node.id)) return notFound(toHash(route).slice(1))
+      return (
+        <WithBank onHome={toHome}>
+          {(bank) => (
+            <QuizRun
+              key={`practice-${node.id}-${run}`}
+              label={node.title}
+              pick={() => buildLesson(bank.questions, node.id)}
+              onQuit={backToOrigin}
+              onFinish={(questions, answers) => {
+                const correct = answers.filter(Boolean).length
+                const outcome = lessonOutcome(correct, answers.length, progress.ranks[node.id] ?? 0)
+                const records: AnswerRecord[] = questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
+                const next = applyLesson(progress, node.id, outcome, answers, new Date(), records)
+                updateProgress(next)
+                showResults({ nodeId: node.id, outcome, levelBefore: levelInfo(progress.xp).level, levelAfter: levelInfo(next.xp).level })
+              }}
+            />
+          )}
+        </WithBank>
+      )
+    }
+
+    if (route.page === 'review') {
+      return (
+        <WithBank onHome={toHome}>
+          {(bank) => (
+            <QuizRun
+              key={`review-${run}`}
+              label="Review mistakes"
+              pick={() => buildReview(bank.questions, progress.mistakes)}
+              onQuit={backToOrigin}
+              onFinish={(questions, answers) => {
+                const records: AnswerRecord[] = questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
+                const correct = answers.filter(Boolean).length
+                // Reviews never change ranks: score them as if already mastered, XP without the perfect bonus.
+                const outcome = { ...lessonOutcome(correct, answers.length, 2), xp: correct * XP_PER_CORRECT }
+                const next = applyReview(progress, records, outcome.xp)
+                updateProgress(next)
+                showResults({
+                  nodeId: null,
+                  outcome,
+                  levelBefore: levelInfo(progress.xp).level,
+                  levelAfter: levelInfo(next.xp).level,
+                  remaining: next.mistakes.length,
+                })
+              }}
+            />
+          )}
+        </WithBank>
+      )
+    }
+
+    if (route.page === 'results' && results) {
+      const node = results.nodeId ? (nodeById.get(results.nodeId) ?? null) : null
+      const remaining = results.remaining ?? 0
+      const back = tabOf(origin)
+      return (
+        <Results
+          title={node ? node.title : 'Review mistakes'}
+          note={
+            node
+              ? undefined
+              : remaining === 0
+                ? 'All mistakes cleared. Nice work!'
+                : `${remaining} question${remaining === 1 ? '' : 's'} left to review. Correct answers are removed from the list.`
+          }
+          outcome={results.outcome}
+          levelUp={results.levelAfter > results.levelBefore ? results.levelAfter : null}
+          onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
+          onHome={backToOrigin}
+          homeLabel={back === 'tree' ? 'Back to tree' : back === 'library' ? 'Back to library' : back === 'skills' ? 'Back to my skills' : 'Back to home'}
+        />
+      )
+    }
+    return null
   }
 
-  if (screen.name === 'lesson') {
-    const node = nodes.find((n) => n.id === screen.nodeId)!
-    return (
-      <>
-      {overlay}
-      <Lesson
-        key={screen.run}
-        label={node.title}
-        questions={screen.questions}
-        onQuit={toHome}
-        onFinish={(answers) => {
-          const correct = answers.filter(Boolean).length
-          const outcome = lessonOutcome(correct, answers.length, progress.ranks[node.id] ?? 0)
-          const records: AnswerRecord[] = screen.questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
-          const next = applyLesson(progress, node.id, outcome, answers, new Date(), records)
-          updateProgress(next)
-          setScreen({
-            name: 'results',
-            nodeId: node.id,
-            outcome,
-            levelBefore: levelInfo(progress.xp).level,
-            levelAfter: levelInfo(next.xp).level,
-          })
-        }}
-      />
-      </>
-    )
+  const page = (): React.ReactNode => {
+    switch (route.page) {
+      case 'tree':
+        return (
+          <TreeScreen
+            progress={progress}
+            saveFailed={saveFailed}
+            onStart={start}
+            onRead={read}
+            onReview={review}
+            onOpenSettings={() => goTab('settings')}
+          />
+        )
+      case 'skills':
+        return <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />
+      case 'settings':
+        return (
+          <SettingsScreen
+            settings={settings}
+            onSettings={changeSettings}
+            progress={progress}
+            onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
+            onImport={(json) => {
+              try {
+                updateProgress(parseProgress(json))
+                return null
+              } catch (e) {
+                return e instanceof SyntaxError ? 'That file is not valid JSON.' : (e as Error).message
+              }
+            }}
+            onReset={() => updateProgress(emptyProgress())}
+          />
+        )
+      case 'library':
+        return (
+          <Suspense fallback={<Loading label="Opening the Library…" />}>
+            <LibraryScreen
+              view={route.view}
+              library={progress.library}
+              onView={openLibrary}
+              onReplace={replaceView}
+              onHome={toHome}
+              onToggle={(list, id) => updateProgress(toggleLibrary(progress, list, id))}
+              onRead={read}
+              casesDone={progress.cases}
+              onCaseComplete={(id) => {
+                const { progress: next, xp } = applyCase(progress, id)
+                if (xp > 0) updateProgress(next)
+                return xp
+              }}
+              toolsUsed={progress.stats.tools}
+              onUseTool={recordTool}
+            />
+          </Suspense>
+        )
+      case 'notfound':
+        return notFound(route.path)
+      default:
+        return (
+          <HomeScreen
+            progress={progress}
+            onStart={start}
+            onReview={review}
+            onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
+            onTab={goTab}
+            onLibrary={openLibrary}
+          />
+        )
+    }
   }
 
-  if (screen.name === 'review') {
+  const boundaryKey = route.page === 'results' ? 'results' : toHash(route)
+  const full = fullScreen()
+  if (full)
     return (
       <>
-      {overlay}
-      <Lesson
-        key={screen.run}
-        label="Review mistakes"
-        questions={screen.questions}
-        onQuit={toHome}
-        onFinish={(answers) => {
-          const records: AnswerRecord[] = screen.questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
-          const correct = answers.filter(Boolean).length
-          // Reviews never change ranks: score them as if already mastered, XP without the perfect bonus.
-          const outcome = { ...lessonOutcome(correct, answers.length, 2), xp: correct * XP_PER_CORRECT }
-          const next = applyReview(progress, records, outcome.xp)
-          updateProgress(next)
-          setScreen({
-            name: 'results',
-            nodeId: null,
-            outcome,
-            levelBefore: levelInfo(progress.xp).level,
-            levelAfter: levelInfo(next.xp).level,
-            remaining: next.mistakes.length,
-          })
-        }}
-      />
+        {overlay}
+        <ErrorBoundary key={boundaryKey} onHome={toHome}>
+          <CrashTest />
+          {full}
+        </ErrorBoundary>
       </>
     )
-  }
-
-  if (screen.name === 'results') {
-    const node = screen.nodeId ? nodes.find((n) => n.id === screen.nodeId)! : null
-    const remaining = screen.remaining ?? 0
-    return (
-      <>
-      {overlay}
-      <Results
-        title={node ? node.title : 'Review mistakes'}
-        note={
-          node
-            ? undefined
-            : remaining === 0
-              ? 'All mistakes cleared. Nice work!'
-              : `${remaining} question${remaining === 1 ? '' : 's'} left to review. Correct answers are removed from the list.`
-        }
-        outcome={screen.outcome}
-        levelUp={screen.levelAfter > screen.levelBefore ? screen.levelAfter : null}
-        onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
-        onHome={toHome}
-        homeLabel={tab === 'home' || tab === 'settings' ? 'Back to home' : tab === 'tree' ? 'Back to tree' : tab === 'library' ? 'Back to library' : 'Back to my skills'}
-      />
-      </>
-    )
-  }
 
   return (
     <>
       {overlay}
-      <PlayerBar xp={progress.xp} streak={currentStreak(progress)} tab={tab} onTab={switchTab} onSearch={() => setSearchOpen(true)} />
-      {tab === 'home' ? (
-        <HomeScreen
-          progress={progress}
-          onStart={start}
-          onReview={review}
-          onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
-          onTab={switchTab}
-          onLibrary={(v) => {
-            setLibraryView(v)
-            switchTab('library')
-          }}
-        />
-      ) : tab === 'tree' ? (
-        <TreeScreen
-          progress={progress}
-          saveFailed={saveFailed}
-          onStart={start}
-          onRead={read}
-          onReview={review}
-          onOpenSettings={() => switchTab('settings')}
-        />
-      ) : tab === 'settings' ? (
-        <SettingsScreen
-          settings={settings}
-          onSettings={changeSettings}
-          progress={progress}
-          onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
-          onImport={(json) => {
-            try {
-              updateProgress(parseProgress(json))
-              return null
-            } catch (e) {
-              return e instanceof SyntaxError ? 'That file is not valid JSON.' : (e as Error).message
-            }
-          }}
-          onReset={() => updateProgress(emptyProgress())}
-        />
-      ) : tab === 'library' ? (
-        <Suspense fallback={<main className="library"><p className="skills-intro">Opening the Library…</p></main>}>
-          <LibraryScreen
-            view={libraryView}
-            library={progress.library}
-            onView={openLibrary}
-            onToggle={(list, id) => updateProgress(toggleLibrary(progress, list, id))}
-            onRead={read}
-            casesDone={progress.cases}
-            onCaseComplete={(id) => {
-              const { progress: next, xp } = applyCase(progress, id)
-              if (xp > 0) updateProgress(next)
-              return xp
-            }}
-            toolsUsed={progress.stats.tools}
-            onUseTool={recordTool}
-          />
-        </Suspense>
-      ) : (
-        <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />
-      )}
+      <PlayerBar
+        xp={progress.xp}
+        streak={currentStreak(progress)}
+        tab={tabOf(route) ?? tabOf(origin) ?? 'home'}
+        onTab={goTab}
+        onSearch={() => setSearchOpen(true)}
+      />
+      <ErrorBoundary key={boundaryKey} onHome={toHome}>
+        <CrashTest />
+        {page()}
+      </ErrorBoundary>
     </>
   )
 }

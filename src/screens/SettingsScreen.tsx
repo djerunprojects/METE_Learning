@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { DAILY_GOALS } from '../game/progress'
+import { CORRUPT_KEY, DAILY_GOALS, hasUnreadableSave } from '../game/progress'
+import { downloadRawBackup } from '../ui/errors'
 import type { DailyGoal, Progress } from '../game/progress'
 import type { Settings, TextSize, ThemeSetting } from '../game/settings'
 import { Icon } from '../ui/Icon'
@@ -84,6 +85,7 @@ export function SettingsScreen({
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [unreadable, setUnreadable] = useState(hasUnreadableSave)
 
   const exportProgress = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' })
@@ -200,6 +202,32 @@ export function SettingsScreen({
             </button>
           )}
         </Row>
+        {unreadable && (
+          <Row
+            title="Unreadable saved data"
+            help="Earlier progress in this browser could not be read, so the app started fresh. The old data was kept: download it to keep a copy, or remove it."
+          >
+            <div className="settings-buttons">
+              <button type="button" className="secondary" onClick={() => downloadRawBackup(CORRUPT_KEY, 'mete-unreadable-progress')}>
+                <Icon name="download" size={18} /> Download it
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem(CORRUPT_KEY)
+                  } catch {
+                    // Ignore.
+                  }
+                  setUnreadable(false)
+                }}
+              >
+                <Icon name="trash" size={18} /> Remove it
+              </button>
+            </div>
+          </Row>
+        )}
         {msg && (
           <p className="settings-msg" role="status">
             {msg}

@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { lessons } from '../content'
+import { LESSON_NODES } from '../content'
+
+const hasLesson = new Set(LESSON_NODES)
 import { entryById, libraryEntries, libraryTopics, topicById } from '../content/library'
 import type { LibraryEntry, LibraryTopic } from '../content/library'
 import type { Progress } from '../game/progress'
@@ -17,6 +19,7 @@ import { PaperCard, PapersPage } from './PapersPage'
 import { papers } from '../content/library/papers'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 import { Icon } from '../ui/Icon'
+import { NotFound } from '../ui/ErrorBoundary'
 import type { ToolId } from '../game/progress'
 import { ToolsPage } from './tools/ToolsPage'
 import { ChartTool, CompareTool } from './tools/MaterialTools'
@@ -38,7 +41,7 @@ export type LibraryView =
   | { kind: 'tools' }
   | { kind: 'compare'; ids: string[] }
   | { kind: 'chart' }
-  | { kind: 'phase' }
+  | { kind: 'phase'; diagram?: string }
   | { kind: 'ttt' }
 
 type LibraryState = Progress['library']
@@ -405,7 +408,7 @@ function Chapter({
           </button>
         </article>
         <aside className="chapter-aside" aria-label="Related">
-          {entry.nodeId && lessons[entry.nodeId] && (
+          {entry.nodeId && hasLesson.has(entry.nodeId) && (
             <p className="chapter-related">
               Related skill in the tree: <strong>{entry.title}</strong>.{' '}
               <button type="button" className="link-button" onClick={() => onRead(entry.nodeId!)}>
@@ -474,6 +477,8 @@ export default function LibraryScreen({
   onCaseComplete,
   toolsUsed,
   onUseTool,
+  onReplace,
+  onHome,
 }: {
   view: LibraryView
   library: LibraryState
@@ -485,16 +490,37 @@ export default function LibraryScreen({
   onCaseComplete: (id: string) => number
   toolsUsed: string[]
   onUseTool: (tool: ToolId) => void
+  /** Updates the address without adding a history entry (tool settings). */
+  onReplace: (v: LibraryView) => void
+  onHome: () => void
 }) {
+  const notFound = <NotFound path={window.location.hash.slice(1) || '/library'} onHome={onHome} onLibrary={() => onView({ kind: 'topics' })} />
   const toTools = () => onView({ kind: 'tools' })
   const openMaterial = (id: string) => onView({ kind: 'material', id })
   const openChapter = (id: string) => onView({ kind: 'chapter', id })
   if (view.kind === 'tools') return <ToolsPage onView={onView} used={toolsUsed} />
   if (view.kind === 'compare')
-    return <CompareTool initial={view.ids} onBack={toTools} onOpenMaterial={openMaterial} onUse={() => onUseTool('compare')} />
+    return (
+      <CompareTool
+        initial={view.ids}
+        onBack={toTools}
+        onOpenMaterial={openMaterial}
+        onUse={() => onUseTool('compare')}
+        onIdsChange={(ids) => onReplace({ kind: 'compare', ids })}
+      />
+    )
   if (view.kind === 'chart')
     return <ChartTool onBack={toTools} onCompare={(ids) => onView({ kind: 'compare', ids })} onOpenMaterial={openMaterial} onUse={() => onUseTool('chart')} />
-  if (view.kind === 'phase') return <PhaseExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('phase')} />
+  if (view.kind === 'phase')
+    return (
+      <PhaseExplorer
+        onBack={toTools}
+        onOpenChapter={openChapter}
+        onUse={() => onUseTool('phase')}
+        initialDiagram={view.diagram}
+        onDiagram={(diagram) => onReplace({ kind: 'phase', diagram })}
+      />
+    )
   if (view.kind === 'ttt') return <TttExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ttt')} />
   if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} onBack={() => onView({ kind: 'topics' })} />
   if (view.kind === 'case') {
@@ -509,10 +535,12 @@ export default function LibraryScreen({
           onOpenChapter={(id) => onView({ kind: 'chapter', id })}
         />
       )
+    return notFound
   }
   if (view.kind === 'materials')
     return <MaterialsList onOpen={(id) => onView({ kind: 'material', id })} onBack={() => onView({ kind: 'topics' })} />
   if (view.kind === 'material') {
+    if (!materials.some((m) => m.id === view.id)) return notFound
     const from = view.from ? entryById.get(view.from) : undefined
     return (
       <MaterialDetail
@@ -528,10 +556,12 @@ export default function LibraryScreen({
   if (view.kind === 'chapter') {
     const entry = entryById.get(view.id)
     if (entry) return <Chapter entry={entry} library={library} onToggle={onToggle} onView={onView} onRead={onRead} />
+    return notFound
   }
   if (view.kind === 'topic') {
     const topic = topicById.get(view.topicId)
     if (topic) return <Topic topic={topic} library={library} onView={onView} />
+    return notFound
   }
   return <Topics library={library} onView={onView} />
 }

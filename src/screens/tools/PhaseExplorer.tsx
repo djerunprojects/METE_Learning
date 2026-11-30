@@ -28,8 +28,21 @@ function regionPolygon(d: PhaseDiagram, id: string, sx: (x: number) => number, s
   return [...left, ...right.reverse()].join(' ')
 }
 
-export function PhaseExplorer({ onBack, onOpenChapter, onUse }: { onBack: () => void; onOpenChapter: (id: string) => void; onUse: () => void }) {
-  const [diagramId, setDiagramId] = useState<PhaseDiagram['id']>('cu-ni')
+export function PhaseExplorer({
+  onBack,
+  onOpenChapter,
+  onUse,
+  initialDiagram,
+  onDiagram,
+}: {
+  onBack: () => void
+  onOpenChapter: (id: string) => void
+  onUse: () => void
+  initialDiagram?: string
+  /** Called when the learner switches diagram (updates the address). */
+  onDiagram?: (id: string) => void
+}) {
+  const [diagramId, setDiagramId] = useState<PhaseDiagram['id']>(() => DIAGRAMS.find((x) => x.id === initialDiagram)?.id ?? 'cu-ni')
   const d = DIAGRAMS.find((x) => x.id === diagramId)!
   const [point, setPoint] = useState(d.start)
   const [boxRef, width] = useWidth<HTMLDivElement>()
@@ -57,6 +70,7 @@ export function PhaseExplorer({ onBack, onOpenChapter, onUse }: { onBack: () => 
   const pick = (id: PhaseDiagram['id']) => {
     const next = DIAGRAMS.find((x) => x.id === id)!
     setDiagramId(id)
+    onDiagram?.(id)
     setPoint(next.start)
   }
 

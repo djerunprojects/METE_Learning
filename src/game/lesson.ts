@@ -1,4 +1,4 @@
-import { questions } from '../content'
+import { PLAYABLE_NODES } from '../content'
 import type { Question, TrendDirection } from '../content'
 
 export const LESSON_LENGTH = 10
@@ -12,8 +12,8 @@ export function shuffle<T>(items: readonly T[], rng: () => number = Math.random)
   return a
 }
 
-/** Picks up to LESSON_LENGTH questions for a node, in random order. */
-export function buildLesson(nodeId: string, rng: () => number = Math.random): Question[] {
+/** Picks up to LESSON_LENGTH questions for a node from the question bank, in random order. */
+export function buildLesson(questions: readonly Question[], nodeId: string, rng: () => number = Math.random): Question[] {
   return shuffle(
     questions.filter((q) => q.nodeId === nodeId),
     rng,
@@ -23,7 +23,7 @@ export function buildLesson(nodeId: string, rng: () => number = Math.random): Qu
 export const REVIEW_LENGTH = 10
 
 /** A review session: up to REVIEW_LENGTH of the most recent mistakes, in random order. */
-export function buildReview(mistakes: string[], rng: () => number = Math.random): Question[] {
+export function buildReview(questions: readonly Question[], mistakes: string[], rng: () => number = Math.random): Question[] {
   const byId = new Map(questions.map((q) => [q.id, q]))
   const recent = [...mistakes].reverse().slice(0, REVIEW_LENGTH)
   return shuffle(
@@ -32,9 +32,9 @@ export function buildReview(mistakes: string[], rng: () => number = Math.random)
   )
 }
 
-/** Node ids that have at least one question. */
+/** Node ids that have at least one question (from the manifest, so it works before the bank loads). */
 export function nodesWithQuestions(): Set<string> {
-  return new Set(questions.map((q) => q.nodeId))
+  return new Set(PLAYABLE_NODES)
 }
 
 /** A learner's answer. Indices always refer to the question's original (unshuffled) order. */

@@ -226,11 +226,14 @@ export function CompareTool({
   onBack,
   onOpenMaterial,
   onUse,
+  onIdsChange,
 }: {
   initial: string[];
   onBack: () => void;
   onOpenMaterial: (id: string) => void;
   onUse: () => void;
+  /** Called when the chosen materials change (updates the address). */
+  onIdsChange?: (ids: string[]) => void;
 }) {
   const [ids, setIds] = useState<string[]>(() => {
     const start = initial.filter((id) => byId.has(id)).slice(0, 3);
@@ -244,6 +247,7 @@ export function CompareTool({
         ].slice(0, 3);
   });
   useEffect(onUse, [onUse]);
+  useEffect(() => onIdsChange?.(ids), [ids, onIdsChange]);
   const chosen = ids
     .map((id) => byId.get(id))
     .filter((m): m is MaterialEntry => Boolean(m));

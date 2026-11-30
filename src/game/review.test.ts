@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { questions } from '../content'
+import { questions } from '../content/bank'
 import { buildReview, REVIEW_LENGTH } from './lesson'
-import { applyLesson, applyReview, emptyProgress, MISTAKE_LIMIT, parseProgress, updateMistakes } from './progress'
+import { applyLesson, applyReview, emptyProgress, MISTAKE_LIMIT, parseProgress, updateMistakes, pruneMistakes } from './progress'
 import type { AnswerRecord } from './progress'
 import { lessonOutcome } from './scoring'
 
@@ -44,14 +44,19 @@ describe('mistakes', () => {
 
   it('builds a review from the most recent mistakes', () => {
     const ids = questions.slice(0, 15).map((q) => q.id)
-    const review = buildReview(ids)
+    const review = buildReview(questions, ids)
     expect(review.length).toBe(REVIEW_LENGTH)
     expect(new Set(review.map((q) => q.id))).toEqual(new Set(ids.slice(-REVIEW_LENGTH)))
   })
 
-  it('saves and loads mistakes, dropping unknown ids', () => {
-    const p = { ...emptyProgress(), mistakes: ['com-001', 'gone-999'] }
-    expect(parseProgress(JSON.stringify(p)).mistakes).toEqual(['com-001'])
+  it('saves and loads mistakes, dropping malformed ids, and prunes ids missing from the bank', () => {
+    const p = { ...emptyProgress(), mistakes: ['com-001', 'gone-999', 'Bad Id!', 42] }
+    const loaded = parseProgress(JSON.stringify(p))
+    expect(loaded.mistakes).toEqual(['com-001', 'gone-999'])
+    const ids = new Set(questions.map((q) => q.id))
+    expect(pruneMistakes(loaded, ids).mistakes).toEqual(['com-001'])
+    const clean = pruneMistakes(loaded, ids)
+    expect(pruneMistakes(clean, ids)).toBe(clean)
     const old = JSON.parse(JSON.stringify(emptyProgress()))
     delete old.mistakes
     expect(parseProgress(JSON.stringify(old)).mistakes).toEqual([])

@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest'
+import { isQuiz, parseHash, tabOf, toHash } from './route'
+import type { Route } from './route'
+
+describe('routes', () => {
+  const valid = [
+    '#/home',
+    '#/tree',
+    '#/skills',
+    '#/settings',
+    '#/review',
+    '#/results',
+    '#/learn/fe-c-diagram',
+    '#/learn/fe-c-diagram?practice',
+    '#/practice/diffusion',
+    '#/library',
+    '#/library/topic/structure',
+    '#/library/chapter/fe-c-diagram',
+    '#/library/materials',
+    '#/library/material/ti-6al-4v',
+    '#/library/material/ti-6al-4v?from=metallic-implants',
+    '#/library/glossary',
+    '#/library/cases',
+    '#/library/cases/pump-shaft',
+    '#/library/papers',
+    '#/tools',
+    '#/tools/compare',
+    '#/tools/compare?m=steel-1020,al-6061',
+    '#/tools/chart',
+    '#/tools/phase',
+    '#/tools/phase/fe-c',
+    '#/tools/ttt',
+  ]
+
+  it('round-trips every route', () => {
+    for (const h of valid) expect(toHash(parseHash(h))).toBe(h)
+  })
+
+  it('opens Home for an empty address', () => {
+    expect(parseHash('')).toEqual({ page: 'home' })
+    expect(parseHash('#')).toEqual({ page: 'home' })
+    expect(parseHash('#/')).toEqual({ page: 'home' })
+  })
+
+  it('marks unknown or malformed addresses as not found', () => {
+    for (const h of ['#/nope', '#/library/chapter', '#/library/chapter/Bad Id', '#/tools/phase/xx', '#/practice', '#/home/extra'])
+      expect(parseHash(h).page).toBe('notfound')
+  })
+
+  it('cleans compare ids and limits them to three', () => {
+    const r = parseHash('#/tools/compare?m=a,b,BAD,c,d') as Extract<Route, { page: 'library' }>
+    expect(r.view).toEqual({ kind: 'compare', ids: ['a', 'b', 'c'] })
+  })
+
+  it('knows tabs and quiz pages', () => {
+    expect(tabOf(parseHash('#/tools/chart'))).toBe('library')
+    expect(tabOf(parseHash('#/practice/diffusion'))).toBeNull()
+    expect(isQuiz(parseHash('#/review'))).toBe(true)
+    expect(isQuiz(parseHash('#/learn/diffusion'))).toBe(false)
+  })
+})

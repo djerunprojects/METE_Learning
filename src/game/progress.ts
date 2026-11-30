@@ -1,4 +1,4 @@
-import { MAX_RANK, nodes, questions } from '../content'
+import { MAX_RANK, nodes } from '../content'
 import type { Rank } from '../content'
 import type { LessonOutcome } from './scoring'
 
@@ -139,6 +139,12 @@ export function recordToolUse(p: Progress, tool: ToolId): Progress {
   return { ...p, stats: { ...p.stats, tools: [...p.stats.tools, tool] } }
 }
 
+/** Drops mistake ids that no longer exist in the question bank (called once the bank has loaded). */
+export function pruneMistakes(p: Progress, questionIds: Set<string>): Progress {
+  const kept = p.mistakes.filter((id) => questionIds.has(id))
+  return kept.length === p.mistakes.length ? p : { ...p, mistakes: kept }
+}
+
 /** Marks achievements as announced. */
 export function markBadgesSeen(p: Progress, ids: string[]): Progress {
   const fresh = ids.filter((id) => !p.badgesSeen.includes(id))
@@ -226,7 +232,6 @@ export function toggleLibrary(p: Progress, list: keyof Progress['library'], chap
 // ---------------------------------------------------------------------------
 
 const nodeIds = new Set(nodes.map((n) => n.id))
-const questionIds = new Set(questions.map((q) => q.id))
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /** Validates and cleans saved data. Throws if it is not METE Learning progress. */
@@ -258,7 +263,7 @@ export function parseProgress(json: string): Progress {
     }
   }
   if (Array.isArray(raw.mistakes)) {
-    p.mistakes = [...new Set(raw.mistakes.filter((id): id is string => typeof id === 'string' && questionIds.has(id)))].slice(
+    p.mistakes = [...new Set(raw.mistakes.filter((id): id is string => typeof id === 'string' && QUESTION_ID.test(id)))].slice(
       -MISTAKE_LIMIT,
     )
   }
@@ -298,14 +303,40 @@ export function parseProgress(json: string): Progress {
 }
 
 const CHAPTER_ID = /^[a-z0-9-]{1,60}$/
+// Question ids are checked by format here (the bank loads separately); unknown ids are skipped by buildReview.
+const QUESTION_ID = /^[a-z0-9-]{1,80}$/
 const LIBRARY_LIMIT = 500
 
+/** Where unreadable saved progress is kept, so starting fresh never destroys it. */
+export const CORRUPT_KEY = 'mete-learning-progress-unreadable'
+
 export function loadProgress(): Progress {
+  let json: string | null = null
   try {
-    const json = localStorage.getItem(STORAGE_KEY)
-    return json ? parseProgress(json) : emptyProgress()
+    json = localStorage.getItem(STORAGE_KEY)
   } catch {
     return emptyProgress()
+  }
+  if (!json) return emptyProgress()
+  try {
+    return parseProgress(json)
+  } catch {
+    // Keep the unreadable data (once) before the app saves over it; Settings offers it for download.
+    try {
+      if (!localStorage.getItem(CORRUPT_KEY)) localStorage.setItem(CORRUPT_KEY, json)
+    } catch {
+      // Storage blocked: nothing more we can do.
+    }
+    return emptyProgress()
+  }
+}
+
+/** True when unreadable saved data was set aside. */
+export function hasUnreadableSave(): boolean {
+  try {
+    return localStorage.getItem(CORRUPT_KEY) !== null
+  } catch {
+    return false
   }
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { branches, diagrams, findCapsTokens, formulas, glossary, lessonList, nodes, parseExpression, questions } from './index'
+import { branches, diagrams, findCapsTokens, formulas, glossary, LESSON_NODES, nodes, parseExpression, PLAYABLE_NODES } from './index'
+import { lessonList, questions } from './bank'
 import type { Question, SkillNode } from './types'
 import { chapterList, extraTopics, libraryEntries } from './library'
 import { FAMILY_NAMES, materials } from './library/materials'
@@ -417,3 +418,12 @@ describe('fun facts', () => {
   })
 })
 
+
+describe('content manifest', () => {
+  it('lists exactly the skills that have questions and lessons', () => {
+    const order = nodes.map((n) => n.id)
+    const inOrder = (ids: Set<string>) => order.filter((id) => ids.has(id))
+    expect(PLAYABLE_NODES).toEqual(inOrder(new Set(questions.map((q) => q.nodeId))))
+    expect(LESSON_NODES).toEqual(inOrder(new Set(lessonList.map((l) => l.nodeId))))
+  })
+})

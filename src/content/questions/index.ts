@@ -1,0 +1,63 @@
+import type { Question } from '../types'
+import { classesOfMaterialsQuestions } from './foundations'
+import { structureQuestions } from './structure'
+import { thermodynamicsQuestions } from './thermodynamics'
+import { kineticsQuestions } from './kinetics'
+import { propertiesQuestions } from './properties'
+import { characterizationQuestions } from './characterization'
+import { physmetQuestions } from './physmet'
+import { extractiveQuestions } from './extractive'
+import { processingQuestions } from './processing'
+import { ceramicsQuestions } from './ceramics'
+import { polymersQuestions } from './polymers'
+import { compositesQuestions } from './composites'
+import { corrosionQuestions } from './corrosion'
+import { functionalQuestions } from './functional'
+import { bioQuestions } from './bio'
+import { aeroQuestions } from './aero'
+import { energyQuestions } from './energy'
+import { failureQuestions } from './failure'
+import { selectionQuestions } from './selection'
+import { corePlusA } from './core-plus-a'
+import { corePlusB } from './core-plus-b'
+import { discPlusA } from './disc-plus-a'
+import { discPlusB } from './disc-plus-b'
+import { discPlusC } from './disc-plus-c'
+import { discPlusD } from './disc-plus-d'
+import { appPlusA } from './app-plus-a'
+import { appPlusB } from './app-plus-b'
+import { diagramPlus } from './diagram-plus'
+import { newTypeQuestions } from './new-types'
+
+/** Every question in the app. Add new question files here. */
+export const questions: Question[] = [
+  ...classesOfMaterialsQuestions,
+  ...structureQuestions,
+  ...thermodynamicsQuestions,
+  ...kineticsQuestions,
+  ...propertiesQuestions,
+  ...characterizationQuestions,
+  ...physmetQuestions,
+  ...extractiveQuestions,
+  ...processingQuestions,
+  ...ceramicsQuestions,
+  ...polymersQuestions,
+  ...compositesQuestions,
+  ...corrosionQuestions,
+  ...functionalQuestions,
+  ...bioQuestions,
+  ...aeroQuestions,
+  ...energyQuestions,
+  ...failureQuestions,
+  ...selectionQuestions,
+  ...corePlusA,
+  ...corePlusB,
+  ...discPlusA,
+  ...discPlusB,
+  ...discPlusC,
+  ...discPlusD,
+  ...appPlusA,
+  ...appPlusB,
+  ...diagramPlus,
+  ...newTypeQuestions,
+]

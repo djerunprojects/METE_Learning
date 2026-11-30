@@ -24,8 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Screen tests in a real browser, against the build above. A failure stops the deploy.
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

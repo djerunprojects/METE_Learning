@@ -1,7 +1,9 @@
 import { achievements } from '../game/achievements'
 import { AchievementsSection } from '../ui/Badges'
 import { useState } from 'react'
-import { branches, lessons, nodes } from '../content'
+import { branches, LESSON_NODES, nodes } from '../content'
+
+const hasLesson = new Set(LESSON_NODES)
 import type { Rank } from '../content'
 import { nodesWithQuestions } from '../game/lesson'
 import { band, proficiency, relativeDay } from '../game/proficiency'
@@ -182,7 +184,7 @@ export function SkillsScreen({
                 <ProficiencyBar value={s.prof} />
               </div>
               <div className="skill-actions">
-                {lessons[s.node.id] && (
+                {hasLesson.has(s.node.id) && (
                   <button type="button" className="link-button" onClick={() => onRead(s.node.id)}>
                     Lesson
                   </button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { questions } from '../content'
+import { questions } from '../content/bank'
 import type { Question } from '../content'
 import { buildLesson, grade, LESSON_LENGTH } from './lesson'
 import { lessonOutcome, PERFECT_BONUS, XP_PER_CORRECT } from './scoring'
@@ -55,7 +55,7 @@ describe('grade', () => {
 
 describe('buildLesson', () => {
   it('only uses the node’s questions and caps the length', () => {
-    const lesson = buildLesson('classes-of-materials')
+    const lesson = buildLesson(questions, 'classes-of-materials')
     expect(lesson.length).toBeGreaterThan(0)
     expect(lesson.length).toBeLessThanOrEqual(LESSON_LENGTH)
     expect(lesson.every((q) => q.nodeId === 'classes-of-materials')).toBe(true)

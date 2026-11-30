@@ -33,7 +33,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Stack: React + TypeScript + Vite. Progress is stored in the browser (export/import planned).
 - Content lives in `src/content/`:
   - `tree.ts`: branches and skill nodes with unlock rules (root → core → discipline → application).
-  - `questions/*.ts`: questions per node, registered in `src/content/index.ts`.
+  - `questions/*.ts`: questions per node, registered in `src/content/questions/index.ts`.
+  - Questions and lesson cards are **not** in the main bundle: `bank.ts` re-exports them and `loader.ts`
+    (`loadBank`, `getBank`) loads them on demand (prefetched right after start). `manifest.ts` lists which skills
+    have questions/lessons (`PLAYABLE_NODES`, `LESSON_NODES`) for the tree and Home; a test checks it matches the
+    bank, so update it when adding a skill's first questions or lesson. Screens that need questions use `WithBank`
+    (`src/ui/WithBank.tsx`), which shows a loading screen and a retry screen.
   - `diagrams.ts`: regions for pick-the-region questions; drawings in `src/ui/diagramArt.tsx` (same region ids).
   - `formulas.ts`: formula library (name, expression with `{symbol}` markers, symbol names and units).
     Questions reference formulas by id; every symbol must be described.
@@ -70,6 +75,16 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Tools (Library → Tools, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
   chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer. Charts measure their width (`useWidth`) so SVG text
   stays at real size (at least 12px).
+- Routing (`src/game/route.ts`): every screen has a hash address (`#/home`, `#/library/chapter/<id>`,
+  `#/tools/phase/fe-c`, `#/practice/<skill>`, …); `parseHash`/`toHash` round-trip (tested). Back/Forward work;
+  leaving a quiz with Back asks first; unknown addresses and ids show "Page not found". Add a route there for any
+  new screen.
+- Errors: `src/ui/ErrorBoundary.tsx` wraps each page (keyed by route) and the whole app; failed downloads show a
+  "Couldn't load" page with retry. Unreadable saved progress is kept under `mete-learning-progress-unreadable` and
+  offered in Settings. `localStorage['mete-learning-test-crash'] = '1'` makes pages throw (for tests).
+- Tests: `npm test` (Vitest, logic and content) and `npm run e2e` (Playwright screen tests in `e2e/*.e2e.ts`, desktop
+  and phone, against the production build). The deploy workflow runs lint, both test suites and the build; any failure
+  stops the deploy. Add an e2e test for new screens.
 - Screens: Home (default tab: continue card, daily goal, fun fact, progress, today's picks, quick links; the parts that
   need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
