@@ -146,6 +146,40 @@ test.describe('METE Learning', () => {
     expect(saved.stats.tools.sort()).toEqual(['chart', 'compare', 'phase', 'ttt'])
   })
 
+  test('the new tools render and respond', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/tools/stress-strain')
+    await expect(page.locator('.ss-svg .curve-line')).toHaveCount(3)
+    await page.getByRole('radio', { name: 'Resilience' }).click()
+    await page.getByRole('button', { name: /Zoom to elastic region/ }).click()
+    await expect(page.locator('.explorer-panel')).toContainText('Resilience')
+
+    await page.goto('/#/tools/unit-cell')
+    await expect(page.locator('.cell-atom')).toHaveCount(14)
+    await page.getByRole('radio', { name: 'BCC' }).click()
+    await expect(page.locator('.cell-atom')).toHaveCount(9)
+    await page.getByRole('button', { name: '(1 1 0)' }).click()
+    await expect(page.locator('.explorer-panel')).toContainText('Plane (1 1 0)')
+    await page.getByRole('textbox', { name: /^Direction/ }).fill('1 -1 1')
+    await expect(page.locator('.miller-dir')).toHaveCount(2)
+    await page.getByRole('button', { name: 'Turn right' }).click()
+
+    await page.goto('/#/tools/diffusion')
+    const depth = async () => Number((await page.locator('.explorer-panel h2').textContent())!.match(/[\d.]+/)![0])
+    const before = await depth()
+    await page.getByLabel(/Temperature/).fill('1050')
+    expect(await depth()).toBeGreaterThan(before)
+    await page.getByRole('button', { name: /Keep this profile/ }).click()
+    await expect(page.locator('.cool-path.is-kept')).toHaveCount(2)
+
+    await page.goto('/#/tools/composite')
+    await expect(page.locator('.explorer-panel')).toContainText('Stiffness along the fibers')
+    await page.getByLabel('Matrix').selectOption('al-6061')
+    await expect(page.locator('.explorer-panel')).toContainText('6061')
+    const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), PROGRESS_KEY)
+    expect(saved.stats.tools.sort()).toEqual(['cell', 'composite', 'diffusion', 'stress'])
+  })
+
   test('settings: theme, text size, backup, restore and reset', async ({ page }) => {
     await fresh(page, { version: 1, xp: 345 })
     await page.goto('/#/settings')
@@ -211,7 +245,7 @@ test.describe('METE Learning', () => {
 
   test('main screens have no sideways scrolling or small tap targets', async ({ page }) => {
     await fresh(page)
-    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/settings']) {
+    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/tools/stress-strain', '/#/tools/unit-cell', '/#/tools/diffusion', '/#/tools/composite', '/#/cases', '/#/settings']) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       await closeToast(page)

@@ -43,7 +43,7 @@ export interface Stats {
   tools: string[]
 }
 
-export const TOOL_IDS = ['compare', 'chart', 'phase', 'ttt'] as const
+export const TOOL_IDS = ['compare', 'chart', 'phase', 'ttt', 'stress', 'cell', 'diffusion', 'composite'] as const
 export type ToolId = (typeof TOOL_IDS)[number]
 
 export type DailyGoal = 1 | 3 | 5

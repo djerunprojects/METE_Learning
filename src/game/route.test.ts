@@ -30,6 +30,10 @@ describe('routes', () => {
     '#/tools/phase',
     '#/tools/phase/fe-c',
     '#/tools/ttt',
+    '#/tools/stress-strain',
+    '#/tools/unit-cell',
+    '#/tools/diffusion',
+    '#/tools/composite',
   ]
 
   it('round-trips every route', () => {

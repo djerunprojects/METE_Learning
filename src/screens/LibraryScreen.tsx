@@ -25,6 +25,10 @@ import { ToolsPage } from './tools/ToolsPage'
 import { ChartTool, CompareTool } from './tools/MaterialTools'
 import { PhaseExplorer } from './tools/PhaseExplorer'
 import { TttExplorer } from './tools/TttExplorer'
+import { StressStrainTool } from './tools/StressStrainTool'
+import { UnitCellTool } from './tools/UnitCellTool'
+import { DiffusionTool } from './tools/DiffusionTool'
+import { CompositeTool } from './tools/CompositeTool'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
 export type LibraryView =
@@ -43,6 +47,10 @@ export type LibraryView =
   | { kind: 'chart' }
   | { kind: 'phase'; diagram?: string }
   | { kind: 'ttt' }
+  | { kind: 'stress' }
+  | { kind: 'cell' }
+  | { kind: 'diffusion' }
+  | { kind: 'composite' }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -503,6 +511,10 @@ export default function LibraryScreen({
         onDiagram={(diagram) => onReplace({ kind: 'phase', diagram })}
       />
     )
+  if (view.kind === 'stress') return <StressStrainTool onBack={toTools} onOpenMaterial={openMaterial} onUse={() => onUseTool('stress')} />
+  if (view.kind === 'cell') return <UnitCellTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('cell')} />
+  if (view.kind === 'diffusion') return <DiffusionTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('diffusion')} />
+  if (view.kind === 'composite') return <CompositeTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('composite')} />
   if (view.kind === 'ttt') return <TttExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ttt')} />
   if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} />
   if (view.kind === 'case') {

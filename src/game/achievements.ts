@@ -1,5 +1,6 @@
 import { branches, nodes } from '../content'
 import { levelInfo } from './levels'
+import { TOOL_IDS } from './progress'
 import type { Progress } from './progress'
 
 // Achievements are worked out from saved progress, so earlier work counts as soon as they appear.
@@ -211,8 +212,8 @@ const DEFS: Def[] = [
     group: 'tools',
     icon: 'chart',
     titles: ['Full toolkit'],
-    targets: [4],
-    how: () => 'Use all four tools: compare, selection chart, phase diagrams and TTT/CCT.',
+    targets: [TOOL_IDS.length],
+    how: (t) => `Use all ${t} tools in the Tools tab.`,
     value: (p) => p.stats.tools.length,
   },
 ]

@@ -5162,3 +5162,269 @@ h3,
     display: inline;
   }
 }
+
+/* ==========================================================================
+   Tools: stress–strain, unit cell, diffusion, composite
+   ========================================================================== */
+
+.curve-1 {
+  --curve: var(--primary);
+}
+
+.curve-2 {
+  --curve: var(--c-ceramic);
+}
+
+.curve-3 {
+  --curve: var(--c-polymer);
+}
+
+.curve-line {
+  fill: none;
+  stroke: var(--curve, var(--text));
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.curve-line.is-dashed {
+  stroke-dasharray: 10 6;
+}
+
+.curve-line.is-dotted {
+  stroke-dasharray: 2 6;
+}
+
+.curve-fill {
+  fill: var(--curve, var(--text));
+  fill-opacity: 0.14;
+}
+
+.curve-point {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.curve-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  margin-right: 2px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--curve, var(--text));
+}
+
+.ss-name {
+  padding-left: 0;
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+.ss-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+
+.ss-facts dt {
+  color: var(--muted);
+}
+
+.ss-facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .ss-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ss-facts dd {
+    text-align: left;
+    margin-bottom: 6px;
+  }
+}
+
+/* Unit cell */
+.cell-box {
+  display: flex;
+  justify-content: center;
+}
+
+.cell-svg {
+  cursor: grab;
+}
+
+.cell-svg:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.cell-edge {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.cell-edge.is-back {
+  stroke: var(--muted);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.cell-atom {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.cell-atom.is-corner,
+.atom-swatch.is-corner {
+  fill: var(--c-ceramic);
+  background: var(--c-ceramic);
+}
+
+.cell-atom.is-face,
+.atom-swatch.is-face {
+  fill: var(--primary);
+  background: var(--primary);
+}
+
+.cell-atom.is-inside,
+.atom-swatch.is-inside {
+  fill: var(--accent);
+  background: var(--accent);
+}
+
+.cell-atom.is-back {
+  fill-opacity: 0.45;
+}
+
+.atom-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.miller-plane {
+  fill: var(--primary);
+  fill-opacity: 0.18;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.plane-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 2px;
+}
+
+.miller-dir {
+  stroke: var(--accent-strong);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.dir-head {
+  fill: var(--accent-strong);
+}
+
+.cell-axis line {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.cell-axis text {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.rotate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.rotate-buttons .icon-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.miller-inputs {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  margin-top: 6px;
+}
+
+.index-input {
+  width: 100%;
+  font-size: 1rem;
+}
+
+.index-input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.index-error {
+  color: var(--bad);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Diffusion and composite */
+.cool-path.is-kept {
+  stroke: var(--c-ceramic);
+  stroke-dasharray: 8 5;
+}
+
+.composite-pickers {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  margin: 8px 0 16px;
+  align-items: end;
+}
+
+.composite-pickers .tool-select {
+  width: 100%;
+}
+
+/* Long values (e.g. unit-cell facts): label above value. */
+.ss-facts.is-stacked {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.ss-facts.is-stacked dd {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+/* Subscripts and superscripts never drop below 12px. */
+sub,
+sup {
+  font-size: max(0.75rem, 0.75em);
+}

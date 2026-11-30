@@ -90,6 +90,14 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" />
     </>
   ),
+  curve: <path d="M3 3v18h18M3 18c3-1 3-12 6-12s4 4 7 5 4 0 5 0" />,
+  cube: (
+    <>
+      <path d="m12 2 9 5v10l-9 5-9-5V7z" />
+      <path d="m3 7 9 5 9-5M12 12v10" />
+    </>
+  ),
+  gradient: <path d="M3 3v18h18M3 5c3 0 4 3 6 7s4 7 12 7" />,
   layers: <path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
   check: <path d="M20 6 9 17l-5-5" />,

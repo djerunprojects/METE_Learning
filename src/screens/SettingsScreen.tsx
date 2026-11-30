@@ -6,10 +6,21 @@ import type { DailyGoal, Progress } from '../game/progress'
 import type { Settings, TextSize, ThemeSetting } from '../game/settings'
 import { Icon } from '../ui/Icon'
 
-export const APP_VERSION = '1.4'
+export const APP_VERSION = '1.6'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '1.6',
+    items: [
+      'New tools: stress–strain explorer, unit cells and Miller indices, diffusion and carburizing, composite designer.',
+      'Tools and Case studies have their own tabs.',
+    ],
+  },
+  {
+    version: '1.5',
+    items: ['Back button, bookmarks and shareable links for every page.', 'Faster start-up, crash protection and automatic screen tests.'],
+  },
   {
     version: '1.4',
     items: [

@@ -76,7 +76,9 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   Tools and Case studies are their own tabs (`#/tools…`, `#/cases…`) but still render inside the lazy Library
   screen; `tabOf` in `route.ts` maps their views to the tab. Old `#/library/cases…` addresses redirect.
 - Tools (Tools tab, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
-  chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer. Charts measure their width (`useWidth`) so SVG text
+  chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer, Stress–strain explorer (`stressStrain.ts`), Unit cells
+  and Miller indices (`crystal.ts`), Diffusion and carburizing (`diffusion.ts`, Fick's second law with erf), Composite
+  designer (`composite.ts`, rule of mixtures). Tool ids are `TOOL_IDS` in `progress.ts` (the Full toolkit badge needs all). Charts measure their width (`useWidth`) so SVG text
   stays at real size (at least 12px).
 - Routing (`src/game/route.ts`): every screen has a hash address (`#/home`, `#/library/chapter/<id>`,
   `#/tools/phase/fe-c`, `#/practice/<skill>`, …); `parseHash`/`toHash` round-trip (tested). Back/Forward work;

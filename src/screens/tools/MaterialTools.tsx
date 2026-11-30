@@ -81,7 +81,7 @@ export function Marker({
   }
 }
 
-function LegendMarker({ family }: { family: MaterialFamily }) {
+export function LegendMarker({ family }: { family: MaterialFamily }) {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
       <Marker family={family} x={8} y={8} r={5} />
@@ -89,7 +89,7 @@ function LegendMarker({ family }: { family: MaterialFamily }) {
   );
 }
 
-function BackLink({ label, onBack }: { label: string; onBack: () => void }) {
+export function BackLink({ label, onBack }: { label: string; onBack: () => void }) {
   return (
     <button type="button" className="link-button back-link" onClick={onBack}>
       <Icon name="chevron-left" size={18} />
@@ -183,7 +183,7 @@ const RATING_BETTER: Record<keyof MaterialRatings, boolean> = {
   difficulty: false,
 };
 
-function MaterialPicker({
+export function MaterialPicker({
   value,
   exclude,
   onChange,
