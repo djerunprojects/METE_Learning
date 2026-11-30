@@ -8,6 +8,7 @@ import { glossaryEntries } from './library/glossaryPage'
 import { caseStudies } from './library/cases'
 import { papers } from './library/papers'
 import { journals } from './library/journals'
+import { facts } from './facts'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -398,6 +399,20 @@ describe('papers and journals', () => {
   it('defines every acronym used in summaries and journal scopes', () => {
     const texts = [...papers.map((p) => p.summary), ...journals.map((j) => j.scope)]
     const missing = new Set(texts.flatMap(findCapsTokens).filter((t) => !(t in glossary)))
+    expect([...missing]).toEqual([])
+  })
+})
+
+describe('fun facts', () => {
+  it('has at least 40 unique facts linked to existing chapters', () => {
+    const entryIds = new Set(libraryEntries.map((e) => e.id))
+    expect(facts.length).toBeGreaterThanOrEqual(40)
+    expect(new Set(facts.map((f) => f.text)).size).toBe(facts.length)
+    for (const f of facts) if (f.chapter) expect(entryIds, f.text).toContain(f.chapter)
+  })
+
+  it('defines every acronym used', () => {
+    const missing = new Set(facts.map((f) => f.text).flatMap(findCapsTokens).filter((t) => !(t in glossary)))
     expect([...missing]).toEqual([])
   })
 })

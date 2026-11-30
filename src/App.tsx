@@ -3,10 +3,11 @@ import { lessons, nodes } from './content'
 import type { Question } from './content'
 import { buildLesson, buildReview } from './game/lesson'
 import { levelInfo } from './game/levels'
-import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary, applyCase } from './game/progress'
+import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary, applyCase, setDailyGoal } from './game/progress'
 import type { AnswerRecord, Progress } from './game/progress'
 import { lessonOutcome, XP_PER_CORRECT } from './game/scoring'
 import type { LessonOutcome } from './game/scoring'
+import { HomeScreen } from './screens/HomeScreen'
 import { Lesson } from './screens/Lesson'
 import { LessonReader } from './screens/LessonReader'
 import { Results } from './screens/Results'
@@ -40,7 +41,7 @@ let runCounter = 0
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
-  const [tab, setTab] = useState<Tab>('tree')
+  const [tab, setTab] = useState<Tab>('home')
   const [libraryView, setLibraryView] = useState<LibraryView>({ kind: 'topics' })
   const [progress, setProgress] = useState<Progress>(loadProgress)
   const [saveFailed, setSaveFailed] = useState(false)
@@ -174,7 +175,7 @@ function App() {
         levelUp={screen.levelAfter > screen.levelBefore ? screen.levelAfter : null}
         onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
         onHome={toHome}
-        homeLabel={tab === 'tree' ? 'Back to tree' : tab === 'library' ? 'Back to library' : 'Back to my skills'}
+        homeLabel={tab === 'home' ? 'Back to home' : tab === 'tree' ? 'Back to tree' : tab === 'library' ? 'Back to library' : 'Back to my skills'}
       />
     )
   }
@@ -182,7 +183,19 @@ function App() {
   return (
     <>
       <PlayerBar xp={progress.xp} streak={currentStreak(progress)} tab={tab} onTab={switchTab} />
-      {tab === 'tree' ? (
+      {tab === 'home' ? (
+        <HomeScreen
+          progress={progress}
+          onStart={start}
+          onReview={review}
+          onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
+          onTab={switchTab}
+          onLibrary={(v) => {
+            setLibraryView(v)
+            switchTab('library')
+          }}
+        />
+      ) : tab === 'tree' ? (
         <TreeScreen
           progress={progress}
           saveFailed={saveFailed}

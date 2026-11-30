@@ -18,7 +18,14 @@ export interface Progress {
   library: { read: string[]; bookmarks: string[] }
   /** Ids of case studies finished at least once. */
   cases: string[]
+  /** Practice sessions (lessons, reviews, first-time cases) finished on `day`. */
+  daily: { day: string | null; count: number }
+  /** Sessions per day the learner aims for. */
+  dailyGoal: DailyGoal
 }
+
+export type DailyGoal = 1 | 3 | 5
+export const DAILY_GOALS: DailyGoal[] = [1, 3, 5]
 
 /** One answered question. */
 export interface AnswerRecord {
@@ -40,6 +47,8 @@ export const emptyProgress = (): Progress => ({
   mistakes: [],
   library: { read: [], bookmarks: [] },
   cases: [],
+  daily: { day: null, count: 0 },
+  dailyGoal: 3,
 })
 
 export const MISTAKE_LIMIT = 200
@@ -60,6 +69,21 @@ function previousDay(d: Date): string {
 export function currentStreak(p: Progress, now: Date = new Date()): number {
   const { count, lastDay } = p.streak
   return lastDay === dayKey(now) || lastDay === previousDay(now) ? count : 0
+}
+
+/** Adds one finished session to today's count (resetting it on a new day). */
+function bumpDaily(p: Progress, now: Date): Progress['daily'] {
+  const today = dayKey(now)
+  return { day: today, count: p.daily.day === today ? p.daily.count + 1 : 1 }
+}
+
+/** Sessions finished today. */
+export function sessionsToday(p: Progress, now: Date = new Date()): number {
+  return p.daily.day === dayKey(now) ? p.daily.count : 0
+}
+
+export function setDailyGoal(p: Progress, goal: DailyGoal): Progress {
+  return { ...p, dailyGoal: goal }
 }
 
 function bumpStreak(p: Progress, now: Date): Progress['streak'] {
@@ -94,6 +118,7 @@ export function applyLesson(
     recent: { ...p.recent, [nodeId]: [...(p.recent[nodeId] ?? []), ...answers].slice(-RECENT_LIMIT) },
     lastPlayed: { ...p.lastPlayed, [nodeId]: now.toISOString() },
     streak: bumpStreak(p, now),
+    daily: bumpDaily(p, now),
     mistakes: updateMistakes(p.mistakes, records),
   }
 }
@@ -115,6 +140,7 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
     recent,
     lastPlayed,
     streak: bumpStreak(p, now),
+    daily: bumpDaily(p, now),
     mistakes: updateMistakes(p.mistakes, records),
   }
 }
@@ -125,7 +151,7 @@ export const CASE_XP = 30
 export function applyCase(p: Progress, caseId: string, now: Date = new Date()): { progress: Progress; xp: number } {
   if (p.cases.includes(caseId)) return { progress: p, xp: 0 }
   return {
-    progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], streak: bumpStreak(p, now) },
+    progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], streak: bumpStreak(p, now), daily: bumpDaily(p, now) },
     xp: CASE_XP,
   }
 }
@@ -184,6 +210,14 @@ export function parseProgress(json: string): Progress {
       Array.isArray(v) ? [...new Set(v.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT) : []
     p.library = { read: ids(raw.library.read), bookmarks: ids(raw.library.bookmarks) }
   }
+  if (isObj(raw.daily) && typeof raw.daily.count === 'number' && raw.daily.count >= 0) {
+    const day = raw.daily.day
+    p.daily = {
+      day: typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null,
+      count: Math.min(999, Math.floor(raw.daily.count)),
+    }
+  }
+  if (raw.dailyGoal === 1 || raw.dailyGoal === 3 || raw.dailyGoal === 5) p.dailyGoal = raw.dailyGoal
   if (Array.isArray(raw.cases))
     p.cases = [...new Set(raw.cases.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   return p

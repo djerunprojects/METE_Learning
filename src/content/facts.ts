@@ -1,0 +1,63 @@
+// Materials engineering fun facts for the Home page. One is shown each time the app opens.
+// Each fact is short, well documented in standard sources, and links to a Library chapter for more.
+
+export interface Fact {
+  text: string
+  /** Library chapter id to read more. */
+  chapter?: string
+}
+
+export const facts: Fact[] = [
+  { text: 'Gold can be beaten into leaf about 0.1 µm thick, so thin that light passing through it looks green.', chapter: 'plasticity-hardness' },
+  { text: 'Gallium melts at about 30 °C, so a piece of it melts in your hand.', chapter: 'atomic-bonding' },
+  { text: 'Tungsten has the highest melting point of any metal: about 3420 °C. That is why it was used for light bulb filaments.', chapter: 'nonferrous-alloys' },
+  { text: 'Mercury is the only metal that is liquid at room temperature.', chapter: 'atomic-bonding' },
+  { text: 'Aluminum is the most abundant metal in Earth\'s crust, yet until the 1880s it cost more than silver because nobody could extract it cheaply.', chapter: 'hydro-electrometallurgy' },
+  { text: 'Charles Martin Hall and Paul Héroult invented the same aluminum smelting process independently in 1886. Both were born in 1863 and died in 1914.', chapter: 'hydro-electrometallurgy' },
+  { text: 'Diamond is not the stable form of carbon at room conditions; graphite is. Diamond survives only because the conversion is immeasurably slow.', chapter: 'gibbs-energy' },
+  { text: 'Old cathedral windows are not thicker at the bottom because glass flows. Room-temperature glass is far too viscous; the panes were simply made unevenly.', chapter: 'glass-ceramics' },
+  { text: 'The Eiffel Tower is built of wrought iron and grows by up to about 15 cm on hot summer days through thermal expansion.', chapter: 'optical-thermal' },
+  { text: 'During the Second World War, several welded Liberty ships cracked in two in cold water: their steel was below its ductile-to-brittle transition temperature.', chapter: 'fracture-toughness' },
+  { text: 'The de Havilland Comet, the first jet airliner, suffered fatal crashes in 1954 caused by fatigue cracks at corners of openings in the pressurized fuselage.', chapter: 'failure-case-studies' },
+  { text: 'Harry Brearley developed one of the first commercial stainless steels in Sheffield in 1913 while looking for a more erosion-resistant gun barrel steel.', chapter: 'protection-coatings' },
+  { text: 'Nitinol gets its name from its elements and its birthplace: Nickel Titanium Naval Ordnance Laboratory.', chapter: 'metallic-implants' },
+  { text: 'Single-crystal turbine blades work in gas hotter than their own melting point, thanks to internal air cooling and ceramic thermal barrier coatings.', chapter: 'superalloys' },
+  { text: 'Electronic-grade silicon is purified to about 99.9999999% or better, making it one of the purest materials people produce.', chapter: 'semiconductors' },
+  { text: 'One gram of graphene, spread out as a single layer, would cover about 2600 square meters.', chapter: 'carbon-nanomaterials' },
+  { text: 'Silica aerogels can be more than 99% air, which makes them among the lightest solids and superb thermal insulators.', chapter: 'optical-thermal' },
+  { text: 'Concrete is the most used human-made material on Earth: tens of billions of tonnes are made every year.', chapter: 'sustainability-recycling' },
+  { text: 'Roman marine concrete has lasted 2000 years partly because seawater slowly grows new mineral crystals (aluminous tobermorite) inside it.', chapter: 'sustainability-recycling' },
+  { text: 'The Iron Pillar of Delhi has stood for about 1600 years with little rust, thanks to a protective film helped by the iron\'s high phosphorus content.', chapter: 'forms-of-corrosion' },
+  { text: 'Rust takes up several times the volume of the iron it came from, which is why rusting bars can crack the concrete around them.', chapter: 'electrochemistry' },
+  { text: 'The Statue of Liberty is made of copper sheets only about 2.4 mm thick. Its green patina is a protective layer of copper minerals.', chapter: 'protection-coatings' },
+  { text: 'Below about 13 °C, white tin slowly turns into brittle grey tin, a change known as "tin pest".', chapter: 'crystal-structures' },
+  { text: 'Iron is a different crystal at different temperatures: BCC at room temperature, FCC above 912 °C, and BCC again just below its melting point.', chapter: 'crystal-structures' },
+  { text: 'Martensite is named after the German metallographer Adolf Martens, and austenite after the British metallurgist William Roberts-Austen.', chapter: 'ttt-cct' },
+  { text: 'Pearlite got its name because its fine layers of ferrite and cementite shimmer like mother-of-pearl under the microscope.', chapter: 'fe-c-diagram' },
+  { text: 'The crisscross patterns inside iron meteorites (Widmanstätten patterns) form because the metal cooled extremely slowly, over millions of years.', chapter: 'nucleation-growth' },
+  { text: 'A 2006 study of a 17th-century Damascus steel sabre found carbon nanotubes and cementite nanowires inside the blade.', chapter: 'heat-treatment-steels' },
+  { text: 'Studies of rivets recovered from the Titanic found high amounts of glassy slag in some of the wrought iron, which may have made them weaker.', chapter: 'failure-case-studies' },
+  { text: 'Space Shuttle silica tiles shed heat so fast that they could be held by their edges seconds after leaving a 1260 °C furnace.', chapter: 'thermal-protection' },
+  { text: 'The Boeing 787 airframe is about half carbon fiber composite by weight.', chapter: 'aerospace-composites' },
+  { text: 'The mirrors of the James Webb Space Telescope are made of beryllium, coated with a thin layer of gold to reflect infrared light.', chapter: 'nonferrous-alloys' },
+  { text: 'Magnesium is the lightest structural metal, about a third lighter than aluminum.', chapter: 'lightweight-alloys' },
+  { text: 'Bone is a natural composite: stiff hydroxyapatite mineral crystals in a tough collagen matrix.', chapter: 'bioceramics' },
+  { text: 'Copper and many copper alloys kill bacteria on their surfaces, and they have been registered as antimicrobial materials by the United States Environmental Protection Agency.', chapter: 'biocompatibility' },
+  { text: 'Some yttrium barium copper oxide ceramics superconduct above 77 K, so they can be cooled with cheap liquid nitrogen.', chapter: 'electrical-properties' },
+  { text: 'Modern optical fibers are so transparent that light loses only about 5% of its power per kilometer of glass.', chapter: 'optical-thermal' },
+  { text: 'Polyethylene was discovered by accident at Imperial Chemical Industries in 1933, when a high-pressure experiment produced a white waxy solid.', chapter: 'polymer-structure' },
+  { text: 'Roy Plunkett discovered Teflon (PTFE) by accident in 1938 when a cylinder of gas seemed empty but was full of a slippery white powder.', chapter: 'polymer-structure' },
+  { text: 'Stephanie Kwolek invented Kevlar at DuPont in 1965. Per unit weight it is about five times stronger than steel.', chapter: 'fiber-composites' },
+  { text: 'Charles Goodyear discovered vulcanization in 1839: heating rubber with sulfur crosslinks its chains so it no longer turns sticky in summer.', chapter: 'viscoelasticity' },
+  { text: 'Bakelite, made by Leo Baekeland in 1907, was the first fully synthetic plastic.', chapter: 'polymer-thermal' },
+  { text: 'August Wöhler\'s tests on railway axles in the 1850s and 1860s laid the foundations of fatigue testing and the S–N curve.', chapter: 'fatigue-creep' },
+  { text: 'Spider dragline silk is, weight for weight, stronger than high-strength steel and far tougher.', chapter: 'fiber-composites' },
+  { text: 'Earth\'s inner core is a solid ball of iron–nickel alloy, about as hot as the surface of the Sun.', chapter: 'phase-diagrams' },
+  { text: 'Clean metal surfaces in a vacuum can stick together on contact, a problem known as cold welding that spacecraft designers must avoid.', chapter: 'friction' },
+  { text: 'Bulletproof vests stop bullets with layers of strong fibers such as aramid or ultra-high-molecular-weight polyethylene.', chapter: 'fiber-composites' },
+  { text: 'Phone cover glass is toughened by swapping small sodium ions in its surface for larger potassium ions, which squeezes the surface into compression.', chapter: 'glass-ceramics' },
+  { text: 'Zinc coatings protect steel even where they are scratched, because zinc corrodes first and sacrifices itself.', chapter: 'protection-coatings' },
+  { text: 'Grain size matters: making steel grains ten times smaller can raise its yield strength by more than 100 MPa (the Hall–Petch effect).', chapter: 'strengthening-mechanisms' },
+  { text: 'The Bronze Age began roughly 5000 years ago, when people learned to alloy copper with tin to make a harder metal.', chapter: 'nonferrous-alloys' },
+  { text: 'Recycling aluminum takes only about 5% of the energy needed to make it from ore.', chapter: 'sustainability-recycling' },
+]

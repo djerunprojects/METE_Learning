@@ -1,9 +1,9 @@
 import { levelInfo } from '../game/levels'
 import { Icon } from './Icon'
 
-export type Tab = 'tree' | 'skills' | 'library'
+export type Tab = 'home' | 'tree' | 'skills' | 'library'
 
-/** Sticky header: level, XP bar, streak and the Tree / Skills / Library tabs. */
+/** Sticky header: level, XP bar, streak and the Home / Tree / Skills / Library tabs. */
 export function PlayerBar({
   xp,
   streak,
@@ -50,6 +50,7 @@ export function PlayerBar({
         <div className="tabs-inner">
           {(
             [
+              ['home', 'Home', 'home'],
               ['tree', 'Skill tree', 'tree'],
               ['skills', 'My skills', 'award'],
               ['library', 'Library', 'book'],

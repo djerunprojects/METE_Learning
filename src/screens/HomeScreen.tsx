@@ -1,0 +1,258 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { branches } from '../content'
+import { facts } from '../content/facts'
+import { layerProgress, nextFactIndex, nextStep, weakestSkill } from '../game/home'
+import { levelInfo } from '../game/levels'
+import { band } from '../game/proficiency'
+import { currentStreak, DAILY_GOALS, sessionsToday } from '../game/progress'
+import type { DailyGoal, Progress } from '../game/progress'
+import type { Tab } from '../ui/PlayerBar'
+import { Icon } from '../ui/Icon'
+import { RichText } from '../ui/RichText'
+import type { LibraryView } from './LibraryScreen'
+
+// Today's picks and Library stats need the Library data, which is loaded separately.
+const HomeExtras = lazy(() => import('./HomeExtras'))
+
+const FACT_KEY = 'mete-learning-last-fact'
+
+const LAYERS: { layer: string; title: string }[] = [
+  { layer: 'root', title: 'Foundations' },
+  { layer: 'core', title: 'Core' },
+  { layer: 'discipline', title: 'Disciplines' },
+  { layer: 'application', title: 'Applications' },
+]
+
+function greeting(now: Date): string {
+  const h = now.getHours()
+  return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
+}
+
+/** A new random fact each time the app opens (never the same one twice in a row). */
+function useFact() {
+  const [index, setIndex] = useState(() => {
+    let last: number | null = null
+    try {
+      const v = localStorage.getItem(FACT_KEY)
+      last = v === null ? null : Number(v)
+    } catch {
+      // Storage unavailable: any fact will do.
+    }
+    return nextFactIndex(facts.length, last)
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem(FACT_KEY, String(index))
+    } catch {
+      // Not critical.
+    }
+  }, [index])
+  return [facts[index], () => setIndex((i) => nextFactIndex(facts.length, i))] as const
+}
+
+/** Ring showing today's sessions against the daily goal. */
+function GoalRing({ done, goal }: { done: number; goal: number }) {
+  const r = 34
+  const c = 2 * Math.PI * r
+  const frac = Math.min(1, done / goal)
+  return (
+    <svg className="goal-ring" viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+      <circle cx="42" cy="42" r={r} className="goal-ring-track" />
+      <circle cx="42" cy="42" r={r} className="goal-ring-fill" strokeDasharray={`${frac * c} ${c}`} transform="rotate(-90 42 42)" />
+      <text x="42" y="47" textAnchor="middle" className="goal-ring-text">
+        {Math.min(done, 99)}/{goal}
+      </text>
+    </svg>
+  )
+}
+
+export function HomeScreen({
+  progress,
+  onStart,
+  onReview,
+  onSetGoal,
+  onTab,
+  onLibrary,
+}: {
+  progress: Progress
+  onStart: (nodeId: string) => void
+  onReview: () => void
+  onSetGoal: (goal: DailyGoal) => void
+  onTab: (tab: Tab) => void
+  onLibrary: (view: LibraryView) => void
+}) {
+  const [now] = useState(() => new Date())
+  const lvl = levelInfo(progress.xp)
+  const streak = currentStreak(progress, now)
+  const step = nextStep(progress)
+  const weakest = weakestSkill(progress)
+  const layers = layerProgress(progress, branches)
+  const today = sessionsToday(progress, now)
+  const goalMet = today >= progress.dailyGoal
+  const mistakes = progress.mistakes.length
+  const [fact, nextFact] = useFact()
+
+  return (
+    <main className="home">
+      <header className="home-head">
+        <h1>{greeting(now)}</h1>
+        <p className="skills-intro">
+          Level {lvl.level} · {progress.xp} XP · {lvl.needed - lvl.current} XP to level {lvl.level + 1}
+          {streak > 0 && ` · ${streak}-day streak`}
+        </p>
+      </header>
+
+      <div className="home-top">
+        <section className="home-card home-continue" aria-labelledby="home-continue">
+          <p className="lesson-branch">Continue learning</p>
+          {step.kind === 'practice' ? (
+            <>
+              <h2 id="home-continue">
+                <RichText text={step.node.title} />
+              </h2>
+              <p className="home-muted">
+                {step.reason === 'start' ? 'Ready to learn: start with a short lesson, then practice.' : 'Learned. Practice to master it.'}{' '}
+                <span className="home-branch">{branches.find((b) => b.id === step.node.branch)?.name}</span>
+              </p>
+              <div className="home-actions">
+                <button type="button" className="primary" onClick={() => onStart(step.node.id)}>
+                  <Icon name="play" size={18} /> {step.reason === 'start' ? 'Start' : 'Practice'}
+                </button>
+                {mistakes > 0 && (
+                  <button type="button" className="secondary" onClick={onReview}>
+                    <Icon name="redo" size={18} /> Review {mistakes} mistake{mistakes === 1 ? '' : 's'}
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 id="home-continue">Every skill mastered</h2>
+              <p className="home-muted">Keep your knowledge fresh with reviews, case studies and the Library.</p>
+            </>
+          )}
+        </section>
+
+        <section className={`home-card home-goal${goalMet ? ' is-met' : ''}`} aria-labelledby="home-goal">
+          <p className="lesson-branch">Daily goal</p>
+          <div className="home-goal-body">
+            <GoalRing done={today} goal={progress.dailyGoal} />
+            <div>
+              <h2 id="home-goal">{goalMet ? 'Goal reached!' : `${progress.dailyGoal - today} to go today`}</h2>
+              <p className="home-muted">Lessons, reviews and first-time case studies count.</p>
+            </div>
+          </div>
+          <div className="segmented" role="radiogroup" aria-label="Sessions per day">
+            {DAILY_GOALS.map((g) => (
+              <button
+                key={g}
+                type="button"
+                role="radio"
+                aria-checked={progress.dailyGoal === g}
+                className={progress.dailyGoal === g ? 'is-active' : ''}
+                onClick={() => onSetGoal(g)}
+              >
+                {g} a day
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="home-card home-fact" aria-labelledby="home-fact">
+        <span className="home-fact-icon">
+          <Icon name="bulb" size={26} />
+        </span>
+        <div className="home-fact-body">
+          <p className="lesson-branch" id="home-fact">
+            Did you know?
+          </p>
+          <p className="home-fact-text">
+            <RichText text={fact.text} />
+          </p>
+          <div className="home-fact-actions">
+            {fact.chapter && (
+              <button type="button" className="link-button" onClick={() => onLibrary({ kind: 'chapter', id: fact.chapter! })}>
+                Read more in the Library <Icon name="arrow-right" size={16} />
+              </button>
+            )}
+            <button type="button" className="link-button" onClick={nextFact}>
+              <Icon name="shuffle" size={16} /> Another fact
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="home-progress">
+        <h2 className="section-title" id="home-progress">
+          Your progress
+        </h2>
+        <div className="home-stats">
+          {LAYERS.map(({ layer, title }) => {
+            const l = layers[layer]
+            return (
+              <div key={layer} className="home-stat">
+                <span className="home-stat-label">{title}</span>
+                <span className="home-stat-value">
+                  {l.learned}/{l.total}
+                  <small>learned · {l.mastered} mastered</small>
+                </span>
+                <span className="home-bar" aria-hidden="true">
+                  <span style={{ width: `${(l.learned / l.total) * 100}%` }} />
+                </span>
+              </div>
+            )
+          })}
+          <div className="home-stat">
+            <span className="home-stat-label">Weakest skill</span>
+            {weakest ? (
+              <>
+                <span className="home-stat-value is-small">
+                  <RichText text={weakest.node.title} />
+                </span>
+                <button type="button" className="link-button" onClick={() => onStart(weakest.node.id)}>
+                  Practice · {Math.round(weakest.value * 100)}% <span className={`home-dot is-${band(weakest.value)}`} aria-hidden="true" />
+                </button>
+              </>
+            ) : (
+              <span className="home-muted">Answer a few more questions to see it.</span>
+            )}
+          </div>
+          <Suspense fallback={null}>
+            <HomeExtras part="stats" progress={progress} onLibrary={onLibrary} />
+          </Suspense>
+        </div>
+      </section>
+
+      <Suspense fallback={null}>
+        <HomeExtras part="picks" progress={progress} onLibrary={onLibrary} />
+      </Suspense>
+
+      <section className="home-section" aria-labelledby="home-links">
+        <h2 className="section-title" id="home-links">
+          Go to
+        </h2>
+        <div className="home-links">
+          <button type="button" className="secondary" onClick={() => onTab('tree')}>
+            <Icon name="tree" size={18} /> Skill tree
+          </button>
+          <button type="button" className="secondary" onClick={() => onTab('skills')}>
+            <Icon name="award" size={18} /> My skills
+          </button>
+          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'topics' })}>
+            <Icon name="book" size={18} /> Library
+          </button>
+          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'materials' })}>
+            <Icon name="target" size={18} /> Encyclopedia
+          </button>
+          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'cases' })}>
+            <Icon name="help" size={18} /> Case studies
+          </button>
+          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'glossary' })}>
+            <Icon name="bookmark" size={18} /> Glossary
+          </button>
+        </div>
+      </section>
+    </main>
+  )
+}

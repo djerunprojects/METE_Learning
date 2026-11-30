@@ -52,10 +52,14 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     `library/materials*.ts` is the materials encyclopedia (200 materials: typical properties, 1–5 ratings for usage,
     cost and difficulty, uses, why chosen, and an "In the body" note for biomedical materials).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.
+  - `facts.ts`: fun facts for the Home page (one random fact per app open, each linking to a Library chapter).
   - `types.ts`: the data formats.
 - Game logic lives in `src/game/` (pure, tested): `lesson.ts` (build/grade), `scoring.ts` (XP, ranks),
   `unlock.ts` (node status), `levels.ts` (player level curve), `progress.ts` (saved state, streak, mistakes list, import/export),
-  `proficiency.ts` (weighted accuracy over the last 20 answers).
+  `proficiency.ts` (weighted accuracy over the last 20 answers), `home.ts` (Home page: next step, weakest skill,
+  layer progress, daily picks, fun-fact rotation). The daily goal (1/3/5 sessions) is `progress.daily`/`dailyGoal`.
+- Screens: Home (default tab: continue card, daily goal, fun fact, progress, today's picks, quick links; the parts that
+  need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
   reasoning, never arithmetic. Every question needs an explanation.
 - Content is based on standard textbooks (Callister & Rethwisch, Askeland, Porter & Easterling, Dieter, Cullity);

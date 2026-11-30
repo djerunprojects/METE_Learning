@@ -381,8 +381,10 @@ button {
   border-bottom: 3px solid transparent;
 }
 
-.tab:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--text);
+  }
 }
 
 .tab.is-active {
@@ -3225,4 +3227,395 @@ h3,
 .reader-text {
   font-size: 1.05rem;
   line-height: 1.6;
+}
+
+/* ==========================================================================
+   Home page (Editorial Grid): greeting, continue card, daily goal, fun fact,
+   progress at a glance, today's picks and quick links.
+   ========================================================================== */
+
+.home {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 56px;
+}
+
+.home h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home h2 {
+  overflow-wrap: anywhere;
+}
+
+.home-head .skills-intro {
+  margin-bottom: 20px;
+}
+
+.home-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.home-card .lesson-branch {
+  margin: 0 0 6px;
+}
+
+.home-card h2 {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+
+.home-muted {
+  color: var(--muted);
+  margin: 0;
+}
+
+.home-branch {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+}
+
+.home-top {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 900px) {
+  .home-top {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.home-continue {
+  border-top: 4px solid var(--primary);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.home-actions .primary,
+.home-actions .secondary,
+.home-links .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+}
+
+.home-goal {
+  border-top: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-goal-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-goal-body > div {
+  min-width: 0;
+}
+
+.goal-ring {
+  flex: none;
+}
+
+.goal-ring-track {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 8;
+}
+
+.goal-ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  transition: stroke-dasharray 0.4s ease;
+}
+
+.home-goal.is-met .goal-ring-fill {
+  stroke: var(--good);
+}
+
+.goal-ring-text {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.home-goal .segmented {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.home-goal .segmented button.is-active {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* Fun fact: a quiet ruled box with the lightbulb in gold. */
+.home-fact {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border-left: 4px solid var(--accent);
+  margin-bottom: 8px;
+}
+
+.home-fact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--accent-strong);
+}
+
+.home-fact-body {
+  min-width: 0;
+  max-width: 80ch;
+}
+
+.home-fact-text {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin: 0 0 6px;
+  overflow-wrap: break-word;
+}
+
+.home-fact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-left: -6px;
+}
+
+.home-section {
+  margin-top: 28px;
+}
+
+.home-section .section-title {
+  margin-bottom: 14px;
+}
+
+.home-stats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.home-stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.home-stat-value small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.home-stat-value.is-small {
+  font-size: 1.1rem;
+}
+
+.home-stat .link-button {
+  align-self: flex-start;
+  margin-left: -6px;
+}
+
+.home-bar {
+  display: block;
+  height: 8px;
+  margin-top: auto;
+  border-radius: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.home-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.home-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.home-dot.is-strong {
+  background: var(--good);
+}
+
+.home-dot.is-okay {
+  background: var(--accent);
+}
+
+.home-dot.is-weak {
+  background: var(--bad);
+}
+
+.home-picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.home-picks li {
+  display: flex;
+  min-width: 0;
+}
+
+.home-pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.home-pick .lesson-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-pick-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.home-pick-text {
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.home-pick .topic-count {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (hover: hover) {
+  .home-pick:hover {
+    border-color: var(--primary);
+    border-top-color: var(--primary);
+  }
+  .home-pick:hover .home-pick-title {
+    text-decoration: underline;
+  }
+}
+
+.home-pick:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-ring-fill {
+    transition: none;
+  }
+}
+
+/* Four tabs on narrow phones: equal widths, icon above a short label. */
+@media (max-width: 520px) {
+  .tabs-inner {
+    gap: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px 6px;
+    font-size: 0.8125rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .home-fact {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
