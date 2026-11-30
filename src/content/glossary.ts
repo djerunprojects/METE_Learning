@@ -35,6 +35,8 @@ export const glossary: Record<string, string> = {
 
   // Kinetics and heat treatment
   TTT: 'Time–Temperature–Transformation',
+  JMAK: 'Johnson–Mehl–Avrami–Kolmogorov (transformation kinetics)',
+  WLF: 'Williams–Landel–Ferry (equation for polymer relaxation vs temperature)',
   GP: 'Guinier–Preston (zones: early solute clusters in aging)',
   PFZ: 'Precipitate-Free Zone',
   PH: 'Precipitation-Hardening (as in 17-4 PH stainless steel)',

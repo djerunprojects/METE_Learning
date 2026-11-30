@@ -26,6 +26,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     builds the A–Z Glossary from `glossary.ts` acronyms and chapter key terms.
     `library/cases-*.ts`: interactive case studies (evidence → one correct option per step → conclusion);
     finishing a case the first time gives 30 XP (`applyCase`, `progress.cases`).
+    `library/papers.ts`: 100 landmark papers (bibliographic data verified against Crossref; check any new DOI the
+    same way before adding it) and `library/journals.ts`: major journals. Papers show on their chapters too.
     `library/materials*.ts` is the materials encyclopedia (200 materials: typical properties, 1–5 ratings for usage,
     cost and difficulty, uses, why chosen, and an "In the body" note for biomedical materials).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.

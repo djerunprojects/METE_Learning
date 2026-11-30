@@ -2447,3 +2447,70 @@ button {
   font-weight: 800;
   color: var(--good);
 }
+
+/* ---------- Papers & journals ---------- */
+
+.papers-card {
+  border-left-color: var(--primary-strong);
+  margin-top: 10px;
+}
+
+.papers-search {
+  margin-top: 12px;
+}
+
+.paper-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.journal-list {
+  margin-top: 14px;
+}
+
+.paper {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.paper-year {
+  flex: none;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 2.6em;
+}
+
+.paper-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.paper-title {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.paper-title:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.paper-meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.paper-summary {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+}

@@ -281,3 +281,29 @@ export interface CaseStudy {
   chapters: string[]
   sources: string[]
 }
+
+// ---------------------------------------------------------------------------
+// Papers and journals (Library)
+// ---------------------------------------------------------------------------
+
+/** A landmark paper. Bibliographic data checked against Crossref; the summary is our own. */
+export interface Paper {
+  doi: string
+  title: string
+  authors: string
+  year: number
+  journal: string
+  /** Topic area used to group papers. */
+  area: string
+  /** Related Library chapter ids. */
+  chapters: string[]
+  summary: string
+}
+
+/** A major journal in materials science and engineering. */
+export interface Journal {
+  name: string
+  publisher: string
+  scope: string
+  chapters: string[]
+}

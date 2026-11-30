@@ -13,6 +13,8 @@ import { chapterMaterials } from '../content/library/links'
 import { CaseList, CasePlayer } from './CaseStudies'
 import { caseStudies } from '../content/library/cases'
 import { GlossaryPage } from './GlossaryPage'
+import { PaperCard, PapersPage } from './PapersPage'
+import { papers } from '../content/library/papers'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
@@ -25,6 +27,7 @@ export type LibraryView =
   | { kind: 'material'; id: string; from?: string }
   | { kind: 'glossary' }
   | { kind: 'cases' }
+  | { kind: 'papers' }
   | { kind: 'case'; id: string }
 
 type LibraryState = Progress['library']
@@ -166,6 +169,11 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
             <span className="topic-desc">
               {caseStudies.length} interactive failure investigations and material selection problems. Earn XP the first time you solve each.
             </span>
+            <span className="topic-count">Open →</span>
+          </button>
+          <button type="button" className="topic-card encyclopedia-card papers-card" onClick={() => onView({ kind: 'papers' })}>
+            <span className="topic-name">Papers & journals</span>
+            <span className="topic-desc">{papers.length} landmark papers with summaries and DOI links, and the major journals of the field.</span>
             <span className="topic-count">Open →</span>
           </button>
           <button type="button" className="topic-card encyclopedia-card glossary-card" onClick={() => onView({ kind: 'glossary' })}>
@@ -364,6 +372,20 @@ function Chapter({
         </section>
       )}
 
+      {papers.some((p) => p.chapters.includes(entry.id)) && (
+        <section className="chapter-section">
+          <h2>Landmark papers</h2>
+          <ul className="paper-list">
+            {papers
+              .filter((p) => p.chapters.includes(entry.id))
+              .sort((a, b) => a.year - b.year)
+              .map((p) => (
+                <PaperCard key={p.doi} paper={p} showChapters={false} />
+              ))}
+          </ul>
+        </section>
+      )}
+
       <button
         type="button"
         className={`${isRead ? 'secondary' : 'primary'} mark-read`}
@@ -445,6 +467,7 @@ export default function LibraryScreen({
       />
     )
   }
+  if (view.kind === 'papers') return <PapersPage onBack={() => onView({ kind: 'topics' })} onOpenChapter={(id) => onView({ kind: 'chapter', id })} />
   if (view.kind === 'glossary') return <GlossaryPage onBack={() => onView({ kind: 'topics' })} onOpenChapter={(id) => onView({ kind: 'chapter', id })} />
   if (view.kind === 'chapter') {
     const entry = entryById.get(view.id)

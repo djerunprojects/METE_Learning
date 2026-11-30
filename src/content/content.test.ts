@@ -6,6 +6,8 @@ import { FAMILY_NAMES, materials } from './library/materials'
 import { chapterMaterials } from './library/links'
 import { glossaryEntries } from './library/glossaryPage'
 import { caseStudies } from './library/cases'
+import { papers } from './library/papers'
+import { journals } from './library/journals'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -369,6 +371,33 @@ describe('case studies', () => {
     ])
     for (const t of texts) expect((t.match(/\*\*/g) ?? []).length % 2, t).toBe(0)
     const missing = new Set(texts.map((t) => t.replace(/\*\*/g, '')).flatMap(findCapsTokens).filter((t) => !(t in glossary)))
+    expect([...missing]).toEqual([])
+  })
+})
+
+describe('papers and journals', () => {
+  const entryIds = new Set(libraryEntries.map((e) => e.id))
+
+  it('has 100 papers with unique DOIs and complete records', () => {
+    expect(papers.length).toBe(100)
+    expect(new Set(papers.map((p) => p.doi.toLowerCase())).size).toBe(papers.length)
+    for (const p of papers) {
+      expect(p.doi, p.doi).toMatch(/^10\.\d{4,9}\/\S+$/)
+      for (const f of [p.title, p.authors, p.journal, p.summary, p.area]) expect(f.trim().length, p.doi).toBeGreaterThan(0)
+      expect(p.year, p.doi).toBeGreaterThan(1800)
+      expect(p.chapters.length, p.doi).toBeGreaterThan(0)
+      for (const c of p.chapters) expect(entryIds, `${p.doi} → ${c}`).toContain(c)
+    }
+  })
+
+  it('has journals linked to existing chapters', () => {
+    expect(journals.length).toBeGreaterThanOrEqual(30)
+    for (const j of journals) for (const c of j.chapters) expect(entryIds, `${j.name} → ${c}`).toContain(c)
+  })
+
+  it('defines every acronym used in summaries and journal scopes', () => {
+    const texts = [...papers.map((p) => p.summary), ...journals.map((j) => j.scope)]
+    const missing = new Set(texts.flatMap(findCapsTokens).filter((t) => !(t in glossary)))
     expect([...missing]).toEqual([])
   })
 })
