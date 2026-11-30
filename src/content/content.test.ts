@@ -187,11 +187,10 @@ describe('coverage', () => {
 })
 
 describe('lessons', () => {
-  it('belong to existing skills, with 3–5 cards and key points', () => {
+  it('belong to existing skills, with 5 cards and key points', () => {
     for (const l of lessonList) {
       expect(nodeIds, l.nodeId).toContain(l.nodeId)
-      expect(l.cards.length, l.nodeId).toBeGreaterThanOrEqual(3)
-      expect(l.cards.length, l.nodeId).toBeLessThanOrEqual(5)
+      expect(l.cards.length, l.nodeId).toBe(5)
       expect(l.keyPoints.length, l.nodeId).toBeGreaterThanOrEqual(3)
     }
     expect(new Set(lessonList.map((l) => l.nodeId)).size).toBe(lessonList.length)

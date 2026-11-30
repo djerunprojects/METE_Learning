@@ -19,8 +19,12 @@ import { energyLessons } from './energy'
 import { failureLessons } from './failure'
 import { selectionLessons } from './selection'
 import { newSkillLessons } from './new-skills'
+import { extraCardsA } from './extra-a'
+import { extraCardsB } from './extra-b'
+import { extraCardsC } from './extra-c'
+import { extraCardsD } from './extra-d'
 
-const all: SkillLesson[] = [
+const base: SkillLesson[] = [
   ...foundationsLessons,
   ...structureLessons,
   ...thermodynamicsLessons,
@@ -42,6 +46,12 @@ const all: SkillLesson[] = [
   ...selectionLessons,
   ...newSkillLessons,
 ]
+
+/** Extra cards that bring older lessons up to five cards, appended after each lesson's own cards. */
+const extraCards = { ...extraCardsA, ...extraCardsB, ...extraCardsC, ...extraCardsD }
+for (const id of Object.keys(extraCards)) if (!base.some((l) => l.nodeId === id)) throw new Error(`Extra cards for unknown lesson ${id}`)
+
+const all: SkillLesson[] = base.map((l) => (extraCards[l.nodeId] ? { ...l, cards: [...l.cards, ...extraCards[l.nodeId]] } : l))
 
 /** Lessons by skill node id. Add new lesson files above. */
 export const lessons: Record<string, SkillLesson> = Object.fromEntries(all.map((l) => [l.nodeId, l]))
