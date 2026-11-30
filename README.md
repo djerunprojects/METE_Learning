@@ -1,5 +1,7 @@
 # METE Learning
 
+**[▶ Open the app](https://djerunprojects.github.io/METE_Learning/)**
+
 A skill-tree learning app for metallurgical & materials engineering.
 Learn topics as short lessons, earn XP, level up and rank up skills from **Learned** to **Mastered**.
 
