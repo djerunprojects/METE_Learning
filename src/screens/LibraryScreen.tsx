@@ -9,6 +9,8 @@ import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 import { materials } from '../content/library/materials'
 import type { MaterialEntry } from '../content/library/materials'
+import { chapterMaterials } from '../content/library/links'
+import { GlossaryPage } from './GlossaryPage'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
@@ -17,7 +19,9 @@ export type LibraryView =
   | { kind: 'topic'; topicId: string }
   | { kind: 'chapter'; id: string }
   | { kind: 'materials' }
-  | { kind: 'material'; id: string }
+  /** `from`: where to go back to (a chapter, when opened from its related materials). */
+  | { kind: 'material'; id: string; from?: string }
+  | { kind: 'glossary' }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -151,6 +155,11 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
               Typical properties, uses and selection notes for {materials.length} engineering materials. Filter by class and sort by any
               property.
             </span>
+            <span className="topic-count">Open →</span>
+          </button>
+          <button type="button" className="topic-card encyclopedia-card glossary-card" onClick={() => onView({ kind: 'glossary' })}>
+            <span className="topic-name">Glossary</span>
+            <span className="topic-desc">Every acronym and key term from the Library, A–Z, with links to the chapters that explain them.</span>
             <span className="topic-count">Open →</span>
           </button>
           {bookmarks.length > 0 && (
@@ -326,6 +335,24 @@ function Chapter({
         <p className="chapter-hint">Summarized in our own words; see the books for full treatment.</p>
       </section>
 
+      {(chapterMaterials[entry.id] ?? []).length > 0 && (
+        <section className="chapter-section">
+          <h2>Related materials</h2>
+          <ul className="related-materials">
+            {chapterMaterials[entry.id].map((id) => {
+              const m = materials.find((x) => x.id === id)!
+              return (
+                <li key={id}>
+                  <button type="button" className="related-chip" onClick={() => onView({ kind: 'material', id, from: entry.id })}>
+                    <RichText text={m.name} />
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
       <button
         type="button"
         className={`${isRead ? 'secondary' : 'primary'} mark-read`}
@@ -377,7 +404,18 @@ export default function LibraryScreen({
 }) {
   if (view.kind === 'materials')
     return <MaterialsList onOpen={(id) => onView({ kind: 'material', id })} onBack={() => onView({ kind: 'topics' })} />
-  if (view.kind === 'material') return <MaterialDetail id={view.id} onBack={() => onView({ kind: 'materials' })} />
+  if (view.kind === 'material') {
+    const from = view.from ? entryById.get(view.from) : undefined
+    return (
+      <MaterialDetail
+        id={view.id}
+        backLabel={from ? from.title : 'Materials'}
+        onBack={() => onView(from ? { kind: 'chapter', id: from.id } : { kind: 'materials' })}
+        onOpenChapter={(id) => onView({ kind: 'chapter', id })}
+      />
+    )
+  }
+  if (view.kind === 'glossary') return <GlossaryPage onBack={() => onView({ kind: 'topics' })} onOpenChapter={(id) => onView({ kind: 'chapter', id })} />
   if (view.kind === 'chapter') {
     const entry = entryById.get(view.id)
     if (entry) return <Chapter entry={entry} library={library} onToggle={onToggle} onView={onView} onRead={onRead} />

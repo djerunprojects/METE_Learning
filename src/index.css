@@ -2274,3 +2274,95 @@ button {
 .order-pool .choice.is-used {
   opacity: 0.35;
 }
+
+/* ---------- Related links and glossary ---------- */
+
+.glossary-card {
+  border-left-color: var(--primary);
+  margin-top: 10px;
+}
+
+.related-materials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.related-chip {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary-strong);
+  cursor: pointer;
+  text-align: left;
+}
+
+.related-chip:hover {
+  border-color: var(--primary);
+}
+
+.related-chip.is-chapter {
+  background: var(--primary-soft);
+}
+
+.letter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+
+.letter-bar a {
+  min-width: 26px;
+  text-align: center;
+  padding: 4px 2px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.letter-bar a:hover {
+  background: var(--primary-soft);
+}
+
+.glossary-letter {
+  margin-top: 18px;
+  scroll-margin-top: 130px;
+}
+
+.glossary-letter h2 {
+  scroll-margin-top: 130px;
+}
+
+.glossary-tag {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 1px 6px;
+  vertical-align: middle;
+}
+
+.glossary-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-top: 2px;
+}
+
+.glossary-chapters .link-button {
+  padding: 2px 0;
+  font-size: 0.88rem;
+}

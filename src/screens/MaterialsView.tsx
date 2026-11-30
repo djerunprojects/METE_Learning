@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { FAMILY_NAMES, materials, RATING_NAMES, RATING_SCALES } from '../content/library/materials'
 import type { MaterialEntry, MaterialFamily, MaterialRatings } from '../content/library/materials'
+import { entryById } from '../content/library'
+import { chapterMaterials } from '../content/library/links'
 import { RichText } from '../ui/RichText'
 
 /** A sortable property: label, unit and how to read it from a material. */
@@ -163,9 +165,25 @@ export function MaterialsList({ onOpen, onBack }: { onOpen: (id: string) => void
   )
 }
 
-export function MaterialDetail({ id, onBack }: { id: string; onBack: () => void }) {
+/** Chapters that link to each material (the reverse of `chapterMaterials`). */
+const chaptersFor = new Map<string, string[]>()
+for (const [chapter, ids] of Object.entries(chapterMaterials))
+  for (const id of ids) chaptersFor.set(id, [...(chaptersFor.get(id) ?? []), chapter])
+
+export function MaterialDetail({
+  id,
+  backLabel,
+  onBack,
+  onOpenChapter,
+}: {
+  id: string
+  backLabel: string
+  onBack: () => void
+  onOpenChapter: (chapterId: string) => void
+}) {
   const m = materials.find((x) => x.id === id)
   if (!m) return null
+  const readMore = (chaptersFor.get(m.id) ?? []).flatMap((c) => entryById.get(c) ?? [])
   const rows: [string, string][] = [
     ['Density', `${fmt(m.density)} g/cm³`],
     ['Young’s modulus', `${fmt(m.modulus)} GPa`],
@@ -183,7 +201,7 @@ export function MaterialDetail({ id, onBack }: { id: string; onBack: () => void 
   return (
     <main className="library chapter">
       <button type="button" className="link-button back-link" onClick={onBack}>
-        ← Materials
+        ← {backLabel}
       </button>
       <p className="lesson-node">
         {FAMILY_NAMES[m.family]} · {m.group}
@@ -261,6 +279,21 @@ export function MaterialDetail({ id, onBack }: { id: string; onBack: () => void 
           ))}
         </ul>
       </section>
+
+      {readMore.length > 0 && (
+        <section className="chapter-section">
+          <h2>Read more in the Library</h2>
+          <ul className="related-materials">
+            {readMore.map((e) => (
+              <li key={e.id}>
+                <button type="button" className="related-chip is-chapter" onClick={() => onOpenChapter(e.id)}>
+                  <RichText text={e.title} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }

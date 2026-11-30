@@ -3,6 +3,8 @@ import { branches, diagrams, findCapsTokens, formulas, glossary, lessonList, nod
 import type { Question, SkillNode } from './types'
 import { chapterList, extraTopics, libraryEntries } from './library'
 import { FAMILY_NAMES, materials } from './library/materials'
+import { chapterMaterials } from './library/links'
+import { glossaryEntries } from './library/glossaryPage'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -304,6 +306,30 @@ describe('materials encyclopedia', () => {
     const texts = materials.flatMap((m) => [m.name, m.group, m.composition, m.condition, m.why, m.ratingNote ?? '', m.bio ?? '', ...m.uses])
     const missing = new Set(texts.flatMap(findCapsTokens).filter((t) => !(t in glossary)))
     expect([...missing]).toEqual([])
+  })
+})
+
+describe('library links and glossary', () => {
+  const entryIds = new Set(libraryEntries.map((e) => e.id))
+  const materialIds = new Set(materials.map((m) => m.id))
+
+  it('links existing chapters to existing materials, without repeats', () => {
+    for (const [chapter, ids] of Object.entries(chapterMaterials)) {
+      expect(entryIds, chapter).toContain(chapter)
+      for (const id of ids) expect(materialIds, `${chapter} → ${id}`).toContain(id)
+      expect(new Set(ids).size, chapter).toBe(ids.length)
+    }
+  })
+
+  it('gives every chapter related materials', () => {
+    expect([...entryIds].filter((id) => !(chapterMaterials[id]?.length))).toEqual([])
+  })
+
+  it('lists every acronym and key term once, with existing chapter links', () => {
+    expect(glossaryEntries.filter((e) => e.kind === 'acronym').length).toBe(Object.keys(glossary).length)
+    const keys = glossaryEntries.map((e) => `${e.kind}:${e.term.toLowerCase()}`)
+    expect(new Set(keys).size).toBe(keys.length)
+    for (const e of glossaryEntries) for (const c of e.chapters) expect(entryIds, e.term).toContain(c)
   })
 })
 
