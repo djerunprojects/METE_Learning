@@ -3626,13 +3626,15 @@ h3,
   border-top: 1px solid var(--rule);
   background: var(--bg);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  /* Quiet but still readable: 0.8 is the lowest opacity that keeps 4.5:1 contrast in light mode. */
+  opacity: 0.8;
 }
 
 .site-footer-inner {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 12px var(--gutter) 16px;
+  padding: 8px var(--gutter) 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
