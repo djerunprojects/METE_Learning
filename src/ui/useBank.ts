@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getBank, loadBank } from '../content/loader'
 import type { Bank } from '../content/loader'
+import { isLoadError } from './errors'
 
 /** The question bank: loads it if needed; a failed load can be retried. */
 export function useBank() {
@@ -22,6 +23,12 @@ export function useBank() {
     bank,
     error,
     retry: () => {
+      // Browsers remember a module that failed to download, so a fresh page is the reliable retry.
+      // The address keeps the learner on the same screen.
+      if (isLoadError(error)) {
+        window.location.reload()
+        return
+      }
       setError(null)
       setAttempt((a) => a + 1)
     },
