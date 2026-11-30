@@ -16,6 +16,8 @@ export interface Progress {
   mistakes: string[]
   /** Library chapter ids the learner has marked as read, and bookmarked chapters (newest last). */
   library: { read: string[]; bookmarks: string[] }
+  /** Ids of case studies finished at least once. */
+  cases: string[]
 }
 
 /** One answered question. */
@@ -37,6 +39,7 @@ export const emptyProgress = (): Progress => ({
   streak: { count: 0, lastDay: null },
   mistakes: [],
   library: { read: [], bookmarks: [] },
+  cases: [],
 })
 
 export const MISTAKE_LIMIT = 200
@@ -116,6 +119,17 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
   }
 }
 
+export const CASE_XP = 30
+
+/** Records a finished case study: XP is only given the first time. */
+export function applyCase(p: Progress, caseId: string, now: Date = new Date()): { progress: Progress; xp: number } {
+  if (p.cases.includes(caseId)) return { progress: p, xp: 0 }
+  return {
+    progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], streak: bumpStreak(p, now) },
+    xp: CASE_XP,
+  }
+}
+
 /** Adds or removes a Library chapter from the read list or the bookmarks. */
 export function toggleLibrary(p: Progress, list: keyof Progress['library'], chapterId: string): Progress {
   const current = p.library[list]
@@ -170,6 +184,8 @@ export function parseProgress(json: string): Progress {
       Array.isArray(v) ? [...new Set(v.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT) : []
     p.library = { read: ids(raw.library.read), bookmarks: ids(raw.library.bookmarks) }
   }
+  if (Array.isArray(raw.cases))
+    p.cases = [...new Set(raw.cases.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   return p
 }
 

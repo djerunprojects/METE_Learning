@@ -2366,3 +2366,84 @@ button {
   padding: 2px 0;
   font-size: 0.88rem;
 }
+
+/* ---------- Case studies ---------- */
+
+.cases-card {
+  border-left-color: var(--good);
+  margin-top: 10px;
+}
+
+.case-progress {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 16px;
+}
+
+.case-progress span {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.case-progress span.is-current {
+  background: var(--primary);
+}
+
+.case-progress span.is-right {
+  background: var(--good);
+}
+
+.case-progress span.is-wrong {
+  background: var(--bad);
+}
+
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.case-card .reader-text p:last-child {
+  margin-bottom: 0;
+}
+
+.case-label {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.case-question {
+  font-size: 1.2rem;
+  margin: 20px 0 12px;
+}
+
+.case-next {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 20px auto 0;
+}
+
+.case-conclusion h2 {
+  margin: 4px 0 8px;
+  font-size: 1.25rem;
+}
+
+.case-conclusion h3 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+}
+
+.case-score {
+  margin: 0;
+  font-weight: 800;
+  color: var(--good);
+}

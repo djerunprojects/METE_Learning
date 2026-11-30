@@ -5,6 +5,7 @@ import { chapterList, extraTopics, libraryEntries } from './library'
 import { FAMILY_NAMES, materials } from './library/materials'
 import { chapterMaterials } from './library/links'
 import { glossaryEntries } from './library/glossaryPage'
+import { caseStudies } from './library/cases'
 
 // Integrity checks for the content data. Run with `npm test`.
 
@@ -330,6 +331,45 @@ describe('library links and glossary', () => {
     const keys = glossaryEntries.map((e) => `${e.kind}:${e.term.toLowerCase()}`)
     expect(new Set(keys).size).toBe(keys.length)
     for (const e of glossaryEntries) for (const c of e.chapters) expect(entryIds, e.term).toContain(c)
+  })
+})
+
+describe('case studies', () => {
+  const entryIds = new Set(libraryEntries.map((e) => e.id))
+
+  it('has 12 cases with unique ids and 5–8 steps each', () => {
+    expect(caseStudies.length).toBe(12)
+    expect(new Set(caseStudies.map((c) => c.id)).size).toBe(caseStudies.length)
+    for (const c of caseStudies) {
+      expect(c.steps.length, c.id).toBeGreaterThanOrEqual(5)
+      expect(c.steps.length, c.id).toBeLessThanOrEqual(8)
+    }
+  })
+
+  it('has exactly one correct option per step, with feedback for every option', () => {
+    for (const c of caseStudies)
+      for (const [i, s] of c.steps.entries()) {
+        expect(s.options.filter((o) => o.correct).length, `${c.id} step ${i + 1}`).toBe(1)
+        expect(s.options.length, `${c.id} step ${i + 1}`).toBeGreaterThanOrEqual(3)
+        for (const o of s.options) expect(o.feedback.trim().length, `${c.id} step ${i + 1}`).toBeGreaterThan(0)
+      }
+  })
+
+  it('links to existing chapters and diagrams', () => {
+    for (const c of caseStudies) {
+      for (const ch of c.chapters) expect(entryIds, c.id).toContain(ch)
+      for (const s of c.steps) if (s.diagram) expect(Object.keys(diagrams), c.id).toContain(s.diagram)
+    }
+  })
+
+  it('defines every acronym and balances **bold**', () => {
+    const texts = caseStudies.flatMap((c) => [
+      c.title, c.summary, ...c.intro, c.conclusion.title, ...c.conclusion.body, ...c.conclusion.lessons,
+      ...c.steps.flatMap((s) => [...s.evidence, s.question, ...s.options.flatMap((o) => [o.text, o.feedback])]),
+    ])
+    for (const t of texts) expect((t.match(/\*\*/g) ?? []).length % 2, t).toBe(0)
+    const missing = new Set(texts.map((t) => t.replace(/\*\*/g, '')).flatMap(findCapsTokens).filter((t) => !(t in glossary)))
+    expect([...missing]).toEqual([])
   })
 })
 

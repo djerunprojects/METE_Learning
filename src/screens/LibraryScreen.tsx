@@ -10,6 +10,8 @@ import { RichText } from '../ui/RichText'
 import { materials } from '../content/library/materials'
 import type { MaterialEntry } from '../content/library/materials'
 import { chapterMaterials } from '../content/library/links'
+import { CaseList, CasePlayer } from './CaseStudies'
+import { caseStudies } from '../content/library/cases'
 import { GlossaryPage } from './GlossaryPage'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 
@@ -22,6 +24,8 @@ export type LibraryView =
   /** `from`: where to go back to (a chapter, when opened from its related materials). */
   | { kind: 'material'; id: string; from?: string }
   | { kind: 'glossary' }
+  | { kind: 'cases' }
+  | { kind: 'case'; id: string }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -154,6 +158,13 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
             <span className="topic-desc">
               Typical properties, uses and selection notes for {materials.length} engineering materials. Filter by class and sort by any
               property.
+            </span>
+            <span className="topic-count">Open →</span>
+          </button>
+          <button type="button" className="topic-card encyclopedia-card cases-card" onClick={() => onView({ kind: 'cases' })}>
+            <span className="topic-name">Case studies</span>
+            <span className="topic-desc">
+              {caseStudies.length} interactive failure investigations and material selection problems. Earn XP the first time you solve each.
             </span>
             <span className="topic-count">Open →</span>
           </button>
@@ -395,13 +406,32 @@ export default function LibraryScreen({
   onView,
   onToggle,
   onRead,
+  casesDone,
+  onCaseComplete,
 }: {
   view: LibraryView
   library: LibraryState
   onView: (v: LibraryView) => void
   onToggle: Toggle
   onRead: (nodeId: string) => void
+  casesDone: string[]
+  /** Records a finished case; returns the XP awarded. */
+  onCaseComplete: (id: string) => number
 }) {
+  if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} onBack={() => onView({ kind: 'topics' })} />
+  if (view.kind === 'case') {
+    const study = caseStudies.find((c) => c.id === view.id)
+    if (study)
+      return (
+        <CasePlayer
+          key={study.id}
+          study={study}
+          onComplete={onCaseComplete}
+          onBack={() => onView({ kind: 'cases' })}
+          onOpenChapter={(id) => onView({ kind: 'chapter', id })}
+        />
+      )
+  }
   if (view.kind === 'materials')
     return <MaterialsList onOpen={(id) => onView({ kind: 'material', id })} onBack={() => onView({ kind: 'topics' })} />
   if (view.kind === 'material') {

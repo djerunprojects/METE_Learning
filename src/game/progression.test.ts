@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { nodes } from '../content'
 import { levelInfo, totalXpForLevel } from './levels'
-import { applyLesson, currentStreak, emptyProgress, parseProgress, RECENT_LIMIT, toggleLibrary } from './progress'
+import { applyLesson, currentStreak, emptyProgress, parseProgress, RECENT_LIMIT, toggleLibrary, applyCase, CASE_XP } from './progress'
 import { lessonOutcome } from './scoring'
 import { isUnlocked, nodeById, nodeStatus, requirements } from './unlock'
 
@@ -110,9 +110,21 @@ describe('progress', () => {
     expect(parseProgress(messy).library).toEqual({ read: ['ok-id'], bookmarks: [] })
   })
 
+  it('gives case study XP only the first time and keeps cases through import', () => {
+    const first = applyCase(emptyProgress(), 'pump-shaft', day('2026-11-27'))
+    expect(first.xp).toBe(CASE_XP)
+    expect(first.progress.xp).toBe(CASE_XP)
+    expect(first.progress.streak.count).toBe(1)
+    const again = applyCase(first.progress, 'pump-shaft', day('2026-11-27'))
+    expect(again.xp).toBe(0)
+    expect(again.progress.xp).toBe(CASE_XP)
+    expect(parseProgress(JSON.stringify(first.progress)).cases).toEqual(['pump-shaft'])
+  })
+
   it('loads older saves without Library data', () => {
-    const { library: _, ...old } = emptyProgress()
+    const { library: _, cases: __, ...old } = emptyProgress()
     expect(parseProgress(JSON.stringify(old)).library).toEqual({ read: [], bookmarks: [] })
+    expect(parseProgress(JSON.stringify(old)).cases).toEqual([])
   })
 
   it('rejects files that are not progress', () => {

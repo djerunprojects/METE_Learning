@@ -3,7 +3,7 @@ import { lessons, nodes } from './content'
 import type { Question } from './content'
 import { buildLesson, buildReview } from './game/lesson'
 import { levelInfo } from './game/levels'
-import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary } from './game/progress'
+import { applyLesson, applyReview, currentStreak, loadProgress, parseProgress, saveProgress, toggleLibrary, applyCase } from './game/progress'
 import type { AnswerRecord, Progress } from './game/progress'
 import { lessonOutcome, XP_PER_CORRECT } from './game/scoring'
 import type { LessonOutcome } from './game/scoring'
@@ -206,6 +206,12 @@ function App() {
             onView={openLibrary}
             onToggle={(list, id) => updateProgress(toggleLibrary(progress, list, id))}
             onRead={read}
+            casesDone={progress.cases}
+            onCaseComplete={(id) => {
+              const { progress: next, xp } = applyCase(progress, id)
+              if (xp > 0) updateProgress(next)
+              return xp
+            }}
           />
         </Suspense>
       ) : (

@@ -245,3 +245,39 @@ export interface ExtraTopic {
   description: string
   chapters: StandaloneChapter[]
 }
+
+// ---------------------------------------------------------------------------
+// Case studies (Library): interactive, step-by-step investigations
+// ---------------------------------------------------------------------------
+
+export interface CaseOption {
+  text: string
+  correct: boolean
+  /** Why this choice is right or wrong; shown after choosing. */
+  feedback: string
+}
+
+export interface CaseStep {
+  /** What you see at this step: observations, data, test results. Supports **bold**. */
+  evidence: string[]
+  /** Optional sketch or chart shown with the evidence. */
+  diagram?: DiagramId
+  question: string
+  /** Exactly one option is correct. */
+  options: CaseOption[]
+}
+
+export interface CaseStudy {
+  id: string
+  title: string
+  summary: string
+  kind: 'failure' | 'selection'
+  /** Opening scene. */
+  intro: string[]
+  steps: CaseStep[]
+  /** Root cause (failure) or final choice (selection), and the lessons. */
+  conclusion: { title: string; body: string[]; lessons: string[] }
+  /** Library chapters to read for background. */
+  chapters: string[]
+  sources: string[]
+}
