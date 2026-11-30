@@ -44,7 +44,7 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     Questions reference formulas by id; every symbol must be described.
   - `glossary.ts`: acronym → full name. Acronyms in any content text get a hover/tap tooltip automatically;
     tests fail if an all-caps acronym is missing from the glossary.
-  - `lessons/*.ts`: 3–5 lesson cards + key points for every skill, shown before a skill's first practice
+  - `lessons/*.ts`: exactly 5 lesson cards + key points for every skill (older lessons get cards 4–5 from `lessons/extra-*.ts`, appended in `lessons/index.ts`), shown before a skill's first practice
     (registered in `lessons/index.ts`). Cards may show a formula or diagram; **bold** marks key terms.
   - `library/*.ts`: Library chapters (reading only, no questions or XP): one textbook-based summary per skill
     with overview, key ideas, key equations, diagram, key terms and sources (registered in `library/index.ts`).
@@ -52,14 +52,14 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     Read and bookmarked chapters are saved in progress (`progress.library`).
     `library/links.ts` links chapters to encyclopedia materials (shown both ways); `library/glossaryPage.ts`
     builds the A–Z Glossary from `glossary.ts` acronyms and chapter key terms.
-    `library/cases-*.ts`: interactive case studies (evidence → one correct option per step → conclusion);
+    `library/cases-*.ts`: 20 interactive case studies (evidence → one correct option per step → conclusion);
     finishing a case the first time gives 30 XP (`applyCase`, `progress.cases`).
     `library/papers.ts`: 100 landmark papers (bibliographic data verified against Crossref; check any new DOI the
     same way before adding it) and `library/journals.ts`: major journals. Papers show on their chapters too.
     `library/materials*.ts` is the materials encyclopedia (200 materials: typical properties, 1–5 ratings for usage,
     cost and difficulty, uses, why chosen, and an "In the body" note for biomedical materials).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.
-  - `facts.ts`: fun facts for the Home page (one random fact per app open, each linking to a Library chapter).
+  - `facts.ts`: 100 fun facts for the Home page (one random fact per app open, each linking to a Library chapter).
   - `types.ts`: the data formats.
 - Game logic lives in `src/game/` (pure, tested): `lesson.ts` (build/grade), `scoring.ts` (XP, ranks),
   `unlock.ts` (node status), `levels.ts` (player level curve), `progress.ts` (saved state, streak, mistakes list, import/export),

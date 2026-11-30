@@ -408,9 +408,9 @@ describe('papers and journals', () => {
 })
 
 describe('fun facts', () => {
-  it('has at least 40 unique facts linked to existing chapters', () => {
+  it('has at least 100 unique facts linked to existing chapters', () => {
     const entryIds = new Set(libraryEntries.map((e) => e.id))
-    expect(facts.length).toBeGreaterThanOrEqual(40)
+    expect(facts.length).toBeGreaterThanOrEqual(100)
     expect(new Set(facts.map((f) => f.text)).size).toBe(facts.length)
     for (const f of facts) if (f.chapter) expect(entryIds, f.text).toContain(f.chapter)
   })
