@@ -138,6 +138,7 @@ export const glossary: Record<string, string> = {
   OES: 'Optical Emission Spectroscopy',
   SI: 'International System of Units',
   ZAF: 'Atomic number (Z), Absorption and Fluorescence correction in X-ray microanalysis',
+  CNC: 'Computer Numerical Control (machining)',
 }
 
 export interface TextSegment {

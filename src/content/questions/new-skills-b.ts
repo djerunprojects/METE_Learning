@@ -229,9 +229,9 @@ export const newSkillsB: Question[] = [
     'Inclusion chemistry points to its origin; hydrogen cannot be detected by EDS.'),
   sp.tf('spc-12', 'Quantitative EDS needs standards and corrections because X-rays are absorbed and fluoresced inside the sample.', true,
     'Matrix corrections (such as ZAF) account for atomic number, absorption and fluorescence effects.'),
-  sp.mt('spc-13', 'Match each question to the best technique.', [
-    ['Is this bar 304 or 316 stainless?', 'XRF'], ['What is in this tiny inclusion?', 'EDS'], ['Is the surface film oxide or hydroxide?', 'XPS'], ['What is the carbon content of this steel heat?', 'OES or combustion analysis'],
-  ], 'Choosing the right technique saves time and gives reliable answers.'),
+  sp.or('spc-13', 'Order these techniques from shallowest to deepest analyzed depth in a metal.',
+    ['XPS', 'EDS in the SEM', 'XRF'],
+    'XPS sees only the top few nanometers, EDS about a micrometer, and XRF tens of micrometers or more.'),
   sp.tr('spc-14', 'An EDS element map is collected.', 'the mapping time increases', 'the quality (signal-to-noise) of the map', 'increases',
     'Collecting more X-ray counts per pixel reduces noise and reveals small concentration differences.'),
   sp.mc('spc-15', 'How does XRF excite the sample?',

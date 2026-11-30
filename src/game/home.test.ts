@@ -45,8 +45,8 @@ describe('home: weakest skill and layers', () => {
   it('counts skills per layer', () => {
     const p = { ...emptyProgress(), ranks: { 'classes-of-materials': 2 as const } }
     const l = layerProgress(p, branches)
-    expect(l.root).toEqual({ total: 1, learned: 1, mastered: 1 })
-    expect(Object.values(l).reduce((n, x) => n + x.total, 0)).toBe(71)
+    expect(l.root).toEqual({ total: 3, learned: 1, mastered: 1 })
+    expect(Object.values(l).reduce((n, x) => n + x.total, 0)).toBe(82)
   })
 })
 
