@@ -31,6 +31,7 @@ import { newTypeQuestions } from './new-types'
 import { deepStructure } from './deep-structure'
 import { deepThermoKinetics } from './deep-thermo-kinetics'
 import { deepMechanical } from './deep-mechanical'
+import { deepMetallurgy } from './deep-metallurgy'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -66,4 +67,5 @@ export const questions: Question[] = [
   ...deepStructure,
   ...deepThermoKinetics,
   ...deepMechanical,
+  ...deepMetallurgy,
 ]

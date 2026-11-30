@@ -117,6 +117,10 @@ export const glossary: Record<string, string> = {
   FEM: 'Finite Element Method',
   ICME: 'Integrated Computational Materials Engineering',
   CALPHAD: 'Calculation of Phase Diagrams',
+
+  // Steels
+  HSLA: 'High-Strength Low-Alloy (steel)',
+  TWIP: 'Twinning-Induced Plasticity',
 }
 
 export interface TextSegment {
