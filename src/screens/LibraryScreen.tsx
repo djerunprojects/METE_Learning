@@ -17,6 +17,11 @@ import { PaperCard, PapersPage } from './PapersPage'
 import { papers } from '../content/library/papers'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 import { Icon } from '../ui/Icon'
+import type { ToolId } from '../game/progress'
+import { ToolsPage } from './tools/ToolsPage'
+import { ChartTool, CompareTool } from './tools/MaterialTools'
+import { PhaseExplorer } from './tools/PhaseExplorer'
+import { TttExplorer } from './tools/TttExplorer'
 
 /** Where the reader is in the Library. Kept by App so it survives reading a skill lesson. */
 export type LibraryView =
@@ -30,6 +35,11 @@ export type LibraryView =
   | { kind: 'cases' }
   | { kind: 'papers' }
   | { kind: 'case'; id: string }
+  | { kind: 'tools' }
+  | { kind: 'compare'; ids: string[] }
+  | { kind: 'chart' }
+  | { kind: 'phase' }
+  | { kind: 'ttt' }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -158,6 +168,15 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
       ) : (
         <>
           <div className="library-features">
+          <button type="button" className="topic-card encyclopedia-card tools-card" onClick={() => onView({ kind: 'tools' })}>
+            <span className="topic-name">Tools</span>
+            <span className="topic-desc">
+              Compare materials, explore a material selection chart, and play with phase diagrams and TTT/CCT curves.
+            </span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
+          </button>
           <button type="button" className="topic-card encyclopedia-card" onClick={() => onView({ kind: 'materials' })}>
             <span className="topic-name">Materials encyclopedia</span>
             <span className="topic-desc">
@@ -453,6 +472,8 @@ export default function LibraryScreen({
   onRead,
   casesDone,
   onCaseComplete,
+  toolsUsed,
+  onUseTool,
 }: {
   view: LibraryView
   library: LibraryState
@@ -462,7 +483,19 @@ export default function LibraryScreen({
   casesDone: string[]
   /** Records a finished case; returns the XP awarded. */
   onCaseComplete: (id: string) => number
+  toolsUsed: string[]
+  onUseTool: (tool: ToolId) => void
 }) {
+  const toTools = () => onView({ kind: 'tools' })
+  const openMaterial = (id: string) => onView({ kind: 'material', id })
+  const openChapter = (id: string) => onView({ kind: 'chapter', id })
+  if (view.kind === 'tools') return <ToolsPage onView={onView} used={toolsUsed} />
+  if (view.kind === 'compare')
+    return <CompareTool initial={view.ids} onBack={toTools} onOpenMaterial={openMaterial} onUse={() => onUseTool('compare')} />
+  if (view.kind === 'chart')
+    return <ChartTool onBack={toTools} onCompare={(ids) => onView({ kind: 'compare', ids })} onOpenMaterial={openMaterial} onUse={() => onUseTool('chart')} />
+  if (view.kind === 'phase') return <PhaseExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('phase')} />
+  if (view.kind === 'ttt') return <TttExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ttt')} />
   if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} onBack={() => onView({ kind: 'topics' })} />
   if (view.kind === 'case') {
     const study = caseStudies.find((c) => c.id === view.id)

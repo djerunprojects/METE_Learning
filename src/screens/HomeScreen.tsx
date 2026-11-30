@@ -8,6 +8,8 @@ import { currentStreak, DAILY_GOALS, sessionsToday } from '../game/progress'
 import type { DailyGoal, Progress } from '../game/progress'
 import type { Tab } from '../ui/PlayerBar'
 import { Icon } from '../ui/Icon'
+import { achievements } from '../game/achievements'
+import { Badge } from '../ui/Badges'
 import { RichText } from '../ui/RichText'
 import type { LibraryView } from './LibraryScreen'
 
@@ -91,6 +93,10 @@ export function HomeScreen({
   const goalMet = today >= progress.dailyGoal
   const mistakes = progress.mistakes.length
   const [fact, nextFact] = useFact()
+  const badges = achievements(progress)
+  const earnedCount = badges.filter((b) => b.earned).length
+  const latestId = [...progress.badgesSeen].reverse().find((id) => badges.some((b) => b.id === id && b.earned))
+  const latest = badges.find((b) => b.id === latestId)
 
   return (
     <main className="home">
@@ -100,6 +106,24 @@ export function HomeScreen({
           Level {lvl.level} · {progress.xp} XP · {lvl.needed - lvl.current} XP to level {lvl.level + 1}
           {streak > 0 && ` · ${streak}-day streak`}
         </p>
+        <button type="button" className="home-badge-line" onClick={() => onTab('skills')}>
+          {latest ? (
+            <>
+              <Badge a={latest} size={32} />
+              <span>
+                Latest badge: <strong>{latest.title}</strong> · {earnedCount}/{badges.length} earned
+              </span>
+            </>
+          ) : (
+            <>
+              <Icon name="medal" size={22} />
+              <span>
+                {badges.length} badges to earn: learn your first skill to get <strong>First steps</strong>
+              </span>
+            </>
+          )}
+          <Icon name="arrow-right" size={16} />
+        </button>
       </header>
 
       <div className="home-top">
@@ -244,6 +268,9 @@ export function HomeScreen({
           </button>
           <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'materials' })}>
             <Icon name="target" size={18} /> Encyclopedia
+          </button>
+          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'tools' })}>
+            <Icon name="tool" size={18} /> Tools
           </button>
           <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'cases' })}>
             <Icon name="help" size={18} /> Case studies

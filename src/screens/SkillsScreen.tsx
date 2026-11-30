@@ -1,3 +1,5 @@
+import { achievements } from '../game/achievements'
+import { AchievementsSection } from '../ui/Badges'
 import { useState } from 'react'
 import { branches, lessons, nodes } from '../content'
 import type { Rank } from '../content'
@@ -108,6 +110,7 @@ export function SkillsScreen({
           <p>You haven't learned any skills yet.</p>
           <p>Open the skill tree and start with <strong>Classes of Materials</strong>. Skills you learn will show up here with your proficiency.</p>
         </div>
+        <AchievementsSection list={achievements(progress)} />
       </main>
     )
   }
@@ -199,6 +202,7 @@ export function SkillsScreen({
           ))}
         </ul>
       </section>
+      <AchievementsSection list={achievements(progress)} />
     </main>
   )
 }

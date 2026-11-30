@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { branches, lessons, nodes } from '../content'
 import type { Branch, Layer, Rank, SkillNode } from '../content'
@@ -118,37 +118,19 @@ export function TreeScreen({
   onStart,
   onRead,
   onReview,
-  onImport,
+  onOpenSettings,
 }: {
   progress: Progress
   saveFailed: boolean
   onStart: (nodeId: string) => void
   onRead: (nodeId: string) => void
   onReview: () => void
-  onImport: (json: string) => string | null
+  onOpenSettings: () => void
 }) {
   const [openId, setOpenId] = useState<string | null>(null)
-  const [importMsg, setImportMsg] = useState<string | null>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
   const open = openId ? nodes.find((n) => n.id === openId)! : null
   const learned = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 1).length
   const mastered = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 2).length
-
-  const exportProgress = () => {
-    const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `mete-progress-${new Date().toISOString().slice(0, 10)}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
-  const importFile = async (file: File) => {
-    if (!window.confirm('Replace your current progress with the progress in this file?')) return
-    const error = onImport(await file.text())
-    setImportMsg(error ?? 'Progress imported.')
-  }
 
   return (
     <>
@@ -169,7 +151,7 @@ export function TreeScreen({
           <ReviewCard count={progress.mistakes.length} onReview={onReview} />
           {saveFailed && (
             <p className="warning" role="alert">
-              Your browser is blocking storage, so progress won't be saved. Use Export to keep a copy.
+              Your browser is blocking storage, so progress won't be saved. Download a backup in Settings to keep a copy.
             </p>
           )}
         </div>
@@ -192,31 +174,10 @@ export function TreeScreen({
 
         <section className="progress-tools">
           <h2>Your progress</h2>
-          <p>Progress is saved in this browser. Export a copy to back it up or move it to another device.</p>
-          <div className="progress-actions">
-            <button type="button" className="secondary" onClick={exportProgress}>
-              Export progress
-            </button>
-            <button type="button" className="secondary" onClick={() => fileRef.current?.click()}>
-              Import progress
-            </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="application/json,.json"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0]
-                e.target.value = ''
-                if (file) void importFile(file)
-              }}
-            />
-          </div>
-          {importMsg && (
-            <p className="import-msg" role="status">
-              {importMsg}
-            </p>
-          )}
+          <p>Progress is saved in this browser. Back it up or restore it in Settings.</p>
+          <button type="button" className="secondary" onClick={onOpenSettings}>
+            <Icon name="settings" size={18} /> Backup and restore
+          </button>
         </section>
       </main>
 

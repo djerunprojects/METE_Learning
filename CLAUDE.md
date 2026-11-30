@@ -7,7 +7,9 @@ Always plan the project with the user and get explicit approval before writing a
 The app uses the **Editorial Grid** theme with a Swiss-style sans-serif font. Anything new must match it:
 - **Tokens only:** use the CSS variables in `:root` of `src/index.css` (`--bg`, `--surface`, `--surface-2`, `--text`,
   `--muted`, `--border`, `--rule`, `--primary` burgundy, `--accent` gold, `--good`, `--bad`, `--radius`, `--radius-sm`,
-  `--shadow`, `--font-sans`, `--page-max`, `--gutter`). No hard-coded colors, fonts or radii. Both light and dark mode
+  `--shadow`, `--font-sans`, `--page-max`, `--gutter`; data colors `--c-metal/ceramic/polymer/composite/natural` for
+  material families and `--bronze/--silver/--gold` for badge tiers). Themes come from `prefers-color-scheme` or
+  `data-theme` on `<html>` (Settings); text size from `data-text`, so size text in rem. No hard-coded colors, fonts or radii. Both light and dark mode
   must work through the tokens.
 - **Type:** one sans-serif family (Helvetica Neue / Helvetica / Arial). Bold, tightly spaced headings; small uppercase
   labels with letter spacing for kickers (`.lesson-branch`); body text at least 16px, nothing under 12px.
@@ -58,6 +60,16 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   `unlock.ts` (node status), `levels.ts` (player level curve), `progress.ts` (saved state, streak, mistakes list, import/export),
   `proficiency.ts` (weighted accuracy over the last 20 answers), `home.ts` (Home page: next step, weakest skill,
   layer progress, daily picks, fun-fact rotation). The daily goal (1/3/5 sessions) is `progress.daily`/`dailyGoal`.
+- `settings.ts` (theme and text size, saved separately under `mete-learning-settings`), `achievements.ts` (badges
+  worked out from progress; `progress.stats` holds the counters and `progress.badgesSeen` the announced ones),
+  `search.ts` (global search ranking), `phase.ts` (Cu–Ni, Pb–Sn and full Fe–Fe3C diagrams, tie line and lever rule),
+  `ttt.ts` (eutectoid steel TTT/CCT model), `chart.ts` (log scales and performance-index lines).
+- Header: search (lazy `SearchPanel.tsx`, also opened with "/") and Settings (`SettingsScreen.tsx`: theme, text size,
+  daily goal, backup/restore, reset, about and what's new). Achievements show on My skills and Home; a toast announces
+  new badges.
+- Tools (Library → Tools, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
+  chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer. Charts measure their width (`useWidth`) so SVG text
+  stays at real size (at least 12px).
 - Screens: Home (default tab: continue card, daily goal, fun fact, progress, today's picks, quick links; the parts that
   need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and

@@ -1,7 +1,7 @@
 import { levelInfo } from '../game/levels'
 import { Icon } from './Icon'
 
-export type Tab = 'home' | 'tree' | 'skills' | 'library'
+export type Tab = 'home' | 'tree' | 'skills' | 'library' | 'settings'
 
 /** Sticky header: level, XP bar, streak and the Home / Tree / Skills / Library tabs. */
 export function PlayerBar({
@@ -9,11 +9,13 @@ export function PlayerBar({
   streak,
   tab,
   onTab,
+  onSearch,
 }: {
   xp: number
   streak: number
   tab: Tab
   onTab: (t: Tab) => void
+  onSearch: () => void
 }) {
   const lvl = levelInfo(xp)
   return (
@@ -44,6 +46,20 @@ export function PlayerBar({
         <div className={`streak${streak > 0 ? ' is-on' : ''}`} aria-label={`${streak} day streak`}>
           <Icon name="flame" size={18} /> {streak}
           <span className="streak-label">day{streak === 1 ? '' : 's'}</span>
+        </div>
+        <div className="bar-actions">
+          <button type="button" className="icon-button bar-button" onClick={onSearch} aria-label="Search everything" title="Search (/)">
+            <Icon name="search" size={22} />
+          </button>
+          <button
+            type="button"
+            className={`icon-button bar-button${tab === 'settings' ? ' is-active' : ''}`}
+            onClick={() => onTab('settings')}
+            aria-label="Settings"
+            aria-current={tab === 'settings' ? 'page' : undefined}
+          >
+            <Icon name="settings" size={22} />
+          </button>
         </div>
       </div>
       <nav className="tabs" aria-label="Sections">

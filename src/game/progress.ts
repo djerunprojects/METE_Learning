@@ -22,7 +22,29 @@ export interface Progress {
   daily: { day: string | null; count: number }
   /** Sessions per day the learner aims for. */
   dailyGoal: DailyGoal
+  /** Counters for achievements. */
+  stats: Stats
+  /** Achievement ids already announced (so each badge pops up once). */
+  badgesSeen: string[]
 }
+
+export interface Stats {
+  /** Skill lessons finished. */
+  lessons: number
+  /** Lessons with every answer right. */
+  perfect: number
+  /** Mistake reviews that emptied the mistake list. */
+  reviewsCleared: number
+  /** Days on which the daily goal was reached. */
+  goalDays: number
+  /** Longest streak ever, in days. */
+  bestStreak: number
+  /** Interactive tools opened at least once. */
+  tools: string[]
+}
+
+export const TOOL_IDS = ['compare', 'chart', 'phase', 'ttt'] as const
+export type ToolId = (typeof TOOL_IDS)[number]
 
 export type DailyGoal = 1 | 3 | 5
 export const DAILY_GOALS: DailyGoal[] = [1, 3, 5]
@@ -49,6 +71,8 @@ export const emptyProgress = (): Progress => ({
   cases: [],
   daily: { day: null, count: 0 },
   dailyGoal: 3,
+  stats: { lessons: 0, perfect: 0, reviewsCleared: 0, goalDays: 0, bestStreak: 0, tools: [] },
+  badgesSeen: [],
 })
 
 export const MISTAKE_LIMIT = 200
@@ -86,6 +110,41 @@ export function setDailyGoal(p: Progress, goal: DailyGoal): Progress {
   return { ...p, dailyGoal: goal }
 }
 
+/**
+ * Bookkeeping shared by every finished session: streak, today's count, best streak and goal days.
+ * `extra` adds to the lesson counters.
+ */
+function finishSession(p: Progress, now: Date, extra: Partial<Pick<Stats, 'lessons' | 'perfect' | 'reviewsCleared'>> = {}) {
+  const streak = bumpStreak(p, now)
+  const daily = bumpDaily(p, now)
+  const reachedGoal = daily.count === p.dailyGoal
+  const s = p.stats
+  return {
+    streak,
+    daily,
+    stats: {
+      ...s,
+      lessons: s.lessons + (extra.lessons ?? 0),
+      perfect: s.perfect + (extra.perfect ?? 0),
+      reviewsCleared: s.reviewsCleared + (extra.reviewsCleared ?? 0),
+      goalDays: s.goalDays + (reachedGoal ? 1 : 0),
+      bestStreak: Math.max(s.bestStreak, streak.count),
+    },
+  }
+}
+
+/** Remembers that an interactive tool was used (for achievements). */
+export function recordToolUse(p: Progress, tool: ToolId): Progress {
+  if (p.stats.tools.includes(tool)) return p
+  return { ...p, stats: { ...p.stats, tools: [...p.stats.tools, tool] } }
+}
+
+/** Marks achievements as announced. */
+export function markBadgesSeen(p: Progress, ids: string[]): Progress {
+  const fresh = ids.filter((id) => !p.badgesSeen.includes(id))
+  return fresh.length ? { ...p, badgesSeen: [...p.badgesSeen, ...fresh] } : p
+}
+
 function bumpStreak(p: Progress, now: Date): Progress['streak'] {
   const today = dayKey(now)
   if (p.streak.lastDay === today) return p.streak
@@ -117,8 +176,7 @@ export function applyLesson(
     ranks: { ...p.ranks, [nodeId]: outcome.newRank },
     recent: { ...p.recent, [nodeId]: [...(p.recent[nodeId] ?? []), ...answers].slice(-RECENT_LIMIT) },
     lastPlayed: { ...p.lastPlayed, [nodeId]: now.toISOString() },
-    streak: bumpStreak(p, now),
-    daily: bumpDaily(p, now),
+    ...finishSession(p, now, { lessons: 1, perfect: outcome.perfect ? 1 : 0 }),
     mistakes: updateMistakes(p.mistakes, records),
   }
 }
@@ -134,14 +192,14 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
     recent[r.nodeId] = [...(recent[r.nodeId] ?? []), r.correct].slice(-RECENT_LIMIT)
     lastPlayed[r.nodeId] = now.toISOString()
   }
+  const mistakes = updateMistakes(p.mistakes, records)
   return {
     ...p,
     xp: p.xp + xp,
     recent,
     lastPlayed,
-    streak: bumpStreak(p, now),
-    daily: bumpDaily(p, now),
-    mistakes: updateMistakes(p.mistakes, records),
+    ...finishSession(p, now, { reviewsCleared: p.mistakes.length > 0 && mistakes.length === 0 ? 1 : 0 }),
+    mistakes,
   }
 }
 
@@ -151,7 +209,7 @@ export const CASE_XP = 30
 export function applyCase(p: Progress, caseId: string, now: Date = new Date()): { progress: Progress; xp: number } {
   if (p.cases.includes(caseId)) return { progress: p, xp: 0 }
   return {
-    progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], streak: bumpStreak(p, now), daily: bumpDaily(p, now) },
+    progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], ...finishSession(p, now) },
     xp: CASE_XP,
   }
 }
@@ -218,6 +276,22 @@ export function parseProgress(json: string): Progress {
     }
   }
   if (raw.dailyGoal === 1 || raw.dailyGoal === 3 || raw.dailyGoal === 5) p.dailyGoal = raw.dailyGoal
+  if (isObj(raw.stats)) {
+    const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.min(1e6, Math.floor(v)) : 0)
+    const st = raw.stats
+    p.stats = {
+      lessons: n(st.lessons),
+      perfect: n(st.perfect),
+      reviewsCleared: n(st.reviewsCleared),
+      goalDays: n(st.goalDays),
+      bestStreak: n(st.bestStreak),
+      tools: Array.isArray(st.tools) ? TOOL_IDS.filter((t) => (st.tools as unknown[]).includes(t)) : [],
+    }
+  }
+  // Older saves have no best streak: the current streak is the best we know.
+  p.stats.bestStreak = Math.max(p.stats.bestStreak, p.streak.count)
+  if (Array.isArray(raw.badgesSeen))
+    p.badgesSeen = [...new Set(raw.badgesSeen.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   if (Array.isArray(raw.cases))
     p.cases = [...new Set(raw.cases.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   return p
