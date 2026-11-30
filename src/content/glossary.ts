@@ -139,6 +139,7 @@ export const glossary: Record<string, string> = {
   SI: 'International System of Units',
   ZAF: 'Atomic number (Z), Absorption and Fluorescence correction in X-ray microanalysis',
   CNC: 'Computer Numerical Control (machining)',
+  HRC: 'Hardness Rockwell C (Rockwell hardness, C scale)',
 }
 
 export interface TextSegment {
