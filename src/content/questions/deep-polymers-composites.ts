@@ -153,7 +153,7 @@ export const deepPolymersComposites: Question[] = [
   pp.tr('dp-pp-07', 'A polymer melt flows through a die.', 'the melt temperature rises', 'its viscosity', 'decreases',
     'Hotter melts flow more easily, but too much heat degrades the polymer, so a processing window is used.'),
   pp.mc('dp-pp-08', 'What is die swell?',
-    ['The extrudate swells as the melt recovers elastic strain', 'The die gets bigger as it wears', 'The part absorbs water after molding', 'The part shrinks as it cools'], 0,
+    ['The extrudate swells as the melt recovers elastic strain', 'The die gets bigger as it wears, so the profile grows', 'The part absorbs water after molding and swells', 'The part shrinks as it cools in the open air'], 0,
     'Polymer melts are viscoelastic; stretched chains recoil after the die, so the product is larger than the die opening.'),
   pp.tf('dp-pp-09', 'Fiber orientation in molded short-fiber composites follows the flow, so properties differ between flow and cross-flow directions.', true,
     'Fibers align with the melt flow, making the part stiffer along flow; mold design controls the pattern.'),
