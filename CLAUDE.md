@@ -59,12 +59,26 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     `library/materials*.ts` is the materials encyclopedia (200 materials: typical properties, 1–5 ratings for usage,
     cost and difficulty, uses, why chosen, and an "In the body" note for biomedical materials).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.
+  - `courses.ts`: course paths: the 20 must courses and 27 technical electives of the METU METE undergraduate
+    program (materials courses only), each linked to the skills that cover it, in study order. Codes, names and
+    semesters follow mete.metu.edu.tr/en/course-descriptions; summaries are our own words. Unofficial (the screens
+    say so). Left out on purpose: summer practice, research, graduation project, special topics, METE 230, 350, 417, 440.
   - `facts.ts`: 100 fun facts for the Home page (one random fact per app open, each linking to a Library chapter).
   - `types.ts`: the data formats.
 - Game logic lives in `src/game/` (pure, tested): `lesson.ts` (build/grade), `scoring.ts` (XP, ranks),
   `unlock.ts` (node status), `levels.ts` (player level curve), `progress.ts` (saved state, streak, mistakes list, import/export),
   `proficiency.ts` (weighted accuracy over the last 20 answers), `home.ts` (Home page: next step, weakest skill,
   layer progress, daily picks, fun-fact rotation). The daily goal (1/3/5 sessions) is `progress.daily`/`dailyGoal`.
+- Course paths (`game/courses.ts`, lazy `screens/CoursesScreen.tsx`): `#/courses` (list by year, search, My courses
+  filter) and `#/courses/<id>` live in the Skill tree tab (a Tree/Courses switch, `ui/ViewSwitch.tsx`). Skills on a
+  course page can be studied even when locked in the tree. Exam practice (`#/exam/<id>`, `buildExam`) mixes 15
+  questions from the course's skills, weighted toward weak ones; it is scored like a review (`applyExam`: XP, no rank
+  changes). "My courses" is `progress.courses` (`toggleCourse`) and shows on Home. Courses are also in global search.
+- Installable app (PWA): `public/manifest.webmanifest`, icons in `public/icons/` (BCC unit-cell mark), and an offline
+  service worker generated at build time from `pwa/sw.template.js` by the plugin in `vite.config.ts` (precaches every
+  built file; version = hash of the build). `ui/pwa.ts` registers it (production only), keeps the install prompt and
+  flags waiting updates; `ui/UpdateToast.tsx` offers "Reload"; Settings has "Install the app" (button, or iPhone steps).
+  Screen tests block service workers except `e2e/offline.e2e.ts`.
 - `settings.ts` (theme and text size, saved separately under `mete-learning-settings`), `achievements.ts` (badges
   worked out from progress; `progress.stats` holds the counters and `progress.badgesSeen` the announced ones),
   `search.ts` (global search ranking), `phase.ts` (Cu–Ni, Pb–Sn and full Fe–Fe3C diagrams, tie line and lever rule),
@@ -90,7 +104,7 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Tests: `npm test` (Vitest, logic and content) and `npm run e2e` (Playwright screen tests in `e2e/*.e2e.ts`, desktop
   and phone, against the production build). The deploy workflow runs lint, both test suites and the build; any failure
   stops the deploy. Add an e2e test for new screens.
-- Screens: Home (default tab: continue card, daily goal, fun fact, progress, today's picks, quick links; the parts that
+- Screens: Home (default tab: continue card, daily goal, My courses, fun fact, progress, today's picks, quick links; the parts that
   need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
   reasoning, never arithmetic. Every question needs an explanation.

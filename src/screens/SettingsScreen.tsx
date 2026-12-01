@@ -5,11 +5,20 @@ import { downloadRawBackup } from '../ui/errors'
 import type { DailyGoal, Progress } from '../game/progress'
 import type { Settings, TextSize, ThemeSetting } from '../game/settings'
 import { Icon } from '../ui/Icon'
+import { isIos, promptInstall, usePwa } from '../ui/pwa'
 
-export const APP_VERSION = '1.6'
+export const APP_VERSION = '1.7'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '1.7',
+    items: [
+      'Course paths: every METU METE course linked to its skills, with exam practice and My courses on Home.',
+      'Install the app on your phone or computer; it works offline.',
+      '11 new skills, 2,870 questions, five lesson cards per skill, 20 case studies and 100 fun facts.',
+    ],
+  },
   {
     version: '1.6',
     items: [
@@ -74,6 +83,75 @@ function Row({ title, help, children }: { title: string; help?: string; children
       </div>
       <div className="settings-row-control">{children}</div>
     </div>
+  )
+}
+
+/** Install on the home screen, and whether the offline copy is ready. */
+function InstallSection() {
+  const pwa = usePwa()
+  const [note, setNote] = useState<string | null>(null)
+  const ios = isIos()
+  return (
+    <section className="settings-section" aria-labelledby="set-install">
+      <h2 className="section-title" id="set-install">
+        Install the app
+      </h2>
+      <Row
+        title={pwa.installed ? 'Installed' : 'Add METE Learning to your home screen'}
+        help={
+          pwa.installed
+            ? 'You are using the installed app. It opens full screen and works without internet.'
+            : 'Open it like any other app, full screen, and study without internet: lessons, questions and the Library are all stored on your device.'
+        }
+      >
+        {!pwa.installed && pwa.canInstall && (
+          <button
+            type="button"
+            className="primary"
+            onClick={async () => setNote((await promptInstall()) ? 'Installed. Find METE Learning on your home screen.' : null)}
+          >
+            <Icon name="download" size={18} /> Install
+          </button>
+        )}
+      </Row>
+      {!pwa.installed && !pwa.canInstall && (
+        <ol className="install-steps">
+          {ios ? (
+            <>
+              <li>Open this page in Safari.</li>
+              <li>
+                Tap the <strong>Share</strong> button.
+              </li>
+              <li>
+                Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.
+              </li>
+            </>
+          ) : (
+            <>
+              <li>Open your browser’s menu.</li>
+              <li>
+                Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+              </li>
+            </>
+          )}
+        </ol>
+      )}
+      <p className="settings-note" role="status">
+        {note ??
+          (pwa.offlineReady ? (
+            <>
+              <Icon name="check" size={16} /> Ready to work offline on this device.
+            </>
+          ) : (
+            'The offline copy is saved the first time the app loads fully.'
+          ))}
+      </p>
+      <p className="settings-note">
+        {ios
+          ? 'On iPhone and iPad, the installed app keeps its own progress, separate from Safari. To move your progress, download a backup below in Safari, then restore it in the installed app.'
+          : 'Your progress stays on this device. To move it to another device or browser, use backup and restore below.'}
+      </p>
+    </section>
   )
 }
 
@@ -163,6 +241,8 @@ export function SettingsScreen({
           />
         </Row>
       </section>
+
+      <InstallSection />
 
       <section className="settings-section" aria-labelledby="set-data">
         <h2 className="section-title" id="set-data">
