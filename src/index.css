@@ -7109,10 +7109,14 @@ h1[tabindex='-1']:focus {
   text-decoration: underline;
 }
 
-.settings-about .image-credits a {
-  display: inline;
-  min-height: 0;
-  padding: 0;
+.image-credits li {
+  display: grid;
+}
+
+.credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
 }
 
 .image-credits li + li {
@@ -7159,4 +7163,11 @@ h1[tabindex='-1']:focus {
 .gallery-item figcaption a {
   color: inherit;
   text-decoration: underline;
+}
+
+.photo-figure figcaption a,
+.gallery-item figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

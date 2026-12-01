@@ -86,7 +86,7 @@ test.describe('METE Learning', () => {
     await page.goto('/#/library/cases/pump-shaft')
     await expect(page).toHaveURL(/#\/cases\/pump-shaft$/)
     await page.goto('/#/library')
-    await expect(page.locator('.library-features .topic-card')).toHaveCount(3)
+    await expect(page.locator('.library-features .topic-card')).toHaveCount(4)
   })
 
   test('leaving a lesson with Back asks first', async ({ page }) => {

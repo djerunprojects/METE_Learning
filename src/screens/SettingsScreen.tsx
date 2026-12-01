@@ -495,14 +495,17 @@ export function SettingsScreen({
           <ul className="image-credits">
             {photoList.map((p) => (
               <li key={p.id}>
-                {p.shows}: {p.author},{' '}
-                <a href={p.url} target="_blank" rel="noopener noreferrer">
-                  {p.source}
-                </a>
-                ,{' '}
-                <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">
-                  {p.license}
-                </a>
+                <span>
+                  {p.shows}: {p.author}
+                </span>
+                <span className="credit-links">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.source}
+                  </a>
+                  <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {p.license}
+                  </a>
+                </span>
               </li>
             ))}
           </ul>
