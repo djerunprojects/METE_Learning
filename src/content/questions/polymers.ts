@@ -11,10 +11,10 @@ const structure: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the degree of polymerization?',
     options: [
-      'The average number of repeat units (mers) in a chain',
-      'The percentage of crystallinity',
-      'The number of crosslinks per chain',
-      'The glass transition temperature',
+      'The average number of repeat units in a chain',
+      'The fraction of the polymer that is crystalline',
+      'The number of crosslinks joining each chain to others',
+      'The number of different monomers in a copolymer',
     ],
     answer: 0,
     explanation:
@@ -62,10 +62,10 @@ const structure: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is HDPE stiffer and denser than LDPE?',
     options: [
-      'Its nearly linear chains pack more efficiently, giving higher crystallinity',
-      'It contains metal atoms',
-      'It is crosslinked',
-      'It has a much lower molecular weight',
+      'Its nearly linear chains pack well, so it is more crystalline',
+      'It is lightly crosslinked, which stiffens it and adds density',
+      'Its chains carry many short branches that lock them together',
+      'It has a much lower molecular weight, so chains pack closer',
     ],
     answer: 0,
     explanation:
@@ -77,10 +77,10 @@ const structure: Question[] = [
     type: 'multiple_choice',
     prompt: 'In isotactic polypropylene, the side groups are:',
     options: [
-      'All on the same side of the chain, so the chain is regular and can crystallize',
-      'Randomly placed on either side',
-      'Alternating from side to side, always',
-      'Absent',
+      'All on one side, so the chain is regular and can crystallize',
+      'Randomly placed on either side, so the chain stays amorphous',
+      'Alternating sides every time, which prevents crystallization',
+      'Bonded to neighboring chains, forming a crosslinked network',
     ],
     answer: 0,
     explanation:
@@ -127,10 +127,10 @@ const structure: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does vulcanization of rubber do?',
     options: [
-      'Forms sulfur crosslinks between chains, so the rubber springs back instead of flowing',
-      'Melts the rubber',
-      'Removes all crosslinks',
-      'Makes the rubber crystalline',
+      'Adds sulfur crosslinks, so the rubber springs back instead of flowing',
+      'Breaks the long chains into short ones that are easier to mold',
+      'Makes the rubber crystalline so that it stays hard when stretched',
+      'Removes the sulfur already in natural rubber, which stops it aging',
     ],
     answer: 0,
     explanation:
@@ -206,10 +206,10 @@ const thermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the key difference between thermoplastics and thermosets?',
     options: [
-      'Thermoplastics soften when heated and can be remelted; thermosets are crosslinked and decompose instead of melting',
-      'Thermosets melt at lower temperatures',
-      'Thermoplastics are always crosslinked',
-      'There is no difference',
+      'Thermoplastics can be remelted; crosslinked thermosets cannot',
+      'Thermosets melt at lower temperatures and are easier to recycle',
+      'Thermoplastics are crosslinked; thermosets have separate chains',
+      'Thermosets are always amorphous; thermoplastics always crystalline',
     ],
     answer: 0,
     explanation:
@@ -241,10 +241,10 @@ const thermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'A rubber seal that works fine in summer cracks during a very cold launch. Why?',
     options: [
-      'Below its glass transition temperature, the rubber becomes glassy, stiff and brittle',
-      'Cold makes rubber melt',
-      'Rubber is always brittle',
-      'Cold increases its crosslink density permanently',
+      'Below its glass transition it turns stiff and brittle',
+      'The cold makes it crosslink further, permanently hardening it',
+      'Cold air dries out the rubber, so it shrinks and splits open',
+      'It crystallizes completely at its melting point and shatters',
     ],
     answer: 0,
     explanation:
@@ -259,10 +259,10 @@ const visco: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does viscoelastic mean?',
     options: [
-      'The material responds partly like an elastic solid and partly like a viscous liquid, so its behavior depends on time',
-      'It is perfectly elastic at all times',
-      'It flows like water at room temperature',
-      'It conducts electricity',
+      'Partly elastic solid, partly viscous liquid, so behavior depends on time',
+      'Perfectly elastic at all times and all temperatures',
+      'Flows freely like water at room temperature',
+      'Stiffens permanently every time it is loaded',
     ],
     answer: 0,
     explanation:
@@ -289,10 +289,10 @@ const visco: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is creep in polymers?',
     options: [
-      'Strain that keeps increasing with time under a constant load, even at room temperature',
-      'Instant elastic deformation',
-      'Melting under load',
-      'Shrinkage during cooling',
+      'Strain that keeps growing with time under a constant load',
+      'The instant elastic stretch when a load is first applied',
+      'The polymer slowly melting under a steady load',
+      'The shrinkage of a molded part as it cools in the mold',
     ],
     answer: 0,
     explanation:
@@ -335,10 +335,10 @@ const visco: Question[] = [
     type: 'multiple_choice',
     prompt: 'Silly Putty bounces when dropped but slowly spreads into a puddle when left on a table. Why?',
     options: [
-      'Over short times it acts elastic; over long times it flows as a viscous liquid',
-      'It changes chemically when dropped',
-      'It is a metal',
-      'It melts on impact',
+      'Elastic over short times, viscous over long times',
+      'Dropping it crosslinks the chains, so it bounces',
+      'It is a metal powder held together by oil',
+      'The impact melts its surface, which then springs back',
     ],
     answer: 0,
     explanation:
@@ -404,10 +404,10 @@ const processing: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are thermosets processed differently from thermoplastics?',
     options: [
-      'They must be shaped before or while they cure, because once crosslinked they cannot be melted again',
-      'They melt at lower temperatures',
-      'They are always processed as powders',
-      'They cannot be molded at all',
+      'They must be shaped before or while they cure',
+      'They melt at lower temperatures than thermoplastics',
+      'They can only be processed as dry powders, never as liquids',
+      'They crystallize too fast in the mold to be injection molded',
     ],
     answer: 0,
     explanation:
@@ -441,10 +441,10 @@ const processing: Question[] = [
     type: 'multiple_choice',
     prompt: 'Polymer chains get oriented along the flow direction during processing. What is the effect?',
     options: [
-      'Strength and stiffness are higher along the flow direction, so properties become anisotropic',
-      'Properties become the same in all directions',
-      'The polymer becomes amorphous',
-      'There is no effect',
+      'Strength and stiffness rise along the flow: properties become anisotropic',
+      'Properties become equal in all directions as chains straighten',
+      'The polymer turns fully amorphous because chains can no longer pack',
+      'Strength drops along the flow because chains slide past each other',
     ],
     answer: 0,
     explanation:
@@ -456,10 +456,10 @@ const processing: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes sink marks on injection-molded parts?',
     options: [
-      'Thick sections keep shrinking as their core cools, pulling the surface inward when packing pressure is not enough',
-      'Too little shrinkage',
-      'The mold being too cold everywhere',
-      'Using a thermoset',
+      'Thick sections keep shrinking and pull the surface in',
+      'Too little shrinkage, so the surface bulges outward',
+      'A mold that is too cold everywhere, freezing the skin too early',
+      'Using a thermoset instead of a thermoplastic resin in the mold',
     ],
     answer: 0,
     explanation:
@@ -506,10 +506,10 @@ const processing: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are nylon and PET pellets dried before molding?',
     options: [
-      'Absorbed moisture causes hydrolysis at melt temperatures, breaking chains and causing bubbles',
-      'Water makes the pellets too heavy',
-      'Dry pellets melt at a lower temperature',
-      'Moisture makes the polymer crosslink',
+      'Moisture hydrolyzes the melt, breaking chains and making bubbles',
+      'Water makes the pellets too heavy for the feeder to dose correctly',
+      'Dry pellets melt at a much lower temperature, saving energy',
+      'Moisture makes the polymer crosslink, so it can no longer flow',
     ],
     answer: 0,
     explanation:

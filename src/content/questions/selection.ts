@@ -41,10 +41,10 @@ const ashby: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are Ashby charts drawn on log–log scales?',
     options: [
-      'Properties span many orders of magnitude, and performance indices then plot as straight lines',
-      'Log scales make all materials look the same',
-      'To hide the data',
-      'Because the properties are always negative',
+      'Properties span many decades, and index lines become straight',
+      'Log scales make every material family look the same size',
+      'Linear scales would show negative values for most properties',
+      'Log scales make the cheapest materials appear at the top',
     ],
     answer: 0,
     explanation:
@@ -130,7 +130,7 @@ const tradeoffs: Question[] = [
     options: [
       'Function, constraints, objective and free variables',
       'Mine, smelt, cast and roll',
-      'Price, color, weight and smell',
+      'Price, color, weight and availability',
       'Design, build, test and sell',
     ],
     answer: 0,
@@ -143,10 +143,10 @@ const tradeoffs: Question[] = [
     type: 'multiple_choice',
     prompt: 'In materials selection, what is the difference between screening and ranking?',
     options: [
-      'Screening removes materials that fail hard constraints; ranking orders the survivors by a performance index',
-      'They are the same thing',
-      'Ranking happens before screening',
-      'Screening uses only cost',
+      'Screening removes failures on hard limits; ranking orders the rest',
+      'They are the same step, done twice to double-check the result',
+      'Ranking comes first; screening then removes the top materials',
+      'Screening uses only cost, while ranking uses only density',
     ],
     answer: 0,
     explanation:
@@ -192,10 +192,10 @@ const tradeoffs: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why must the manufacturing process be considered along with the material?',
     options: [
-      'Not every material can be made into every shape economically, and processing changes properties',
-      'Processing never affects properties',
-      'All materials can be cast at room temperature',
-      'Processes are chosen after the product is sold',
+      'Not every material suits every shape, and processing changes properties',
+      'Processing never affects properties, but it decides the price',
+      'Every material can be cast at room temperature, so shape is never a limit',
+      'The process is chosen after the product is sold, so it rarely matters',
     ],
     answer: 0,
     explanation:
@@ -207,10 +207,10 @@ const tradeoffs: Question[] = [
     type: 'multiple_choice',
     prompt: 'A designer must keep a spring from yielding while storing as much elastic energy per unit volume as possible. Which property combination matters?',
     options: [
-      'High yield strength squared divided by modulus (σ_y²/E)',
+      'High σ_y²/E',
       'High density',
       'Low yield strength',
-      'High thermal conductivity',
+      'High modulus E alone',
     ],
     answer: 0,
     explanation:
@@ -233,10 +233,10 @@ const tradeoffs: Question[] = [
     type: 'multiple_choice',
     prompt: 'Besides properties, which practical factors often decide the final material choice?',
     options: [
-      'Cost, availability, supply security, ease of joining and existing experience',
-      'Only the color',
-      'Only the elastic modulus',
-      'The name of the material',
+      'Cost, availability, supply security, joining and experience',
+      'Only the color and surface finish of the material',
+      'Only the elastic modulus, since stiffness decides everything',
+      'The name of the material and how well known it is',
     ],
     answer: 0,
     explanation:
@@ -293,10 +293,10 @@ const sustainability: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does an LCA look at?',
     options: [
-      'Environmental impact over the whole life: material production, manufacturing, transport, use and end of life',
-      'Only the cost of the material',
-      'Only the recycling stage',
-      'Only the color and appearance',
+      'Impact over the whole life, from production to end of life',
+      'Only the purchase cost of the raw material',
+      'Only what happens at the recycling stage',
+      'Only how the product looks to customers',
     ],
     answer: 0,
     explanation:
@@ -317,10 +317,10 @@ const sustainability: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is copper contamination a problem when recycling steel scrap?',
     options: [
-      'Copper is hard to remove in steelmaking and causes hot shortness (surface cracking during hot rolling)',
-      'Copper makes steel float',
-      'Copper burns away easily',
-      'Copper improves all steel properties',
+      'It is hard to remove and causes hot shortness during rolling',
+      'Copper makes the molten steel float on top of the slag',
+      'Copper burns away easily, wasting energy in the furnace',
+      'Copper improves every property of steel, so it raises the price',
     ],
     answer: 0,
     explanation:
@@ -332,10 +332,10 @@ const sustainability: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are thermoset composites such as carbon fiber–epoxy hard to recycle?',
     options: [
-      'The crosslinked matrix cannot be remelted, so fibers must be recovered by grinding, burning off or dissolving the resin',
-      'Carbon fibers dissolve in water',
-      'They are not made of any useful materials',
-      'They melt at room temperature',
+      'The crosslinked resin cannot be remelted to free the fibers',
+      'Carbon fibers dissolve in water during any recycling process',
+      'They contain no materials that are worth recovering',
+      'They melt at room temperature and stick to recycling machines',
     ],
     answer: 0,
     explanation:
@@ -358,10 +358,10 @@ const sustainability: Question[] = [
     type: 'multiple_choice',
     prompt: 'What are critical raw materials?',
     options: [
-      'Materials that are economically important but have supply risks, such as cobalt or rare earth elements',
-      'Materials that are always cheap',
-      'Materials found in every country',
-      'Materials that are never recycled',
+      'Economically important materials with supply risks, like cobalt',
+      'Materials that are always cheap and easy to buy anywhere',
+      'Materials found in large amounts in every country',
+      'Materials that by law can never be recycled',
     ],
     answer: 0,
     explanation:
@@ -373,10 +373,10 @@ const sustainability: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main idea of a circular economy for materials?',
     options: [
-      'Keep materials in use as long as possible through reuse, repair, remanufacturing and recycling',
-      'Use each material once and discard it',
-      'Only use materials that are round',
-      'Burn all waste for energy',
+      'Keep materials in use through reuse, repair and recycling',
+      'Use each material once, then discard it safely',
+      'Use only materials that can be made into round shapes',
+      'Burn all waste to recover its energy',
     ],
     answer: 0,
     explanation:

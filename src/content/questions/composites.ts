@@ -11,10 +11,10 @@ const matrix: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which set of jobs does the matrix do in a fiber composite?',
     options: [
-      'Holds fibers in place, transfers load between them and protects them from damage and the environment',
-      'Carries most of the load on its own',
-      'Makes the composite electrically conductive',
-      'Only adds color',
+      'Holds the fibers, transfers load between them and protects them',
+      'Carries most of the load, with the fibers only adding stiffness',
+      'Makes the composite electrically conductive so it resists lightning',
+      'Fills space cheaply; it plays almost no part in the composite\'s behavior',
     ],
     answer: 0,
     explanation:
@@ -103,10 +103,10 @@ const matrix: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are thin fibers much stronger than the same material in bulk form?',
     options: [
-      'A small diameter leaves less room for large flaws, so the critical flaw is smaller',
-      'Thin fibers have different chemistry',
-      'Fibers are always single crystals of metal',
-      'Bulk materials are always amorphous',
+      'A thin fiber has no room for large flaws',
+      'Drawing a fiber changes its chemistry and bonding',
+      'Fibers are always single crystals, so they have no grain boundaries',
+      'Bulk materials are always amorphous, while fibers are crystalline',
     ],
     answer: 0,
     explanation:
@@ -118,10 +118,10 @@ const matrix: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are composites so attractive in aerospace?',
     options: [
-      'High specific stiffness and strength: stiffness and strength divided by density',
-      'They are cheaper than aluminum in every case',
-      'They are easy to recycle',
-      'They are isotropic',
+      'High stiffness and strength per unit weight',
+      'They are cheaper than aluminum for almost every part',
+      'They are easier to recycle than metals at the end of an aircraft\'s life',
+      'They are isotropic, so every direction carries load equally well',
     ],
     answer: 0,
     explanation:
@@ -259,10 +259,10 @@ const mixtures: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a quasi-isotropic laminate?',
     options: [
-      'A stack of plies at 0°, ±45° and 90°, giving similar in-plane stiffness in all directions',
-      'A single unidirectional ply',
-      'A laminate with randomly oriented short fibers only',
-      'A metal sheet',
+      'Plies at 0°, ±45° and 90°, so in-plane stiffness is similar in all directions',
+      'A single unidirectional ply that is equally stiff in every direction',
+      'A laminate made only of randomly oriented short fibers in a mat',
+      'A laminate with all plies at ±45°, which is stiffest along its length',
     ],
     answer: 0,
     explanation:
@@ -291,10 +291,10 @@ const fiberComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why isn’t CFRP used for everything?',
     options: [
-      'It is costly, can be damaged by impact without visible signs, and is hard to recycle',
-      'It is heavier than steel',
-      'It has very low stiffness',
-      'It cannot be made into any shape',
+      'It is costly, hides impact damage and is hard to recycle',
+      'It is heavier than steel for the same stiffness',
+      'Its stiffness is lower than that of most plastics',
+      'It cannot be molded into curved or complex shapes, only flat sheets',
     ],
     answer: 0,
     explanation:
@@ -330,10 +330,10 @@ const fiberComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a prepreg?',
     options: [
-      'Fibers already impregnated with partly cured resin, stored cold until layup',
-      'Dry fabric without any resin',
-      'A fully cured composite part',
-      'A metal sheet',
+      'Fibers pre-impregnated with partly cured resin, stored cold',
+      'Dry fabric that is wetted with resin only in the mold',
+      'A fully cured composite sheet that is cut into parts',
+      'A preformed metal sheet used as a mold for composite layup',
     ],
     answer: 0,
     explanation:
@@ -345,10 +345,10 @@ const fiberComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are high-performance laminates cured in an autoclave?',
     options: [
-      'Heat cures the resin while pressure consolidates the plies and squeezes out voids',
-      'To cool the part quickly',
-      'To add color',
-      'To dissolve the fibers',
+      'Heat cures the resin while pressure removes voids',
+      'To cool the part quickly so the resin does not crack',
+      'To dissolve excess fibers so the part is lighter',
+      'To dry the fibers before any resin is added to them',
     ],
     answer: 0,
     explanation:
@@ -371,10 +371,10 @@ const fiberComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Compared with an epoxy matrix, what does a thermoplastic matrix such as PEEK offer?',
     options: [
-      'Higher toughness, and parts that can be reshaped, welded and more easily recycled, but at higher processing temperatures',
-      'Lower toughness and lower processing temperature',
-      'It cannot be used with carbon fibers',
-      'It cures at room temperature',
+      'Higher toughness and recyclability, but hotter processing',
+      'Lower toughness, but it can be processed at lower temperature',
+      'Room-temperature curing, which saves the cost of an autoclave',
+      'It cannot be combined with carbon fibers, only with glass',
     ],
     answer: 0,
     explanation:
@@ -386,10 +386,10 @@ const fiberComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why can carbon fiber composites cause corrosion when fastened to aluminum?',
     options: [
-      'Carbon is electrically conductive and much more noble, so aluminum becomes the anode in a galvanic cell',
-      'Carbon fibers contain acid',
-      'Aluminum dissolves carbon',
-      'Composites absorb all the moisture from aluminum',
+      'Carbon is conductive and more noble, so aluminum becomes the anode',
+      'Carbon fibers contain acid left from manufacturing that attacks metal',
+      'Aluminum slowly dissolves the carbon fibers where they touch',
+      'The composite draws moisture out of the aluminum\'s oxide film',
     ],
     answer: 0,
     explanation:
@@ -467,10 +467,10 @@ const mmcCmc: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is the fiber–matrix interface in a CMC deliberately made weak?',
     options: [
-      'So cracks deflect along the interface and fibers pull out, absorbing energy instead of breaking',
-      'To make the composite as brittle as possible',
-      'To increase the elastic modulus',
-      'To make it easier to melt',
+      'So cracks deflect along it and fibers pull out, absorbing energy',
+      'To make the composite as brittle as possible so it fails predictably',
+      'To raise the elastic modulus by letting the fibers slide freely',
+      'So the matrix can be melted away and the fibers recycled later',
     ],
     answer: 0,
     explanation:
@@ -491,10 +491,10 @@ const mmcCmc: Question[] = [
     type: 'multiple_choice',
     prompt: 'Where are carbon–carbon composites typically used?',
     options: [
-      'Aircraft and race-car brake discs and re-entry heat shields',
-      'Food packaging',
-      'Electrical wiring',
-      'Window glass',
+      'Brake discs for aircraft and race cars, and re-entry heat shields',
+      'Food packaging that must survive microwave ovens',
+      'Electrical wiring in buildings, replacing copper',
+      'Window glass for high-speed trains',
     ],
     answer: 0,
     explanation:
@@ -506,10 +506,10 @@ const mmcCmc: Question[] = [
     type: 'multiple_choice',
     prompt: 'Cemented carbide (WC particles bonded with cobalt) is best described as:',
     options: [
-      'A particle composite with a metal matrix (a cermet)',
-      'A polymer composite',
-      'A pure ceramic',
-      'A fiber-reinforced ceramic',
+      'A particle composite with a metal matrix',
+      'A polymer matrix composite with ceramic filler',
+      'A single-phase ceramic sintered without a binder',
+      'A ceramic reinforced with continuous cobalt fibers',
     ],
     answer: 0,
     explanation:

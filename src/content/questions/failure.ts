@@ -46,10 +46,10 @@ const fractography: Question[] = [
     type: 'multiple_choice',
     prompt: 'What do several ratchet marks around the edge of a fatigue fracture indicate?',
     options: [
-      'Multiple fatigue crack origins, often from high stress or a stress concentration',
-      'A single brittle overload',
-      'Corrosion only',
-      'Creep',
+      'Several crack origins, from high stress or a stress raiser',
+      'A single brittle overload that split the part in one event',
+      'General corrosion, with no mechanical damage involved',
+      'Creep at high temperature, starting at grain boundaries',
     ],
     answer: 0,
     explanation:
@@ -92,10 +92,10 @@ const fractography: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is an SEM the main tool for fractography?',
     options: [
-      'It has a large depth of field and high magnification, so rough fracture surfaces are in focus',
-      'It changes the fracture surface chemically',
-      'It measures hardness',
-      'It only works on polished samples',
+      'Large depth of field and high magnification keep rough surfaces in focus',
+      'It changes the surface chemistry so features are easier to see',
+      'It measures hardness across the fracture as it scans',
+      'It works only on polished samples, which shows the microstructure',
     ],
     answer: 0,
     explanation:
@@ -136,10 +136,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is usually the first step in a failure investigation?',
     options: [
-      'Collect background information and document the failed part before any destructive testing',
-      'Cut the part up immediately',
-      'Clean the fracture surface aggressively',
-      'Throw away the broken pieces',
+      'Gather background and document the part before destructive tests',
+      'Cut the part into sections right away to look inside it',
+      'Clean the fracture surface aggressively to remove all deposits',
+      'Order a replacement part so the machine can run again quickly',
     ],
     answer: 0,
     explanation:
@@ -151,10 +151,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the usual order of examinations in a failure analysis?',
     options: [
-      'Visual exam → NDT → fractography → metallography and chemical analysis → mechanical tests',
-      'Mechanical tests → visual exam → fractography',
-      'Metallography first, then photographs',
-      'Any order is fine',
+      'Visual → NDT → fractography → metallography and chemistry → mechanical tests',
+      'Mechanical tests → visual exam → fractography → photographs',
+      'Metallography first, then visual exam and photographs of the part',
+      'Chemical analysis first, since it decides which other tests to run',
     ],
     answer: 0,
     explanation:
@@ -166,10 +166,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the difference between the physical cause and the root cause of a failure?',
     options: [
-      'The physical cause is the mechanism (e.g. fatigue); the root cause is why it happened (e.g. a design or maintenance decision)',
-      'They are always the same',
-      'The root cause is always the material',
-      'The physical cause is always human error',
+      'Physical cause: the mechanism; root cause: why it was allowed to happen',
+      'They are always the same thing, described in different words',
+      'The root cause is always a material defect from the supplier',
+      'The physical cause is always human error by the operator',
     ],
     answer: 0,
     explanation:
@@ -190,10 +190,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the "five whys" technique?',
     options: [
-      'Repeatedly asking "why?" to move from the symptom to the underlying cause',
-      'Testing five samples',
-      'Using five different microscopes',
-      'Asking five people for opinions',
+      'Asking "why?" repeatedly to get from symptom to cause',
+      'Testing five samples and averaging the results',
+      'Examining the part with five different microscopes',
+      'Asking five people for their opinion and taking a vote',
     ],
     answer: 0,
     explanation:
@@ -219,10 +219,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a fishbone (Ishikawa) diagram used for?',
     options: [
-      'Organizing possible causes into categories such as materials, methods, machines, people and environment',
-      'Showing the crystal structure',
-      'Plotting stress against strain',
-      'Measuring corrosion rate',
+      'Sorting possible causes into categories such as materials, methods and people',
+      'Showing the crystal structure of the failed material',
+      'Plotting stress against strain for the failed part',
+      'Tracking how the corrosion rate changed over time',
     ],
     answer: 0,
     explanation:
@@ -245,10 +245,10 @@ const rootCause: Question[] = [
     type: 'multiple_choice',
     prompt: 'What makes a good corrective action after a failure analysis?',
     options: [
-      'One that removes the root cause, so similar failures are prevented across all similar parts',
-      'Replacing only the broken part with an identical one',
-      'Blaming the operator',
-      'Doing nothing if nobody was hurt',
+      'One that removes the root cause for all similar parts',
+      'Replacing the broken part with an identical new one',
+      'Retraining the operator who was on duty at the time',
+      'Doing nothing further as long as nobody was injured',
     ],
     answer: 0,
     explanation:
@@ -279,10 +279,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why did several de Havilland Comet airliners break up in flight in 1954?',
     options: [
-      'Fatigue cracks grew from the corners of cutouts in the pressurized fuselage, loaded by repeated pressurization cycles',
-      'The engines exploded because of a fuel leak',
-      'Lightning strikes melted the wings',
-      'The aircraft were made of wood',
+      'Fatigue cracks grew from window and cutout corners under cabin pressure cycles',
+      'The engines exploded after a fuel leak in the wing roots',
+      'Lightning strikes melted the aluminum wing skins',
+      'The wooden fuselage frames rotted in wet weather',
     ],
     answer: 0,
     explanation:
@@ -294,10 +294,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'In 1988 an Aloha Airlines Boeing 737 lost a large section of its upper fuselage in flight. What was the main cause?',
     options: [
-      'Many small fatigue cracks at riveted lap joints, made worse by corrosion and disbonding, linked up (multiple-site damage)',
-      'A bomb',
-      'A bird strike',
-      'Wing ice',
+      'Many small fatigue cracks at corroded lap joints linked up',
+      'A bomb exploded in the forward cargo hold',
+      'A bird strike punctured the cockpit windows',
+      'Ice on the wings made the aircraft stall and break apart',
     ],
     answer: 0,
     explanation:
@@ -309,10 +309,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'What caused the collapse of the Silver Bridge over the Ohio River in 1967?',
     options: [
-      'A small crack in one eyebar of the suspension chain, grown by stress corrosion and fatigue, in a design with no redundancy',
-      'An earthquake',
-      'A ship collision',
-      'Melting of the steel in a fire',
+      'A cracked eyebar, grown by stress corrosion and fatigue, with no redundancy',
+      'An earthquake shook the bridge loose from its foundations',
+      'A ship struck one of the towers in heavy fog and toppled it',
+      'A fire on the deck softened the steel cables until they sagged',
     ],
     answer: 0,
     explanation:
@@ -324,10 +324,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which materials issue contributed to the sinking of the Titanic in 1912?',
     options: [
-      'The steel and the wrought-iron rivets became brittle in the icy water, so the hull fractured rather than deforming',
-      'The hull was made of aluminum',
-      'The steel corroded completely before the voyage',
-      'The ship was made of wood',
+      'Hull steel and rivets were brittle in the icy water',
+      'The hull was made of aluminum, which tore easily',
+      'The steel had corroded badly before the voyage began',
+      'The rivets were too strong, so the plates cracked instead',
     ],
     answer: 0,
     explanation:
@@ -339,10 +339,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'The 1998 Eschede high-speed train disaster in Germany began with:',
     options: [
-      'A fatigue crack in a wheel tire that broke, derailing the train',
-      'A track buckling in heat',
-      'An electrical fire',
-      'A collision with a car',
+      'A fatigue crack in a wheel tire',
+      'Track that buckled in hot weather',
+      'An electrical fire in the leading car',
+      'A collision with a car at a level crossing',
     ],
     answer: 0,
     explanation:
@@ -388,10 +388,10 @@ const cases: Question[] = [
     type: 'multiple_choice',
     prompt: 'What do most major engineering failures have in common?',
     options: [
-      'A combination of factors: a materials mechanism plus design, inspection or organizational shortcomings',
-      'A single random cause that could not be foreseen',
-      'They are always caused by the weather',
-      'They always involve a manufacturing defect only',
+      'A materials mechanism plus design, inspection or organizational gaps',
+      'One random cause that nobody could have foreseen',
+      'Extreme weather beyond anything the designers expected',
+      'A single manufacturing defect in an otherwise sound design',
     ],
     answer: 0,
     explanation:

@@ -11,10 +11,10 @@ const electrical: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do metals conduct electricity so well?',
     options: [
-      'Their highest occupied energy band is only partly filled (or overlaps an empty band), so many electrons can move freely',
-      'They have a very large band gap',
-      'All their electrons are tightly bound',
-      'They contain ions that move',
+      'Their highest occupied band is only partly filled',
+      'They have a very large band gap that electrons can cross',
+      'Their electrons are all tightly bound to individual atoms',
+      'Positive metal ions move through the lattice and carry the current',
     ],
     answer: 0,
     explanation:
@@ -26,10 +26,10 @@ const electrical: Question[] = [
     type: 'multiple_choice',
     prompt: 'How do the band gaps of metals, semiconductors and insulators compare?',
     options: [
-      'Metals: no gap; semiconductors: small gap (about 1 eV); insulators: large gap (several eV)',
-      'All have the same band gap',
-      'Metals have the largest gap',
-      'Insulators have no gap',
+      'Metals: none; semiconductors: about 1 eV; insulators: several eV',
+      'All three have about the same gap; only electron mobility differs',
+      'Metals have the largest gap, which is why they reflect light',
+      'Insulators have no gap, but their electrons are all bound to atoms',
     ],
     answer: 0,
     explanation:
@@ -99,10 +99,10 @@ const electrical: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a dielectric material?',
     options: [
-      'An electrical insulator that can be polarized by an electric field, used in capacitors',
-      'A very good conductor',
-      'A magnetic material',
-      'A semiconductor with doping',
+      'An insulator that can be polarized, used in capacitors',
+      'A very good conductor used for capacitor plates',
+      'A soft magnetic material used in transformer cores',
+      'A doped semiconductor that conducts in one direction only',
     ],
     answer: 0,
     explanation:
@@ -143,10 +143,10 @@ const semis: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is an intrinsic semiconductor?',
     options: [
-      'A pure semiconductor whose carriers come from electrons thermally excited across the band gap, giving equal numbers of electrons and holes',
-      'A semiconductor heavily doped with phosphorus',
-      'A metal',
-      'An insulator with no electrons',
+      'A pure semiconductor with equal numbers of thermally excited electrons and holes',
+      'A semiconductor heavily doped with phosphorus to add electrons',
+      'A semiconductor whose carriers come mainly from impurity atoms',
+      'An insulator that conducts only when exposed to strong light',
     ],
     answer: 0,
     explanation:
@@ -209,10 +209,10 @@ const semis: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does a p–n junction diode behave?',
     options: [
-      'Current flows easily in forward bias but very little in reverse bias, so it rectifies',
-      'It conducts equally in both directions',
-      'It never conducts',
-      'It only conducts at very low temperatures',
+      'Conducts easily one way, hardly at all the other way',
+      'Conducts equally well in both directions',
+      'Never conducts, so it blocks current like a capacitor',
+      'Conducts only when cooled to very low temperatures',
     ],
     answer: 0,
     explanation:
@@ -249,10 +249,10 @@ const semis: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does conductivity rise with temperature in a semiconductor but fall in a metal?',
     options: [
-      'In a semiconductor, more carriers are excited across the gap, and this outweighs extra scattering; in a metal, the carrier count is fixed and only scattering increases',
-      'Metals lose electrons when heated',
-      'Semiconductors get a smaller atomic size',
-      'Both actually behave the same',
+      'Semiconductors gain carriers when heated; metals only gain scattering',
+      'Metals lose electrons when heated, so fewer carriers remain',
+      'Heating shrinks the atoms of a semiconductor, freeing its electrons',
+      'Both behave the same; the difference is only due to impurities',
     ],
     answer: 0,
     explanation:
@@ -267,10 +267,10 @@ const magnetic: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes ferromagnetism in iron, cobalt and nickel?',
     options: [
-      'Unpaired electron spins that align parallel with their neighbors over regions called domains',
-      'Free electrons moving in circles',
-      'Their high density',
-      'Their crystal color',
+      'Unpaired spins that align with their neighbors in domains',
+      'Free electrons circulating in loops around the crystal',
+      'Their high density, which concentrates the magnetic field',
+      'Paired electron spins that cancel inside each atom',
     ],
     answer: 0,
     explanation:
@@ -282,10 +282,10 @@ const magnetic: Question[] = [
     type: 'multiple_choice',
     prompt: 'What happens above the Curie temperature?',
     options: [
-      'Thermal agitation destroys the alignment of spins, and the ferromagnet becomes paramagnetic',
-      'The material becomes a superconductor',
-      'The material melts',
-      'Magnetization becomes stronger',
+      'Heat scrambles the spins, and it becomes paramagnetic',
+      'It becomes a superconductor and expels magnetic fields',
+      'It melts, so the domains can no longer hold their shape',
+      'Its magnetization grows stronger as the spins move faster',
     ],
     answer: 0,
     explanation:
@@ -346,10 +346,10 @@ const magnetic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are transformer cores built from thin, insulated laminations instead of solid steel?',
     options: [
-      'Laminations break up the paths of eddy currents, reducing energy loss',
-      'Laminations are stronger',
-      'Solid steel cannot be magnetized',
-      'Laminations increase the Curie temperature',
+      'They break up eddy-current paths, cutting losses',
+      'Laminations are stronger than a solid core of the same size',
+      'Solid steel cannot be magnetized by an alternating field',
+      'Laminations raise the Curie temperature of the steel',
     ],
     answer: 0,
     explanation:
@@ -361,10 +361,10 @@ const magnetic: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does a ferromagnet become magnetized when a field is applied?',
     options: [
-      'Domains aligned with the field grow by domain wall motion, and then magnetization rotates toward the field',
-      'New atoms are added',
-      'Electrons leave the material',
-      'The crystal structure changes to FCC',
+      'Aligned domains grow by wall motion, then magnetization rotates',
+      'New iron atoms are drawn in from the surroundings by the field',
+      'Electrons leave the material, leaving positive ions aligned',
+      'The crystal structure changes from BCC to FCC in the field',
     ],
     answer: 0,
     explanation:
@@ -387,10 +387,10 @@ const magnetic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are ferrites (magnetic ceramics) useful at high frequencies?',
     options: [
-      'They are electrical insulators, so eddy-current losses are very low',
-      'They are the strongest magnets known',
-      'They are excellent electrical conductors',
-      'They are not magnetic',
+      'They are insulators, so eddy-current losses stay very low',
+      'They are the strongest permanent magnets that exist',
+      'They are excellent electrical conductors, so they heat up less',
+      'They are not magnetic, so they do not interfere with signals',
     ],
     answer: 0,
     explanation:
@@ -429,10 +429,10 @@ const opticalThermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are metals opaque to visible light?',
     options: [
-      'Free electrons can absorb photons of any visible energy, since there is no band gap',
-      'Metals have a very large band gap',
-      'Metals contain many pores',
-      'Light passes straight through metals',
+      'With no band gap, free electrons absorb any visible photon',
+      'Metals have a very large band gap, so light cannot get through',
+      'Metals contain many tiny pores that scatter all incoming light',
+      'Light passes straight through metals, but their surface hides it',
     ],
     answer: 0,
     explanation:
@@ -444,10 +444,10 @@ const opticalThermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is window glass transparent?',
     options: [
-      'Its band gap is larger than visible photon energies, and it has no grain boundaries or pores to scatter light',
-      'It contains free electrons',
-      'It is a metal',
-      'It has a very small band gap',
+      'Its band gap exceeds visible photon energies and nothing scatters light',
+      'It contains free electrons that pass visible light along',
+      'Its small band gap lets visible photons through without absorbing them',
+      'Its many tiny crystals line up so that light passes between them',
     ],
     answer: 0,
     explanation:
@@ -470,10 +470,10 @@ const opticalThermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does the semiconductor cadmium sulfide look yellow?',
     options: [
-      'It absorbs photons with energy above its band gap (blue/violet) and transmits the rest, which looks yellow',
-      'It emits yellow light by burning',
-      'It has free electrons like a metal',
-      'It contains yellow dye',
+      'It absorbs blue and violet light above its gap and passes the rest',
+      'It glows yellow when warmed slightly by room light',
+      'Its free electrons reflect yellow light like gold does',
+      'A yellow dye is added to it during manufacturing',
     ],
     answer: 0,
     explanation:
@@ -497,10 +497,10 @@ const opticalThermal: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are metals usually better thermal conductors than ceramics?',
     options: [
-      'Free electrons carry heat in metals, while ceramics rely mainly on lattice vibrations (phonons)',
-      'Ceramics are always porous',
-      'Metals have lower melting points',
-      'Ceramics have more free electrons',
+      'Free electrons carry heat in metals; ceramics rely on phonons',
+      'Ceramics are always porous, and air blocks the flow of heat',
+      'Metals melt at lower temperatures, so their atoms move faster',
+      'Ceramics have more free electrons, but they scatter more often',
     ],
     answer: 0,
     explanation:
