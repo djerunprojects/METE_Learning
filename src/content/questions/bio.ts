@@ -11,10 +11,10 @@ const biocompat: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does "biocompatible" mean?',
     options: [
-      'The material performs its job with an appropriate host response in a specific application',
-      'The material causes no reaction of any kind in the body',
-      'The material dissolves in the body',
-      'The material is made from natural sources',
+      'It performs its job with an appropriate host response',
+      'It causes no reaction of any kind in the body',
+      'It slowly dissolves and is replaced by tissue',
+      'It is made from natural rather than synthetic sources',
     ],
     answer: 0,
     explanation:
@@ -26,10 +26,10 @@ const biocompat: Question[] = [
     type: 'multiple_choice',
     prompt: 'What happens first when an implant is placed in the body?',
     options: [
-      'Proteins from blood and body fluids adsorb onto its surface within seconds',
-      'Bone immediately grows into it',
-      'The implant starts to dissolve',
-      'Nothing happens for several weeks',
+      'Proteins adsorb on its surface within seconds',
+      'Bone grows into it within the first few minutes',
+      'It starts to dissolve as soon as blood touches it',
+      'Nothing happens for several weeks while it settles',
     ],
     answer: 0,
     explanation:
@@ -78,10 +78,10 @@ const biocompat: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is corrosion a biocompatibility concern for metal implants?',
     options: [
-      'Released metal ions, such as nickel or cobalt, can cause allergic or toxic reactions, and corrosion weakens the device',
-      'Corrosion makes implants heavier',
-      'Body fluids are not corrosive',
-      'Corrosion only affects the color of the implant',
+      'Released ions can cause allergy or toxicity, and corrosion weakens it',
+      'Corrosion products make the implant much heavier over time',
+      'Body fluids are not corrosive, so this is only a storage concern',
+      'Corrosion changes only the color of the implant, not its function',
     ],
     answer: 0,
     explanation:
@@ -93,10 +93,10 @@ const biocompat: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main extra requirement for materials that contact blood, such as heart valves and stents?',
     options: [
-      'They must not trigger blood clotting (thrombosis) on their surface',
-      'They must be magnetic',
-      'They must be transparent',
-      'They must dissolve quickly',
+      'They must not trigger blood clotting',
+      'They must be magnetic so they can be located',
+      'They must be transparent to X-rays',
+      'They must dissolve within a few days',
     ],
     answer: 0,
     explanation:
@@ -119,10 +119,10 @@ const biocompat: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why must the sterilization method be chosen carefully for polymer implants?',
     options: [
-      'Some methods, such as gamma radiation or steam, can break chains, crosslink or deform the polymer',
-      'Polymers cannot be sterilized at all',
-      'Sterilization makes polymers magnetic',
-      'Only metals need sterilization',
+      'Gamma rays or steam can break, crosslink or deform the chains',
+      'Polymers cannot be sterilized at all, so they are packed sterile',
+      'Sterilization makes polymers magnetic, which affects MRI scans',
+      'Only metals need sterilizing, since bacteria cannot live on polymers',
     ],
     answer: 0,
     explanation:
@@ -167,10 +167,10 @@ const metallic: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is stress shielding?',
     options: [
-      'A stiff implant carries most of the load, so the bone around it is under-loaded and gradually resorbs',
-      'A coating that shields the implant from corrosion',
-      'Bone carrying all the load and fracturing',
-      'Radiation shielding in X-ray imaging',
+      'A stiff implant takes most of the load, so nearby bone resorbs',
+      'A coating that shields the implant from corrosion in body fluids',
+      'Bone carrying all the load around a flexible implant and fracturing',
+      'Lead shielding used to protect patients during X-ray imaging',
     ],
     answer: 0,
     explanation:
@@ -193,10 +193,10 @@ const metallic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are titanium alloys so well accepted by bone?',
     options: [
-      'A stable TiO₂ passive film resists corrosion and allows bone to grow in direct contact (osseointegration)',
-      'Titanium dissolves and turns into bone',
-      'Titanium is magnetic',
-      'Titanium has the highest stiffness of all implant metals',
+      'A stable TiO₂ film resists corrosion and lets bone grow onto it',
+      'Titanium slowly dissolves and is turned into new bone',
+      'Titanium is magnetic, which helps bone cells line up',
+      'Titanium is the stiffest implant metal, so bone is never overloaded',
     ],
     answer: 0,
     explanation:
@@ -208,10 +208,10 @@ const metallic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is implant stainless steel the low-carbon "L" grade (316L)?',
     options: [
-      'Low carbon prevents chromium carbides from forming at grain boundaries, which would reduce corrosion resistance',
-      'Low carbon makes it magnetic',
-      'Carbon is toxic',
-      'Low carbon makes it harder',
+      'Low carbon avoids chromium carbides at grain boundaries',
+      'Low carbon makes the steel magnetic for imaging',
+      'Carbon itself is toxic to the surrounding tissue',
+      'Low carbon makes the steel harder and more wear resistant',
     ],
     answer: 0,
     explanation:
@@ -232,10 +232,10 @@ const metallic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are Co–Cr–Mo alloys chosen for bearing surfaces in some joint replacements?',
     options: [
-      'High hardness and excellent wear and corrosion resistance',
-      'They are the lightest implant metals',
-      'They have a modulus similar to bone',
-      'They are biodegradable',
+      'High hardness, wear and corrosion resistance',
+      'They are the lightest implant metals available',
+      'Their stiffness is close to that of bone',
+      'They slowly dissolve as the bone heals',
     ],
     answer: 0,
     explanation:
@@ -258,10 +258,10 @@ const metallic: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are many patients tested or monitored when an implant contains nickel?',
     options: [
-      'Nickel is a common cause of metal allergy if ions are released',
-      'Nickel is radioactive',
-      'Nickel makes implants invisible on X-rays',
-      'Nickel dissolves bone directly',
+      'Nickel is a common metal allergen if ions are released',
+      'Nickel is radioactive and must be tracked over time',
+      'Nickel makes implants invisible on X-ray images',
+      'Nickel dissolves bone directly around the implant',
     ],
     answer: 0,
     explanation:
@@ -307,10 +307,10 @@ const bioceramics: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is HA a good coating for bone implants?',
     options: [
-      'It has a composition similar to the mineral in bone, so bone bonds to it',
-      'It is the strongest ceramic known',
-      'It is a metal',
-      'It prevents all protein adsorption',
+      'It resembles bone mineral, so bone bonds to it',
+      'It is the strongest ceramic known, so it never wears',
+      'It is a metal, so it conducts heat away from tissue',
+      'It prevents proteins from adsorbing on the implant',
     ],
     answer: 0,
     explanation:
@@ -331,10 +331,10 @@ const bioceramics: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does bioactive glass (such as 45S5 Bioglass) bond to bone?',
     options: [
-      'Ion exchange with body fluid forms a surface layer of hydroxycarbonate apatite that bone bonds to',
-      'It melts in the body',
-      'It is glued with cement',
-      'It forms metallic bonds with bone',
+      'It forms a surface apatite layer that bone bonds to',
+      'It melts slightly at body temperature and fuses with bone',
+      'It is glued to the bone with acrylic cement',
+      'It forms metallic bonds with the calcium in bone',
     ],
     answer: 0,
     explanation:
@@ -357,10 +357,10 @@ const bioceramics: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is "low-temperature degradation" of zirconia implants?',
     options: [
-      'In body fluids, tetragonal zirconia slowly transforms to monoclinic at the surface, roughening it and lowering strength',
-      'Zirconia melting at body temperature',
-      'Zirconia becoming magnetic',
-      'Zirconia dissolving completely',
+      'Slow surface change from tetragonal to monoclinic in body fluids',
+      'Zirconia melting slowly at body temperature over many years',
+      'Zirconia becoming magnetic, which interferes with imaging',
+      'Zirconia dissolving completely in the acidic joint fluid',
     ],
     answer: 0,
     explanation:
@@ -383,10 +383,10 @@ const bioceramics: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is a ceramic-on-ceramic hip bearing attractive?',
     options: [
-      'It produces extremely little wear debris, reducing bone loss caused by particles',
-      'It is the cheapest bearing',
-      'It can never fracture',
-      'It is soft and squeaks less',
+      'Very little wear debris, so less particle-driven bone loss',
+      'It is the cheapest type of bearing available',
+      'It can never fracture, even after a severe fall',
+      'It is soft, so it squeaks less than metal bearings',
     ],
     answer: 0,
     explanation:
@@ -426,10 +426,10 @@ const biodegradable: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main clinical advantage of a biodegradable bone screw?',
     options: [
-      'It does not need a second surgery for removal, because it dissolves as the bone heals',
-      'It is always stronger than titanium',
-      'It never causes any tissue reaction',
-      'It is permanent',
+      'No second surgery: it dissolves as the bone heals',
+      'It is always stronger than a titanium screw',
+      'It never causes any reaction in the tissue',
+      'It stays in place permanently, like a metal screw',
     ],
     answer: 0,
     explanation:
@@ -441,10 +441,10 @@ const biodegradable: Question[] = [
     type: 'multiple_choice',
     prompt: 'How do PLA and PGA degrade in the body?',
     options: [
-      'By hydrolysis of ester bonds in the chains, producing lactic and glycolic acid',
-      'By melting at body temperature',
-      'By rusting',
-      'By evaporating',
+      'Hydrolysis of ester bonds',
+      'Melting at body temperature',
+      'Rusting like steel',
+      'Evaporating slowly through the skin',
     ],
     answer: 0,
     explanation:
@@ -479,9 +479,9 @@ const biodegradable: Question[] = [
     prompt: 'What happens when a magnesium alloy implant degrades in the body?',
     options: [
       'It corrodes, releasing Mg²⁺ ions and hydrogen gas',
-      'It turns into titanium',
-      'It melts',
-      'It becomes stronger',
+      'It slowly turns into titanium oxide in the bone',
+      'It melts gradually at body temperature',
+      'It becomes stronger as it absorbs calcium',
     ],
     answer: 0,
     explanation:
@@ -493,10 +493,10 @@ const biodegradable: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is magnesium attractive for bone implants besides being degradable?',
     options: [
-      'Its elastic modulus (about 45 GPa) is closer to bone than other metals, reducing stress shielding',
-      'It is the stiffest metal',
-      'It never corrodes',
-      'It is heavier than steel',
+      'Its modulus is closer to bone, reducing stress shielding',
+      'It is the stiffest metal, so it never bends under load',
+      'It never corrodes, so it stays strong until removed',
+      'It is heavier than steel, which helps bone grow denser',
     ],
     answer: 0,
     explanation:
@@ -532,7 +532,7 @@ const biodegradable: Question[] = [
     nodeId: 'biodegradable-materials',
     type: 'multiple_choice',
     prompt: 'Which everyday medical product commonly uses biodegradable polymers?',
-    options: ['Absorbable surgical sutures', 'Hip stems', 'Dental crowns', 'Pacemaker cases'],
+    options: ['Absorbable surgical sutures', 'Hip replacement stems', 'Ceramic dental crowns', 'Titanium pacemaker cases'],
     answer: 0,
     explanation:
       'PGA and PLGA sutures hold wounds closed for a few weeks and then dissolve, so they do not need removal.',
@@ -557,10 +557,10 @@ const scaffolds: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a tissue engineering scaffold for?',
     options: [
-      'A temporary porous structure that guides cells to grow new tissue, then degrades',
-      'A permanent metal implant',
-      'A coating to stop cell attachment',
-      'A drug pill',
+      'A temporary porous structure that guides new tissue, then degrades',
+      'A permanent metal implant that replaces a whole bone',
+      'A coating that stops cells from attaching to an implant',
+      'A slow-release pill that delivers growth factors',
     ],
     answer: 0,
     explanation:
@@ -572,10 +572,10 @@ const scaffolds: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why must scaffold pores be interconnected?',
     options: [
-      'So cells, nutrients and blood vessels can reach the whole interior',
-      'To make the scaffold heavier',
-      'To prevent any cell entry',
-      'Interconnection has no effect',
+      'So cells, nutrients and blood vessels reach the interior',
+      'To make the scaffold heavier and more stable',
+      'To keep cells out until the scaffold has degraded',
+      'So the scaffold dissolves only from the outside in',
     ],
     answer: 0,
     explanation:
@@ -631,10 +631,10 @@ const scaffolds: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are the surfaces of polymer scaffolds sometimes coated with proteins or short peptide sequences?',
     options: [
-      'To help cells recognize and attach to the scaffold',
+      'To help cells recognize and attach to it',
       'To make the scaffold waterproof',
-      'To stop all degradation',
-      'To make it magnetic',
+      'To stop the scaffold from degrading',
+      'To make the scaffold visible on X-rays',
     ],
     answer: 0,
     explanation:
@@ -657,10 +657,10 @@ const scaffolds: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is PCL popular for 3D-printed scaffolds?',
     options: [
-      'It melts at a low temperature (about 60 °C), prints easily and degrades slowly over months to years',
-      'It is a ceramic',
-      'It never degrades',
-      'It is extremely stiff, like steel',
+      'It melts near 60 °C, prints easily and degrades slowly',
+      'It is a ceramic, so it bonds directly to bone',
+      'It never degrades, so it supports tissue permanently',
+      'It is as stiff as steel, so scaffolds can carry full loads',
     ],
     answer: 0,
     explanation:

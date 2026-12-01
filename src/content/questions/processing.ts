@@ -25,10 +25,10 @@ const casting: Question[] = [
     prompt: 'A riser must feed liquid metal into a casting while it shrinks. Why must the riser have a larger V/A than the section it feeds?',
     formula: 'chvorinov',
     options: [
-      'So the riser solidifies last and stays liquid long enough to feed the casting',
-      'So the riser solidifies first',
-      'So the riser cools the casting faster',
-      'V/A has no effect on solidification time',
+      'So the riser freezes last and can keep feeding',
+      'So the riser freezes first and seals the casting',
+      'So the riser draws heat away and cools the casting faster',
+      'So the riser holds more metal, though V/A does not affect freezing time',
     ],
     answer: 0,
     explanation:
@@ -40,10 +40,10 @@ const casting: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does a casting have a thin zone of fine grains (the chill zone) right next to the mold wall?',
     options: [
-      'The cold mold wall quickly undercools the liquid and offers many nucleation sites',
-      'The center of the casting cools first',
-      'Grains grow fastest at the mold wall',
-      'The mold wall adds carbon to the metal',
+      'The cold wall undercools the liquid and offers many nucleation sites',
+      'The center of the casting cools first and pushes grains outward',
+      'Grains grow fastest at the wall because the liquid there is hottest',
+      'The mold wall adds carbon, which refines the grains next to it',
     ],
     answer: 0,
     explanation:
@@ -55,10 +55,10 @@ const casting: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes shrinkage porosity in castings?',
     options: [
-      'Most metals contract when they solidify, and isolated pockets of liquid cannot be fed with more liquid',
-      'Air bubbles from the pouring cup only',
-      'The mold expands',
-      'The metal expands as it freezes',
+      'Metals shrink as they solidify and isolated liquid can\'t be fed',
+      'Air bubbles drawn in through the pouring cup',
+      'The mold expands as it heats, leaving gaps',
+      'The metal expands as it freezes, opening cracks',
     ],
     answer: 0,
     explanation:
@@ -70,10 +70,10 @@ const casting: Question[] = [
     type: 'multiple_choice',
     prompt: 'Gas porosity in aluminum castings is usually caused by:',
     options: [
-      'Hydrogen that dissolved in the liquid and is rejected during solidification, because the solid dissolves much less',
-      'Too much riser volume',
-      'Too fast cooling only',
-      'Oxygen dissolving in the solid',
+      'Hydrogen rejected from the liquid as it solidifies',
+      'Too much riser volume compared with the casting',
+      'Cooling too fast for gas to stay dissolved in the solid',
+      'Oxygen dissolving in the solid aluminum during cooling',
     ],
     answer: 0,
     explanation:
@@ -105,10 +105,10 @@ const casting: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does microsegregation (coring) happen in cast alloys?',
     options: [
-      'Solute is rejected into the liquid as solid forms, and diffusion in the solid is too slow to even out the composition',
-      'The alloy separates into pure elements',
-      'The mold adds impurities',
-      'Cooling is too slow',
+      'Solute is rejected into the liquid and solid diffusion can\'t even it out',
+      'The alloy separates into its pure elements as it cools',
+      'The mold adds impurities that collect at the grain centers',
+      'Cooling is too slow, so the solute has time to cluster',
     ],
     answer: 0,
     explanation:
@@ -153,10 +153,10 @@ const forming: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the difference between hot working and cold working?',
     options: [
-      'Hot working is done above the recrystallization temperature; cold working below it',
-      'Hot working is done above 500 °C for all metals',
-      'Cold working is done below 0 °C',
-      'There is no difference',
+      'Hot: above the recrystallization temperature; cold: below it',
+      'Hot: above 500 °C for every metal; cold: below 500 °C',
+      'Cold working is done below 0 °C to prevent strain hardening',
+      'Hot working uses heated tools; cold working uses tools at room temperature',
     ],
     answer: 0,
     explanation:
@@ -202,10 +202,10 @@ const forming: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which is a disadvantage of hot working?',
     options: [
-      'An oxide scale forms on the surface, and dimensions are harder to control',
-      'The metal becomes too brittle',
-      'Very high forces are needed',
-      'It strongly strain hardens the metal',
+      'Surface scale forms and dimensions are harder to control',
+      'The metal becomes too brittle to handle',
+      'Much higher forces are needed than in cold working',
+      'It strain hardens the metal strongly',
     ],
     answer: 0,
     explanation:
@@ -228,10 +228,10 @@ const forming: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is springback in sheet metal bending?',
     options: [
-      'Partial elastic recovery of the bend when the load is removed',
-      'Cracking at the outside of the bend',
-      'Wrinkling of the sheet',
-      'Increase in thickness',
+      'Partial elastic recovery of the bend after unloading',
+      'Cracking along the outside of the bend',
+      'Wrinkling of the sheet on the inside of the bend',
+      'Thickening of the sheet where it is bent',
     ],
     answer: 0,
     explanation:
@@ -254,10 +254,10 @@ const forming: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are forged parts such as crankshafts often tougher than cast parts of the same alloy?',
     options: [
-      'Forging refines the grains, closes internal porosity and aligns the grain flow with the part’s shape',
-      'Forged parts contain more porosity',
-      'Forging melts the metal',
-      'Forging adds carbon',
+      'Forging refines grains, closes pores and aligns grain flow',
+      'Forged parts contain more porosity, which blunts cracks',
+      'Forging melts the surface, which then recrystallizes finer',
+      'Forging adds carbon from the dies, which strengthens the part',
     ],
     answer: 0,
     explanation:
@@ -288,10 +288,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the HAZ in a weld?',
     options: [
-      'Base metal that did not melt but whose microstructure and properties were changed by the weld heat',
-      'The melted and resolidified weld metal',
-      'The filler wire',
-      'The slag on top of the weld',
+      'Base metal that did not melt but was changed by the weld heat',
+      'The melted and resolidified weld metal at the center of the joint',
+      'The filler wire before it is melted into the joint',
+      'The layer of slag that forms on top of the weld bead',
     ],
     answer: 0,
     explanation:
@@ -303,10 +303,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'In hardenable steels, what is the main risk in the HAZ?',
     options: [
-      'Fast cooling forms hard, brittle martensite that can crack, especially with hydrogen present',
-      'It always becomes softer',
-      'It melts again',
-      'It turns into aluminum',
+      'Hard, brittle martensite that can crack, especially with hydrogen',
+      'It always becomes softer than the base metal',
+      'It remelts during the next weld pass',
+      'It forms coarse ferrite that is too ductile',
     ],
     answer: 0,
     explanation:
@@ -318,10 +318,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are thick, high-carbon or alloy steels often preheated before welding?',
     options: [
-      'Preheating slows the cooling rate, reducing martensite formation and helping hydrogen escape',
-      'To melt the base metal before welding',
-      'To make the weld cool faster',
-      'To remove the HAZ completely',
+      'It slows cooling, limiting martensite and letting hydrogen escape',
+      'It melts the base metal before welding so the joint fuses better',
+      'It makes the weld cool faster, giving a finer grain size',
+      'It removes the heat-affected zone completely',
     ],
     answer: 0,
     explanation:
@@ -382,10 +382,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the purpose of shielding gas in arc welding?',
     options: [
-      'To protect the molten pool from oxygen and nitrogen in the air',
-      'To cool the weld faster',
-      'To add carbon to the weld',
-      'To clean the electrode',
+      'Keeps air away from the molten pool',
+      'Cools the weld faster to refine its grains',
+      'Adds carbon to the weld to make it stronger',
+      'Cleans the electrode tip between passes',
     ],
     answer: 0,
     explanation:
@@ -397,10 +397,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which practice reduces hydrogen-induced cracking in steel welds?',
     options: [
-      'Using dry, low-hydrogen electrodes and preheating',
-      'Welding with damp electrodes',
-      'Quenching the weld in water',
-      'Using a higher-carbon filler',
+      'Dry, low-hydrogen electrodes and preheating',
+      'Welding with damp electrodes to cool the weld',
+      'Quenching the finished weld in water',
+      'Using a higher-carbon filler metal for strength',
     ],
     answer: 0,
     explanation:
@@ -412,10 +412,10 @@ const welding: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does the fusion zone of a weld resemble metallurgically?',
     options: [
-      'A small casting, with columnar grains growing from the edge of the melted zone',
-      'A forged bar',
-      'A powder compact',
-      'An unaffected base metal',
+      'A small casting, with columnar grains growing inward',
+      'A forged bar, with grains flowing along the joint',
+      'A sintered powder compact with fine porosity',
+      'Unaffected base metal, since it cools so quickly',
     ],
     answer: 0,
     explanation:
@@ -477,10 +477,10 @@ const powder: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is powder metallurgy used for self-lubricating bronze bearings?',
     options: [
-      'The controlled, interconnected porosity can be filled with oil',
-      'Powder parts have no porosity at all',
-      'Bronze cannot be cast',
-      'Powder parts are always harder',
+      'Interconnected pores can be filled with oil',
+      'Powder parts have no porosity, so they wear evenly',
+      'Bronze cannot be cast, so powder is the only option',
+      'Sintering makes the bronze harder than any cast alloy',
     ],
     answer: 0,
     explanation:
@@ -492,10 +492,10 @@ const powder: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which is a key advantage of powder metallurgy?',
     options: [
-      'Near-net-shape parts with little machining, and materials that are hard to melt or cast',
-      'It always gives full density without extra steps',
-      'It is best for very large single parts',
-      'It needs no tooling',
+      'Near-net shapes and materials that are hard to melt or cast',
+      'It always gives full density with no extra processing steps',
+      'It is best for very large parts, such as ship propellers',
+      'It needs no dies or tooling, so it suits single prototypes',
     ],
     answer: 0,
     explanation:
@@ -516,10 +516,10 @@ const powder: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does HIP do?',
     options: [
-      'Applies high temperature and uniform gas pressure to close remaining internal porosity',
-      'Heats parts in an oxygen flame',
-      'Hammers parts into shape',
-      'Coats parts with zinc',
+      'Closes internal pores with heat and uniform gas pressure',
+      'Heats parts in an oxygen flame to harden the surface',
+      'Hammers parts into their final shape while hot',
+      'Coats parts with zinc to protect them from rust',
     ],
     answer: 0,
     explanation:
@@ -542,10 +542,10 @@ const powder: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a "green" compact?',
     options: [
-      'Pressed powder before sintering, held together mainly by mechanical interlocking',
-      'A fully sintered part',
-      'A part made from recycled metal',
-      'A compact that has oxidized',
+      'Pressed powder before sintering',
+      'A fully sintered, finished part',
+      'A part made from recycled metal powder',
+      'A compact that has started to oxidize in air',
     ],
     answer: 0,
     explanation:
@@ -560,10 +560,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does LPBF build a metal part?',
     options: [
-      'A laser selectively melts thin layers of powder spread one after another',
-      'Molten metal is poured into a mold',
-      'A block of metal is machined away',
-      'Powder is pressed in a die and sintered',
+      'A laser melts thin powder layers one after another',
+      'Molten metal is poured into a mold printed from sand',
+      'A block of metal is machined away by a laser beam',
+      'Powder is pressed in a die and then sintered in a furnace',
     ],
     answer: 0,
     explanation:
@@ -575,10 +575,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are the properties of additively manufactured metal parts often anisotropic?',
     options: [
-      'Grains tend to grow in columns along the build direction, and defects line up between layers',
-      'The powder is magnetic',
-      'Every layer is a different alloy',
-      'Additive parts are always amorphous',
+      'Columnar grains grow along the build direction',
+      'The powder is magnetic and lines up in the laser\'s field',
+      'Each layer is made from a slightly different alloy',
+      'Printed parts are amorphous, so they lack a crystal structure',
     ],
     answer: 0,
     explanation:
@@ -590,10 +590,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes lack-of-fusion pores in powder bed fusion?',
     options: [
-      'Too little energy, so powder between tracks or layers is not fully melted',
-      'Too much energy, causing deep vapor cavities',
-      'Gas dissolved in the solid',
-      'Machining after printing',
+      'Too little energy: powder between tracks is not fully melted',
+      'Too much energy, which creates deep vapor cavities',
+      'Gas that dissolves in the solid metal after printing',
+      'Machining the surface after printing, which opens pores',
     ],
     answer: 0,
     explanation:
@@ -605,10 +605,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes keyhole porosity?',
     options: [
-      'Too much energy density: a deep vapor depression forms in the melt pool and collapses, trapping gas',
-      'Too little laser power',
-      'Using coarse powder only',
-      'Slow cooling',
+      'Too much energy: a deep vapor cavity collapses and traps gas',
+      'Too little laser power, leaving powder between tracks unmelted',
+      'Coarse powder, which packs loosely and leaves gaps',
+      'Slow cooling, which lets dissolved gas collect into bubbles',
     ],
     answer: 0,
     explanation:
@@ -629,10 +629,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are critical AM parts often given a HIP treatment?',
     options: [
-      'To close internal pores and improve fatigue performance',
-      'To add color',
-      'To make the part larger',
-      'To remove the support structures',
+      'To close internal pores and improve fatigue life',
+      'To color the surface for corrosion protection',
+      'To expand the part slightly to its final size',
+      'To dissolve the support structures automatically',
     ],
     answer: 0,
     explanation:
@@ -644,10 +644,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'Where do residual stresses in additively manufactured parts come from?',
     options: [
-      'Repeated rapid heating and cooling of each layer as new layers are added',
-      'The powder being too fine',
-      'Machining only',
-      'Magnetic fields from the laser',
+      'Repeated fast heating and cooling of each layer',
+      'Powder that is too fine to melt evenly',
+      'Machining after printing, which strains the surface',
+      'Magnetic fields from the laser that pull on the metal',
     ],
     answer: 0,
     explanation:
@@ -670,10 +670,10 @@ const additive: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which is a major advantage of metal additive manufacturing?',
     options: [
-      'Very complex shapes such as internal cooling channels and lattices, without dedicated tooling',
-      'Lowest cost for millions of simple identical parts',
-      'No need for any post-processing',
-      'Always better properties than wrought metal',
+      'Complex shapes like internal channels, with no dedicated tooling',
+      'The lowest cost for millions of simple identical parts',
+      'Parts that need no heat treatment or finishing afterwards',
+      'Properties that are always better than those of wrought metal',
     ],
     answer: 0,
     explanation:

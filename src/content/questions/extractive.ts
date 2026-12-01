@@ -11,10 +11,10 @@ const mineral: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main goal of mineral processing (beneficiation)?',
     options: [
-      'Separate the valuable minerals from the waste rock to make a richer concentrate',
-      'Turn the ore directly into pure metal',
-      'Add impurities to the ore',
-      'Melt the ore',
+      'Separate valuable minerals from waste rock',
+      'Turn the ore directly into pure metal in one step',
+      'Mix the ore with fluxes so it melts at a lower temperature',
+      'Dissolve all the rock so only the metal ions remain',
     ],
     answer: 0,
     explanation:
@@ -26,10 +26,10 @@ const mineral: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does comminution mean?',
     options: [
-      'Crushing and grinding ore to free the mineral grains from the waste rock',
-      'Mixing ore with water',
-      'Heating ore in air',
-      'Dissolving ore in acid',
+      'Crushing and grinding ore to free the mineral grains',
+      'Mixing ground ore with water to make a slurry',
+      'Heating ore in air to drive off sulfur and water',
+      'Dissolving the valuable minerals in acid or cyanide',
     ],
     answer: 0,
     explanation:
@@ -50,10 +50,10 @@ const mineral: Question[] = [
     type: 'multiple_choice',
     prompt: 'Froth flotation separates minerals based on differences in:',
     options: [
-      'Surface chemistry: whether the particle surface repels water and sticks to air bubbles',
-      'Magnetic properties',
-      'Melting point',
-      'Color',
+      'Surface chemistry: whether a particle repels water',
+      'Magnetic properties of the different minerals',
+      'Density, so heavy minerals sink and light ones float',
+      'Particle size, so only the finest grains reach the froth',
     ],
     answer: 0,
     explanation:
@@ -65,10 +65,10 @@ const mineral: Question[] = [
     type: 'multiple_choice',
     prompt: 'In froth flotation, what do collectors do?',
     options: [
-      'They adsorb on the target mineral and make its surface hydrophobic',
-      'They make all particles sink',
-      'They dissolve the gangue',
-      'They grind the ore',
+      'Adsorb on the target mineral and make it water-repellent',
+      'Make every particle sink so the water stays clear',
+      'Dissolve the gangue minerals so only the ore remains',
+      'Collect the froth mechanically from the top of the cell',
     ],
     answer: 0,
     explanation:
@@ -166,10 +166,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'At a given temperature, metal A can reduce the oxide of metal B when:',
     options: [
-      'Metal A’s oxide line lies below metal B’s oxide line on the Ellingham diagram',
-      'Metal A’s oxide line lies above metal B’s',
-      'Metal A has a higher melting point',
-      'Metal A is heavier',
+      'A’s oxide line lies below B’s on the Ellingham diagram',
+      'A’s oxide line lies above B’s on the Ellingham diagram',
+      'Metal A has a higher melting point than metal B',
+      'Metal A is denser, so it sinks through B’s oxide',
     ],
     answer: 0,
     explanation:
@@ -193,10 +193,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why can carbon reduce many metal oxides at high temperature?',
     options: [
-      'The line for 2C + O₂ → 2CO slopes downward because gas is produced, so it crosses below many metal oxide lines at high temperature',
-      'Carbon is a metal',
-      'Carbon oxide lines slope upward like metal oxides',
-      'Carbon reacts only with gold',
+      'The 2C → 2CO line slopes down, crossing below many oxide lines when hot',
+      'Carbon behaves like a metal at high temperature and dissolves the oxide',
+      'Carbon\'s oxide lines slope upward, like those of the metal oxides',
+      'Carbon forms carbides with every metal, which then decompose',
     ],
     answer: 0,
     explanation:
@@ -208,10 +208,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does roasting a sulfide concentrate such as ZnS do?',
     options: [
-      'Heats it in air to convert the sulfide to an oxide, releasing SO₂',
-      'Melts it into pure zinc',
-      'Dissolves it in water',
-      'Adds sulfur to it',
+      'Converts the sulfide to an oxide in air, releasing SO₂',
+      'Melts the concentrate into pure zinc metal',
+      'Dissolves the zinc sulfide in hot water',
+      'Adds extra sulfur so the ore melts more easily',
     ],
     answer: 0,
     explanation:
@@ -223,10 +223,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the role of a flux in smelting?',
     options: [
-      'It combines with gangue and impurities to form a low-melting slag',
-      'It reduces the metal oxide',
-      'It makes the metal boil',
-      'It is the fuel',
+      'Combines with gangue to form a low-melting slag',
+      'Reduces the metal oxide to metal',
+      'Lowers the boiling point of the molten metal',
+      'Provides most of the heat by burning in the furnace',
     ],
     answer: 0,
     explanation:
@@ -247,10 +247,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'In copper smelting, what is the "matte"?',
     options: [
-      'A molten mixture of copper and iron sulfides that is later converted to blister copper',
-      'A layer of pure copper',
-      'The solid waste rock',
-      'A copper oxide powder',
+      'A molten mix of copper and iron sulfides',
+      'The layer of pure copper at the bottom of the furnace',
+      'The solid waste rock left after the copper is removed',
+      'A copper oxide powder skimmed off the top of the melt',
     ],
     answer: 0,
     explanation:
@@ -262,10 +262,10 @@ const pyro: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do copper smelters often produce sulfuric acid as a by-product?',
     options: [
-      'Sulfur from the sulfide ore leaves as SO₂ gas, which is captured and converted to H₂SO₄',
-      'Sulfuric acid is used as fuel',
-      'Copper ores contain sulfuric acid',
-      'It is added to cool the furnace',
+      'SO₂ from the sulfide ore is captured and turned into acid',
+      'Sulfuric acid is burned as fuel to heat the smelter',
+      'The copper ore already contains sulfuric acid, which is recovered',
+      'Acid is sprayed into the furnace to keep the refractories cool',
     ],
     answer: 0,
     explanation:
@@ -291,10 +291,10 @@ const hydro: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is leaching?',
     options: [
-      'Dissolving the valuable metal from an ore into an aqueous solution',
-      'Melting the ore',
-      'Crushing the ore',
-      'Burning off sulfur',
+      'Dissolving the valuable metal into a water solution',
+      'Melting the ore so the metal separates from slag',
+      'Crushing the ore into a fine powder',
+      'Burning off sulfur by heating the ore in air',
     ],
     answer: 0,
     explanation:
@@ -315,10 +315,10 @@ const hydro: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is solvent extraction used for in hydrometallurgy?',
     options: [
-      'Selectively moving metal ions into an organic liquid to purify and concentrate them, then stripping them into a clean electrolyte',
-      'Dissolving the ore',
-      'Melting the metal',
-      'Grinding the ore',
+      'Moving metal ions into an organic liquid to purify and concentrate them',
+      'Dissolving the crushed ore directly in an organic solvent',
+      'Melting the metal under a layer of organic liquid to protect it',
+      'Washing the ground ore with solvent to remove clay before leaching',
     ],
     answer: 0,
     explanation:
@@ -330,10 +330,10 @@ const hydro: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is electrowinning?',
     options: [
-      'Depositing metal from a solution onto a cathode by passing current, using an inert anode',
-      'Dissolving an impure anode and plating it onto a cathode',
-      'Melting metal with electricity',
-      'Removing oxygen with carbon',
+      'Plating metal from solution onto a cathode, using an inert anode',
+      'Dissolving an impure anode and plating it onto a pure cathode',
+      'Melting metal with an electric arc and casting it',
+      'Removing oxygen from an oxide by heating it with carbon',
     ],
     answer: 0,
     explanation:
@@ -345,10 +345,10 @@ const hydro: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does electrorefining of copper work?',
     options: [
-      'Impure copper anodes dissolve and pure copper plates onto cathodes; precious metals fall to the bottom as anode slime',
-      'Copper ore is dissolved directly onto the cathode',
-      'Copper is boiled and condensed',
-      'Copper is reduced with carbon',
+      'Impure anodes dissolve, pure copper plates out, precious metals form slime',
+      'Copper ore is dissolved and plated directly onto the cathode in one step',
+      'Copper is boiled off and condensed as pure metal on cold plates',
+      'Copper is reduced with carbon in an electric furnace, then cast',
     ],
     answer: 0,
     explanation:
@@ -384,10 +384,10 @@ const hydro: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is aluminum made by electrolysis of alumina dissolved in molten cryolite (Hall–Héroult process) rather than by carbon reduction?',
     options: [
-      'Al₂O₃ is so stable that carbon would need impractically high temperatures; cryolite lets alumina be electrolyzed at about 960 °C',
-      'Aluminum is too noble to be reduced',
-      'Carbon reacts with aluminum to form gold',
-      'Alumina is a liquid at room temperature',
+      'Al₂O₃ is too stable for practical carbon reduction',
+      'Aluminum is too noble to be reduced by any chemical means',
+      'Carbon would react with aluminum to form a gold-colored alloy',
+      'Alumina is already a liquid, so it can only be separated by electricity',
     ],
     answer: 0,
     explanation:
@@ -424,7 +424,7 @@ const ironSteel: Question[] = [
     nodeId: 'iron-steelmaking',
     type: 'multiple_choice',
     prompt: 'In a blast furnace, what mainly reduces the iron oxide?',
-    options: ['Carbon monoxide gas made from coke', 'Hydrogen from water', 'Limestone', 'Oxygen'],
+    options: ['Carbon monoxide made from coke', 'Hydrogen released from moist air', 'Limestone that decomposes into lime', 'Oxygen blown in through the tuyeres'],
     answer: 0,
     explanation:
       'Hot air burns coke at the bottom to form CO, which rises and reduces the descending iron oxide (Fe₂O₃ → Fe₃O₄ → FeO → Fe). Coke also provides heat and supports the burden.',
@@ -435,10 +435,10 @@ const ironSteel: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the role of limestone charged into a blast furnace?',
     options: [
-      'It is a flux that forms slag with silica and alumina gangue',
-      'It is the main fuel',
-      'It reduces the iron oxide',
-      'It adds carbon to the iron',
+      'It is a flux: it forms slag with the gangue',
+      'It is the main fuel that heats the furnace',
+      'It reduces the iron oxide to metallic iron',
+      'It adds carbon to the iron as it melts',
     ],
     answer: 0,
     explanation:
@@ -460,10 +460,10 @@ const ironSteel: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does a BOF turn pig iron into steel?',
     options: [
-      'Pure oxygen is blown in, oxidizing excess carbon, silicon, manganese and phosphorus',
-      'Coke is added to raise the carbon',
-      'The iron is electrolyzed',
-      'Scrap is dissolved in acid',
+      'Blown oxygen oxidizes excess C, Si, Mn and P',
+      'Coke is added to raise the carbon content',
+      'An electric current separates iron from carbon',
+      'Scrap is dissolved in acid and recast as steel',
     ],
     answer: 0,
     explanation:
@@ -474,7 +474,7 @@ const ironSteel: Question[] = [
     nodeId: 'iron-steelmaking',
     type: 'multiple_choice',
     prompt: 'What is the main raw material for EAF steelmaking?',
-    options: ['Steel scrap (often with DRI), melted by electric arcs', 'Iron ore and coke', 'Bauxite', 'Copper concentrate'],
+    options: ['Steel scrap, often with DRI', 'Iron ore and coke', 'Bauxite and cryolite', 'Pig iron from the blast furnace only'],
     answer: 0,
     explanation:
       'Electric arc furnaces recycle scrap. DRI, made by reducing iron ore pellets with gas, is added to dilute impurities from the scrap.',
@@ -494,10 +494,10 @@ const ironSteel: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is steel deoxidized ("killed") with aluminum or silicon before casting?',
     options: [
-      'To remove dissolved oxygen, which would otherwise form gas porosity (CO bubbles) and oxide inclusions during solidification',
-      'To add oxygen for strength',
-      'To raise the carbon content',
-      'To make the steel magnetic',
+      'To remove dissolved oxygen that would form gas pores and oxides',
+      'To add oxygen, which strengthens the steel as it solidifies',
+      'To raise the carbon content to the level the grade requires',
+      'To make the steel non-magnetic before it is rolled',
     ],
     answer: 0,
     explanation:
@@ -509,10 +509,10 @@ const ironSteel: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does continuous casting do?',
     options: [
-      'Solidifies liquid steel directly and continuously into slabs, blooms or billets',
-      'Melts scrap',
-      'Reduces iron ore',
-      'Rolls steel into foil',
+      'Solidifies liquid steel continuously into slabs or billets',
+      'Melts scrap continuously in an electric furnace',
+      'Reduces iron ore continuously in a shaft furnace',
+      'Rolls cast slabs continuously into thin foil',
     ],
     answer: 0,
     explanation:
@@ -524,10 +524,10 @@ const ironSteel: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are sulfur and phosphorus kept low in most steels?',
     options: [
-      'Sulfur causes hot shortness (cracking during hot working) and phosphorus causes cold shortness (brittleness)',
-      'They make steel too soft',
-      'They raise the melting point too much',
-      'They make steel non-magnetic',
+      'S causes hot shortness; P causes cold brittleness',
+      'They make steel too soft for structural use',
+      'They raise the melting point so the steel is hard to cast',
+      'They make steel non-magnetic, which limits its uses',
     ],
     answer: 0,
     explanation:
