@@ -48,10 +48,10 @@ const strengthening: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do solute atoms strengthen a metal?',
     options: [
-      'Their lattice strain fields interact with the strain fields of dislocations, pinning them',
-      'They make the metal amorphous',
-      'They increase the number of grain boundaries',
-      'They remove vacancies',
+      'Their strain fields interact with dislocations and pin them',
+      'They make the lattice amorphous, so slip planes disappear',
+      'They create new grain boundaries inside each grain',
+      'They fill vacancies, so dislocations have nowhere to move',
     ],
     answer: 0,
     explanation:
@@ -63,10 +63,10 @@ const strengthening: Question[] = [
     type: 'multiple_choice',
     prompt: 'What happens when a cold-worked metal is annealed above its recrystallization temperature?',
     options: [
-      'New strain-free grains form, so strength drops and ductility is restored',
-      'It becomes harder and more brittle',
-      'It melts and resolidifies',
-      'Its dislocation density increases further',
+      'New strain-free grains form: strength drops, ductility returns',
+      'It becomes harder and more brittle as dislocations multiply',
+      'Its dislocation density increases, raising its yield strength',
+      'It partly melts at grain boundaries and resolidifies as it cools',
     ],
     answer: 0,
     explanation:
@@ -155,10 +155,10 @@ const heatTreatment: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is quenched martensite tempered?',
     options: [
-      'As-quenched martensite is very hard but brittle; tempering precipitates fine carbides and relieves stresses, improving toughness',
-      'To make it harder than as-quenched',
-      'To turn it back into austenite',
-      'To add more carbon',
+      'To trade some hardness for toughness by forming fine carbides',
+      'To make it harder than the as-quenched martensite',
+      'To turn the martensite back into austenite',
+      'To add more carbon to the surface',
     ],
     answer: 0,
     explanation:
@@ -192,10 +192,10 @@ const heatTreatment: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does hardenability describe?',
     options: [
-      'How easily, and to what depth, a steel forms martensite on quenching',
-      'The maximum hardness a steel can reach',
-      'The hardness after annealing',
-      'The resistance to scratching',
+      'How easily, and how deep, a steel forms martensite when quenched',
+      'The highest hardness the steel can reach after any heat treatment',
+      'The hardness the steel has after a full anneal and slow cooling',
+      'How well the steel resists scratching once it has been hardened',
     ],
     answer: 0,
     explanation:
@@ -292,10 +292,10 @@ const nonferrous: Question[] = [
     type: 'multiple_choice',
     prompt: 'Aluminum is a reactive metal. Why does it still resist corrosion in air?',
     options: [
-      'A thin, adherent aluminum oxide film forms and protects the metal underneath',
-      'Aluminum is a noble metal',
-      'Aluminum does not react with oxygen',
-      'Aluminum is always painted',
+      'A thin, adherent oxide film forms and protects it',
+      'Aluminum is a noble metal, like gold and platinum',
+      'Aluminum does not react with oxygen at room temperature',
+      'Its surface absorbs moisture that blocks further attack',
     ],
     answer: 0,
     explanation:
@@ -405,10 +405,10 @@ const precipitation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is the alloy quenched after solution treatment?',
     options: [
-      'To keep the solute dissolved as a supersaturated solid solution, without coarse precipitates forming during cooling',
-      'To form martensite',
-      'To make large precipitates',
-      'To melt the alloy',
+      'To keep the solute in a supersaturated solid solution',
+      'To form martensite, as in quenched steel',
+      'To grow large precipitates quickly while cooling',
+      'To relieve the stresses left by solution treatment',
     ],
     answer: 0,
     explanation:
@@ -472,10 +472,10 @@ const precipitation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does overaging soften the alloy?',
     options: [
-      'Precipitates coarsen and spread farther apart, so dislocations can bow between them more easily',
-      'The precipitates dissolve completely',
-      'The alloy recrystallizes into martensite',
-      'Vacancies collect and soften the alloy',
+      'Precipitates coarsen and spread apart, so dislocations bow between them',
+      'The precipitates dissolve completely back into the solid solution',
+      'The alloy recrystallizes and forms martensite as it is held longer',
+      'Vacancies gather at the precipitates and make the matrix softer',
     ],
     answer: 0,
     explanation:
@@ -496,10 +496,10 @@ const precipitation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Some 2xxx aluminum rivets are stored in a freezer until they are used. Why?',
     options: [
-      'They age harden at room temperature (natural aging), so cold storage keeps them soft enough to install',
-      'Cold makes aluminum stronger permanently',
-      'Freezing prevents corrosion',
-      'Freezing removes the oxide layer',
+      'Cold storage stops natural aging, so they stay soft enough to install',
+      'Cold makes aluminum permanently stronger, so the rivets hold better',
+      'Freezing stops corrosion of the rivets while they are in storage',
+      'Freezing removes the oxide layer, so the rivets bond to the sheet',
     ],
     answer: 0,
     explanation:

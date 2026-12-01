@@ -113,10 +113,10 @@ const atomicBonding: Question[] = [
     type: 'multiple_choice',
     prompt: 'Polyethylene softens at a fairly low temperature even though its C–C bonds are strong covalent bonds. Why?',
     options: [
-      'Neighboring chains are held together only by weak secondary (van der Waals) bonds',
-      'Its C–C bonds are actually ionic',
-      'Polyethylene contains metallic bonds that melt easily',
-      'Covalent bonds become weak above room temperature',
+      'Weak van der Waals forces between chains let them slide apart',
+      'Heat breaks the strong C–C bonds inside each polyethylene chain',
+      'Its chains are joined by ionic bonds that weaken as it warms',
+      'The covalent bonds along each chain turn metallic when heated',
     ],
     answer: 0,
     explanation:
@@ -408,10 +408,10 @@ const microstructure: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do grain boundaries strengthen a metal at room temperature?',
     options: [
-      'They act as barriers to dislocation motion, because the slip planes change direction across the boundary',
-      'They contain no defects',
-      'They make the metal amorphous',
-      'They increase the elastic modulus',
+      'They block dislocations, since slip planes change direction across them',
+      'They let dislocations escape to the surface, reducing internal stress',
+      'They are free of defects, so the grains between them are stronger',
+      'They raise the elastic modulus, so the metal deforms less under load',
     ],
     answer: 0,
     explanation:
@@ -432,10 +432,10 @@ const microstructure: Question[] = [
     type: 'multiple_choice',
     prompt: 'What drives grain growth at high temperature?',
     options: [
-      'Reducing the total grain boundary area, and so the boundary energy',
-      'Increasing the number of vacancies',
-      'Raising the elastic modulus',
-      'Absorbing oxygen from the air',
+      'Lowering the total grain boundary area and its energy',
+      'Increasing the number of vacancies in the lattice',
+      'Relieving the elastic strain stored inside each grain',
+      'Absorbing dissolved oxygen at the grain boundaries',
     ],
     answer: 0,
     explanation:
@@ -494,10 +494,10 @@ const microstructure: Question[] = [
     type: 'multiple_choice',
     prompt: 'A slowly cooled steel shows a "two-phase microstructure". What does that mean?',
     options: [
-      'It contains regions of two different phases, such as ferrite and cementite',
-      'It has been heat treated twice',
-      'It contains exactly two grains',
-      'It is half crystalline and half liquid',
+      'It contains regions of two phases, such as ferrite and cementite',
+      'It was heat treated twice, giving two different grain sizes',
+      'It contains two kinds of grains of the same phase and composition',
+      'Part of it is crystalline and part of it is still amorphous glass',
     ],
     answer: 0,
     explanation:

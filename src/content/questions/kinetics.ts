@@ -58,10 +58,10 @@ const diffusion: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does carbon diffuse much faster in iron than iron atoms do (self-diffusion)?',
     options: [
-      'Carbon diffuses interstitially, so it does not need a neighboring vacancy to jump',
-      'Carbon atoms are heavier than iron atoms',
-      'Carbon forms ionic bonds with iron',
-      'Iron atoms cannot diffuse at all',
+      'Carbon moves between interstitial sites, so it needs no vacancy to jump',
+      'Carbon atoms are heavier, so they gain more momentum when they jump',
+      'Carbon dissolves on vacancy sites, which are far more common than iron',
+      'Iron atoms are locked in place by metallic bonds and cannot diffuse',
     ],
     answer: 0,
     explanation:
@@ -97,10 +97,10 @@ const diffusion: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does carburizing a low-carbon steel gear achieve?',
     options: [
-      'Carbon diffuses into the surface at high temperature, so after quenching the surface is hard and wear-resistant',
-      'It removes carbon from the surface to make it soft',
-      'It coats the gear with a polymer',
-      'It makes the whole gear brittle all the way through',
+      'Carbon diffuses into the surface, which becomes hard after quenching',
+      'Carbon diffuses out of the surface, leaving a soft, tough skin',
+      'Carbon spreads evenly through the whole gear, hardening it to the core',
+      'A thin carbon coating builds up on the surface without entering the steel',
     ],
     answer: 0,
     explanation:
@@ -177,10 +177,10 @@ const nucleation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is heterogeneous nucleation easier than homogeneous nucleation?',
     options: [
-      'An existing surface (mold wall, particle) replaces part of the new interface, lowering the energy barrier',
-      'It needs a higher undercooling',
-      'It happens only in pure metals',
-      'It increases the interface energy',
+      'A surface replaces part of the new interface, lowering the barrier',
+      'It needs more undercooling, which gives a larger driving force',
+      'It happens only in very pure metals, where nothing gets in the way',
+      'Foreign particles raise the interface energy, which speeds growth',
     ],
     answer: 0,
     explanation:
@@ -227,10 +227,10 @@ const nucleation: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does the overall rate of a diffusional solid-state transformation usually change as the temperature is lowered below the equilibrium transformation temperature?',
     options: [
-      'It first increases, then decreases: a maximum at intermediate temperature',
-      'It only increases',
-      'It only decreases',
-      'It stays constant',
+      'It rises, then falls: fastest at an intermediate temperature',
+      'It keeps rising, because the driving force grows with undercooling',
+      'It keeps falling, because atoms diffuse more slowly when colder',
+      'It stays about the same, because nucleation and growth balance out',
     ],
     answer: 0,
     explanation:
@@ -303,10 +303,10 @@ const ttt: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does martensite form?',
     options: [
-      'By a diffusionless shear transformation of austenite during rapid cooling',
-      'By slow diffusion of carbon out of austenite',
-      'By solidification of the liquid',
-      'By recrystallization of cold-worked ferrite',
+      'By a diffusionless shear of austenite during rapid cooling',
+      'By slow diffusion of carbon out of austenite into cementite',
+      'By austenite decomposing into ferrite and cementite layers',
+      'By recrystallization of cold-worked ferrite during heating',
     ],
     answer: 0,
     explanation:
@@ -337,10 +337,10 @@ const ttt: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does the transformation curve of a TTT diagram have a "nose" at intermediate temperature?',
     options: [
-      'Near 727 °C the driving force is small; at low temperature diffusion is slow; so transformation is fastest in between',
-      'Austenite melts at the nose temperature',
-      'Martensite forms at the nose',
-      'The nose is where carbon content is highest',
+      'Small driving force near 727 °C, slow diffusion when cold: fastest in between',
+      'Austenite melts at the nose temperature, so transformation is fastest there',
+      'Martensite starts forming at the nose, which speeds up the transformation',
+      'The nose marks the carbon content at which austenite is least stable',
     ],
     answer: 0,
     explanation:
@@ -363,10 +363,10 @@ const ttt: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the difference between a TTT diagram and a CCT diagram?',
     options: [
-      'TTT is for holding at a constant temperature; CCT is for continuous cooling at different rates',
-      'TTT is for cast iron; CCT is for steel',
-      'TTT shows composition; CCT shows temperature',
-      'There is no difference',
+      'TTT: holding at one temperature; CCT: continuous cooling',
+      'TTT is used for cast irons; CCT is used for carbon steels',
+      'TTT shows composition limits; CCT shows temperature limits',
+      'TTT applies to heating; CCT applies to cooling and quenching',
     ],
     answer: 0,
     explanation:

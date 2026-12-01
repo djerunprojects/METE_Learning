@@ -113,10 +113,10 @@ const stressStrain: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the difference between engineering stress and true stress?',
     options: [
-      'True stress uses the actual (instantaneous) cross-sectional area; engineering stress uses the original area',
-      'True stress includes temperature; engineering stress does not',
-      'Engineering stress is always higher than true stress in tension',
-      'There is no difference after yielding',
+      'True stress uses the actual area; engineering stress the original area',
+      'True stress includes thermal stress; engineering stress leaves it out',
+      'Engineering stress is always higher than true stress once necking starts',
+      'They differ only in compression; in tension the two are always equal',
     ],
     answer: 0,
     explanation:
@@ -131,10 +131,10 @@ const plasticity: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is the yield strength of many metals defined with the 0.2% offset method?',
     options: [
-      'Many metals have no sharp yield point, so a small permanent strain (0.002) is used to mark the start of yielding',
-      'Because 0.2% is the strain at fracture',
-      'Because the elastic modulus is 0.2% of the tensile strength',
-      'It is only used for ceramics',
+      'Many metals have no sharp yield point, so a 0.002 permanent strain marks it',
+      'Because 0.2% is the strain at which most metals start to fracture',
+      'Because elastic strain always ends at exactly 0.2% in every metal',
+      'Because the yield strength is defined as 0.2% of the tensile strength',
     ],
     answer: 0,
     explanation:
@@ -168,10 +168,10 @@ const plasticity: Question[] = [
     type: 'multiple_choice',
     prompt: 'What causes strain hardening?',
     options: [
-      'Dislocation density increases and dislocations block each other’s motion',
-      'Vacancies disappear',
-      'The elastic modulus increases',
-      'Grains melt and resolidify',
+      'More dislocations form and tangle, blocking each other’s motion',
+      'Vacancies disappear, so atoms can no longer move past each other',
+      'The elastic modulus rises as the metal is plastically deformed',
+      'Grain boundaries dissolve, making it harder for grains to slide',
     ],
     answer: 0,
     explanation:
@@ -206,10 +206,10 @@ const plasticity: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is ductility?',
     options: [
-      'The amount of plastic deformation a material can take before it fractures',
-      'The stress at which yielding starts',
-      'The energy absorbed elastically',
-      'The resistance to scratching',
+      'How much plastic deformation it takes before fracture',
+      'The stress at which plastic deformation first begins',
+      'The energy it stores elastically before it yields',
+      'How strongly it resists scratching and indentation',
     ],
     answer: 0,
     explanation:
@@ -232,10 +232,10 @@ const plasticity: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is resilience?',
     options: [
-      'The energy a material absorbs while deforming elastically (the area under the elastic part of the curve)',
-      'The total energy absorbed up to fracture',
-      'The maximum stress before necking',
-      'The ability to resist crack growth',
+      'Energy absorbed while deforming elastically',
+      'Total energy absorbed up to fracture',
+      'The maximum stress reached before necking',
+      'The ability to stop a growing crack',
     ],
     answer: 0,
     explanation:
@@ -290,10 +290,10 @@ const fracture: Question[] = [
     type: 'multiple_choice',
     prompt: 'What do the fracture surfaces of ductile metals typically show under the SEM?',
     options: [
-      'Dimples from microvoids that grew and joined, often in a cup-and-cone shape',
-      'Flat, shiny cleavage facets',
-      'Beach marks',
-      'A perfectly smooth glassy surface',
+      'Dimples from microvoids that grew and joined',
+      'Flat, shiny cleavage facets along crystal planes',
+      'Curved beach marks spreading from one origin',
+      'Smooth, glassy surfaces with river patterns',
     ],
     answer: 0,
     explanation:
@@ -305,10 +305,10 @@ const fracture: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does brittle fracture typically happen in crystalline metals?',
     options: [
-      'By cleavage: cracks run along specific crystal planes with very little plastic deformation',
-      'By extensive necking before failure',
-      'By slow void growth',
-      'By melting at the crack tip',
+      'By cleavage along crystal planes, with little plastic deformation',
+      'By extensive necking, after which the neck snaps suddenly',
+      'By slow growth and linking of voids around particles',
+      'By grain boundaries melting locally at the crack tip',
     ],
     answer: 0,
     explanation:
@@ -339,7 +339,7 @@ const fracture: Question[] = [
     nodeId: 'fracture-toughness',
     type: 'multiple_choice',
     prompt: 'Many BCC steels become brittle when cold. What is this behavior called?',
-    options: ['Ductile-to-brittle transition', 'Strain hardening', 'Creep', 'Recrystallization'],
+    options: ['Ductile-to-brittle transition', 'Low-temperature strain hardening', 'Temper embrittlement on cooling', 'Cold creep relaxation'],
     answer: 0,
     explanation:
       'Below the DBTT, BCC metals absorb little energy and fail by cleavage. The transition is measured with impact tests over a range of temperatures.',
@@ -388,10 +388,10 @@ const fatigueCreep: Question[] = [
     type: 'multiple_choice',
     prompt: 'Fatigue failure happens under:',
     options: [
-      'Repeated (cyclic) stresses, often well below the yield strength',
+      'Repeated stresses, often well below yield',
       'A single load above the tensile strength',
-      'Constant load at high temperature',
-      'Chemical attack without any load',
+      'A constant load held at high temperature',
+      'Chemical attack, with no load at all',
     ],
     answer: 0,
     explanation:
@@ -449,7 +449,7 @@ const fatigueCreep: Question[] = [
     nodeId: 'fatigue-creep',
     type: 'multiple_choice',
     prompt: 'Above roughly what temperature does creep become important for metals?',
-    options: ['About 0.4 of the absolute melting temperature (0.4 T_m)', 'Only at the melting point', 'Below room temperature', 'About 0.05 T_m'],
+    options: ['About 0.4 of the absolute melting temperature', 'Only very close to the melting point itself', 'About 0.1 of the absolute melting temperature', 'Above 1000 °C, whatever the metal'],
     answer: 0,
     explanation:
       'Above about 0.4 T_m (in kelvin), diffusion is fast enough for dislocation climb and grain boundary sliding. Lead creeps at room temperature for this reason, while steel needs several hundred °C.',
@@ -497,10 +497,10 @@ const fatigueCreep: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are the hottest jet engine turbine blades made as single crystals?',
     options: [
-      'With no grain boundaries, there is no grain boundary sliding or cavitation, so creep resistance is much better',
-      'Single crystals are cheaper to make',
-      'Single crystals have no dislocations at all',
-      'Single crystals melt at a much lower temperature',
+      'No grain boundaries, so no boundary sliding or cavitation in creep',
+      'Single crystals have no dislocations, so they cannot deform at all',
+      'Single crystals conduct heat better, so the blades run much cooler',
+      'Single crystals are cheaper to cast than blades with many grains',
     ],
     answer: 0,
     explanation:

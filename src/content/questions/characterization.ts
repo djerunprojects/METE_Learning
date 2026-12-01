@@ -138,10 +138,10 @@ const xrd: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do crystals diffract X-rays at particular angles?',
     options: [
-      'The spacing between atomic planes is similar to the X-ray wavelength, so reflected waves add up only at certain angles',
-      'X-rays bounce off the crystal surface like a mirror at every angle',
-      'X-rays are absorbed only by grain boundaries',
-      'Amorphous materials diffract more strongly than crystals',
+      'Plane spacings match the X-ray wavelength, so waves add only at certain angles',
+      'X-rays bounce off the surface like a mirror, at any angle of incidence',
+      'X-rays are absorbed by grain boundaries, leaving bright lines elsewhere',
+      'Each element emits X-rays at its own angle when the beam excites it',
     ],
     answer: 0,
     explanation:
@@ -198,10 +198,10 @@ const xrd: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is XRD most commonly used for in materials engineering?',
     options: [
-      'Identifying the crystalline phases present, by comparing peak positions and intensities with reference patterns',
-      'Measuring hardness',
-      'Imaging the grain structure directly',
-      'Measuring electrical resistivity',
+      'Identifying crystalline phases from their peak positions and intensities',
+      'Measuring hardness from how much the peaks broaden under load',
+      'Imaging the grain structure directly, like a microscope does',
+      'Measuring electrical resistivity from the intensity of the peaks',
     ],
     answer: 0,
     explanation:
@@ -233,10 +233,10 @@ const xrd: Question[] = [
     type: 'multiple_choice',
     prompt: 'How can XRD measure residual stress in a part?',
     options: [
-      'Elastic strain changes the plane spacing d, which shifts the peak positions',
-      'Stress changes the X-ray wavelength',
-      'Stressed regions do not diffract at all',
-      'Stress changes the color of the sample',
+      'Elastic strain changes the plane spacing d, shifting the peaks',
+      'Stress changes the X-ray wavelength as it passes through the part',
+      'Stressed regions stop diffracting, so their peaks disappear',
+      'Stress changes the intensity of each peak but not its position',
     ],
     answer: 0,
     explanation:
@@ -275,10 +275,10 @@ const testing: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does a Charpy impact test measure?',
     options: [
-      'The energy absorbed when a pendulum breaks a notched specimen',
-      'The depth of an indentation',
-      'The number of cycles to failure',
-      'The elastic modulus',
+      'Energy absorbed when a pendulum breaks a notched bar',
+      'The depth of an indentation made by a falling weight',
+      'The number of impacts a specimen survives before cracking',
+      'The elastic modulus from how far the pendulum rebounds',
     ],
     answer: 0,
     explanation:
@@ -310,10 +310,10 @@ const testing: Question[] = [
     type: 'multiple_choice',
     prompt: 'How are fatigue test results usually presented?',
     options: [
-      'As an S–N curve: stress amplitude against number of cycles to failure (log scale)',
-      'As a stress–strain curve',
-      'As a phase diagram',
-      'As a TTT diagram',
+      'As an S–N curve: stress amplitude against cycles to failure',
+      'As a stress–strain curve recorded during the last load cycle',
+      'As a curve of crack length against temperature during cycling',
+      'As a table of hardness values measured after each million cycles',
     ],
     answer: 0,
     explanation:
@@ -325,10 +325,10 @@ const testing: Question[] = [
     type: 'multiple_choice',
     prompt: 'How is a typical creep test run?',
     options: [
-      'A constant load is held at high temperature, and strain is recorded over time',
-      'The specimen is struck with a pendulum',
-      'The load is cycled rapidly at room temperature',
-      'A diamond is pressed into the surface',
+      'A constant load at high temperature, recording strain over time',
+      'A notched bar struck by a pendulum at several temperatures',
+      'A load cycled quickly at room temperature until fracture',
+      'A specimen pulled at a steadily rising load until it breaks',
     ],
     answer: 0,
     explanation:

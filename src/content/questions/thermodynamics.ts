@@ -80,10 +80,10 @@ const gibbs: Question[] = [
     type: 'multiple_choice',
     prompt: 'At room temperature and pressure, diamond has a higher Gibbs energy than graphite. Why do diamonds last for ages?',
     options: [
-      'The transformation has a very high energy barrier, so it is kinetically extremely slow',
-      'Diamond is actually the stable form of carbon',
-      'Graphite has a higher Gibbs energy than diamond',
-      'ΔG for the change is positive',
+      'The change has a huge energy barrier, so it is extremely slow',
+      'Diamond is in fact the stable form of carbon at room conditions',
+      'ΔG for diamond turning into graphite is positive at room temperature',
+      'Its strong covalent bonds make diamond\'s Gibbs energy the lowest possible',
     ],
     answer: 0,
     explanation:
@@ -225,10 +225,10 @@ const phaseDiagrams: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does an alloy of exactly the eutectic composition melt at a single temperature, unlike most other compositions?',
     options: [
-      'At the eutectic point, liquid turns directly into two solids with no two-phase solid + liquid range',
-      'Eutectic alloys are pure elements',
-      'Eutectic alloys do not form any solid phases',
-      'The liquidus and solidus are far apart at that composition',
+      'Liquid turns directly into two solids, with no solid + liquid range',
+      'Eutectic alloys behave like pure elements because they form one phase',
+      'At the eutectic, the liquidus and solidus are as far apart as possible',
+      'Eutectic alloys solidify as a glass, so they never form crystals',
     ],
     answer: 0,
     explanation:
@@ -354,10 +354,10 @@ const feC: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is proeutectoid ferrite?',
     options: [
-      'Ferrite that forms from austenite above 727 °C, before the eutectoid reaction, in hypoeutectoid steels',
-      'The ferrite plates inside pearlite',
-      'Ferrite that forms from the liquid',
-      'Ferrite that forms in hypereutectoid steels',
+      'Ferrite that forms from austenite before the eutectoid reaction in hypoeutectoid steel',
+      'The ferrite layers that sit between cementite plates inside pearlite',
+      'Ferrite that forms first in hypereutectoid steels, before cementite',
+      'Ferrite that crystallizes directly from the liquid during solidification',
     ],
     answer: 0,
     explanation:
