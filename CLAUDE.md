@@ -30,7 +30,7 @@ The app uses the **Editorial Grid** theme with a Swiss-style sans-serif font. An
 METE Learning: a personal web app for learning metallurgical & materials engineering
 through a skill tree with XP, player levels and two ranks per node (Learned, Mastered).
 
-- Stack: React + TypeScript + Vite. Progress is stored in the browser (export/import planned).
+- Stack: React + TypeScript + Vite. Progress is stored in the browser (backup/restore in Settings) and can sync across devices with Google sign-in.
 - Content lives in `src/content/`:
   - `tree.ts`: branches and skill nodes with unlock rules (root → core → discipline → application).
   - `questions/*.ts`: questions per node, registered in `src/content/questions/index.ts`.
@@ -79,6 +79,14 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   built file; version = hash of the build). `ui/pwa.ts` registers it (production only), keeps the install prompt and
   flags waiting updates; `ui/UpdateToast.tsx` offers "Reload"; Settings has "Install the app" (button, or iPhone steps).
   Screen tests block service workers except `e2e/offline.e2e.ts`.
+- Sync across devices (optional Google sign-in, Firebase): `game/sync.ts` (pure 3-way `mergeProgress(local, cloud,
+  base)`: counters add both sides' gains since the base, ranks/last-played keep the max, lists keep additions and
+  removals; tested), `sync/engine.ts` (`createSyncEngine`: sign-in state, debounced upload after changes, sync on
+  start/online/foreground, Firestore transaction per round, `replace` after restore/reset; meta under
+  `mete-learning-sync`), `sync/firebase.ts` (lazy: Google popup sign-in, `firebase/firestore/lite`, doc `users/{uid}`),
+  `sync/config.ts` (web config; `null` = sync hidden), `firestore.rules`, setup steps in `docs/firebase-setup.md`.
+  Settings shows "Sync across devices" only when available. Screen tests use a fake cloud
+  (`localStorage['mete-learning-test-sync'] = '1'`, `sync/testBackend.ts`).
 - `settings.ts` (theme and text size, saved separately under `mete-learning-settings`), `achievements.ts` (badges
   worked out from progress; `progress.stats` holds the counters and `progress.badgesSeen` the announced ones),
   `search.ts` (global search ranking), `phase.ts` (Cu–Ni, Pb–Sn and full Fe–Fe3C diagrams, tie line and lever rule),

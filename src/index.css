@@ -5842,3 +5842,22 @@ sup {
   font-size: 0.9375rem;
   color: var(--muted);
 }
+
+/* ---- Sync across devices (Settings). ---- */
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sync-status.is-synced svg {
+  color: var(--good);
+}
+
+.sync-status.is-error,
+.sync-error {
+  color: var(--bad);
+}

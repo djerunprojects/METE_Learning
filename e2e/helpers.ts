@@ -23,6 +23,8 @@ export async function closeToast(page: Page) {
 
 /** Answers whatever question is on screen (any type) and submits it. */
 async function answerOne(page: Page) {
+  // Wait until the question's answer controls are on screen (diagrams render a moment later).
+  await page.locator('.region-label[role="radio"], .matching, .ordering, .choice').first().waitFor()
   const regions = page.locator('.region-label[role="radio"]')
   if (await regions.count()) {
     await regions.first().click()
@@ -57,6 +59,8 @@ export async function playQuiz(page: Page) {
     }
     if (await cont.isVisible()) {
       await cont.click()
+      // Wait for the next question to replace the feedback before answering it.
+      await expect(page.locator('.feedback-next')).toBeHidden()
       continue
     }
     await answerOne(page)

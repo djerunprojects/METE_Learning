@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CORRUPT_KEY, DAILY_GOALS, hasUnreadableSave } from '../game/progress'
 import { downloadRawBackup } from '../ui/errors'
@@ -6,6 +6,7 @@ import type { DailyGoal, Progress } from '../game/progress'
 import type { Settings, TextSize, ThemeSetting } from '../game/settings'
 import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
+import { sync, useSyncState } from '../sync'
 
 export const APP_VERSION = '1.7'
 
@@ -16,6 +17,7 @@ const WHATS_NEW: { version: string; items: string[] }[] = [
     items: [
       'Course paths: every METU METE course linked to its skills, with exam practice and My courses on Home.',
       'Install the app on your phone or computer; it works offline.',
+      'Sync across devices with Google sign-in (when switched on).',
       '11 new skills, 2,870 questions, five lesson cards per skill, 20 case studies and 100 fun facts.',
     ],
   },
@@ -83,6 +85,121 @@ function Row({ title, help, children }: { title: string; help?: string; children
       </div>
       <div className="settings-row-control">{children}</div>
     </div>
+  )
+}
+
+/** "5 minutes ago" for the sync status line. */
+function ago(ms: number, now: number): string {
+  const min = Math.round((now - ms) / 60_000)
+  if (min < 1) return 'just now'
+  if (min < 60) return `${min} minute${min === 1 ? '' : 's'} ago`
+  const h = Math.round(min / 60)
+  if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`
+  return new Date(ms).toLocaleDateString()
+}
+
+/** Sign in with Google to keep progress in step on several devices. Hidden until sync is set up. */
+function SyncSection() {
+  const s = useSyncState(sync)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 30_000)
+    return () => window.clearInterval(t)
+  }, [])
+  if (!s.available) return null
+  const signedIn = s.user !== null && s.status !== 'signed-out'
+
+  const status =
+    s.status === 'signing-in'
+      ? 'Signing in…'
+      : s.status === 'syncing'
+        ? 'Syncing…'
+        : s.status === 'offline'
+          ? 'Offline. Your changes will sync when you are back online.'
+          : s.status === 'error'
+            ? s.error
+            : s.status === 'synced' && s.lastSynced
+              ? `Synced ${ago(s.lastSynced, now)}.`
+              : null
+
+  return (
+    <section className="settings-section" aria-labelledby="set-sync">
+      <h2 className="section-title" id="set-sync">
+        Sync across devices
+      </h2>
+      {signedIn ? (
+        <>
+          <Row title={s.user?.name ?? 'Signed in'} help={s.user?.email ? `Signed in with Google as ${s.user.email}.` : 'Signed in with Google.'}>
+            <span className={`sync-status is-${s.status}`} role="status">
+              <Icon name={s.status === 'offline' || s.status === 'error' ? 'cloud-off' : s.status === 'synced' ? 'check' : 'cloud'} size={18} />
+              {status}
+            </span>
+          </Row>
+          {confirmDelete ? (
+            <div className="settings-buttons" role="group" aria-label="Confirm deleting cloud data">
+              <button
+                type="button"
+                className="danger"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true)
+                  try {
+                    await sync.deleteCloud()
+                    setConfirmDelete(false)
+                  } finally {
+                    setBusy(false)
+                  }
+                }}
+              >
+                <Icon name="trash" size={18} /> Yes, delete my cloud copy
+              </button>
+              <button type="button" className="secondary" onClick={() => setConfirmDelete(false)}>
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <div className="settings-buttons">
+              <button type="button" className="secondary" disabled={s.status === 'syncing'} onClick={() => void sync.syncNow()}>
+                <Icon name="redo" size={18} /> Sync now
+              </button>
+              <button type="button" className="secondary" onClick={() => void sync.signOut()}>
+                <Icon name="log-out" size={18} /> Sign out
+              </button>
+              <button type="button" className="secondary" onClick={() => setConfirmDelete(true)}>
+                <Icon name="trash" size={18} /> Delete my cloud data
+              </button>
+            </div>
+          )}
+          <p className="settings-note">
+            Signing out or deleting the cloud copy keeps your progress on this device. Restoring a backup or resetting
+            progress also replaces the cloud copy.
+          </p>
+        </>
+      ) : (
+        <>
+          <Row
+            title="Sign in with Google"
+            help="Keep your skills, XP, bookmarks and courses in step on your phone, tablet and computer. Progress from each device is merged, never overwritten."
+          >
+            <button type="button" className="primary" disabled={s.status === 'signing-in'} onClick={() => void sync.signIn()}>
+              <Icon name="cloud" size={18} /> {s.status === 'signing-in' ? 'Signing in…' : 'Sign in with Google'}
+            </button>
+          </Row>
+          {s.error && (
+            <p className="settings-note sync-error" role="alert">
+              {s.error}
+            </p>
+          )}
+        </>
+      )}
+      <p className="settings-note">
+        Privacy: sign-in is optional. When you sign in, Firebase keeps your basic Google account details (name, email
+        and profile picture link) and your learning progress is stored in this app’s Firebase database. The site’s
+        owner can access both. Nothing else is stored.
+      </p>
+    </section>
   )
 }
 
@@ -241,6 +358,8 @@ export function SettingsScreen({
           />
         </Row>
       </section>
+
+      <SyncSection />
 
       <InstallSection />
 

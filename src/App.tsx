@@ -46,6 +46,7 @@ import { CrashTest, ErrorBoundary, Loading, NotFound } from './ui/ErrorBoundary'
 import { PlayerBar } from './ui/PlayerBar'
 import type { Tab } from './ui/PlayerBar'
 import { WithBank } from './ui/WithBank'
+import { sync } from './sync'
 
 // The Library is loaded on first open, to keep the main bundle small.
 const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
@@ -172,7 +173,28 @@ function App() {
     if (fresh.length) setToast(fresh)
     setProgress(next)
     setSaveFailed(!saveProgress(next))
+    sync.changed(next)
   }
+
+  // Sync across devices: restore an earlier sign-in and keep the account copy in step.
+  const updateRef = useRef(updateProgress)
+  useEffect(() => {
+    updateRef.current = updateProgress
+  })
+  useEffect(() => {
+    void sync.start({ getLocal: () => progressRef.current, apply: (p) => updateRef.current(p) })
+    const onOnline = () => void sync.syncNow()
+    const onVisible = () => {
+      const { lastSynced, user } = sync.getState()
+      if (document.visibilityState === 'visible' && user && (!lastSynced || Date.now() - lastSynced > 30_000)) void sync.syncNow()
+    }
+    window.addEventListener('online', onOnline)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [])
 
   // ---------------------------------------------------------------------------
   // Navigation: every screen has an address; Back and Forward move between them.
@@ -515,13 +537,20 @@ function App() {
             onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
             onImport={(json) => {
               try {
-                updateProgress(parseProgress(json))
+                const restored = parseProgress(json)
+                updateProgress(restored)
+                // A restore replaces the account copy too (a merge would bring the old progress back).
+                void sync.replace(restored)
                 return null
               } catch (e) {
                 return e instanceof SyntaxError ? 'That file is not valid JSON.' : (e as Error).message
               }
             }}
-            onReset={() => updateProgress(emptyProgress())}
+            onReset={() => {
+              const empty = emptyProgress()
+              updateProgress(empty)
+              void sync.replace(empty)
+            }}
           />
         )
       case 'library':
