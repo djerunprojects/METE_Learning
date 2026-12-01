@@ -8,10 +8,18 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '1.8'
+export const APP_VERSION = '1.9'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '1.9',
+    items: [
+      'Sync across devices with Google sign-in.',
+      'Keyboard shortcuts in quizzes, page titles in the browser tab, bigger tap targets and a tidier Home on phones.',
+      'Fairer multiple-choice questions: the right answer is no longer given away by its length.',
+    ],
+  },
   {
     version: '1.8',
     items: [

@@ -48,6 +48,7 @@ import { PlayerBar } from './ui/PlayerBar'
 import type { Tab } from './ui/PlayerBar'
 import { WithBank } from './ui/WithBank'
 import { sync } from './sync'
+import { focusPageHeading, routeTitle, setPageTitle } from './ui/pageTitle'
 
 // The Library is loaded on first open, to keep the main bundle small.
 const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
@@ -209,6 +210,18 @@ function App() {
   // Navigation: every screen has an address; Back and Forward move between them.
   // ---------------------------------------------------------------------------
 
+  // Tab title for every screen; after navigating, focus moves to the new page's heading (not on first load).
+  const firstRoute = useRef(true)
+  useEffect(() => {
+    const t = routeTitle(route)
+    if (t !== undefined) setPageTitle(t)
+    if (firstRoute.current) {
+      firstRoute.current = false
+      return
+    }
+    focusPageHeading()
+  }, [route])
+
   const routeRef = useRef(route)
   const resultsRef = useRef(results)
   const scrolls = useRef(new Map<string, number>())
@@ -340,6 +353,9 @@ function App() {
 
   const overlay = (
     <>
+      <button type="button" className="skip-link" onClick={() => focusPageHeading()}>
+        Skip to content
+      </button>
       <BadgeToast badges={toast} onClose={closeToast} />
       {searchOpen && (
         <ErrorBoundary onHome={() => setSearchOpen(false)}>

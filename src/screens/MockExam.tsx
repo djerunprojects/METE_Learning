@@ -9,6 +9,7 @@ import type { AnswerRecord, MockResult } from '../game/progress'
 import { XP_PER_CORRECT } from '../game/scoring'
 import { Formula } from '../ui/Formula'
 import { Icon } from '../ui/Icon'
+import { useQuizKeys } from '../ui/quizKeys'
 import { QuestionView } from '../ui/QuestionView'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
@@ -164,6 +165,14 @@ function ExamRun({
     setConfirming(false)
     top.current?.scrollIntoView({ block: 'start' })
   }
+  useQuizKeys(() => top.current?.querySelector<HTMLElement>('.mock-question:not([hidden])') ?? null, {
+    enter: () => {
+      if (index + 1 < questions.length) go(index + 1)
+      else setConfirming(true)
+      return true
+    },
+    keys: { f: () => setFlags((cur) => cur.map((f, j) => (j === index ? !f : f))) },
+  })
 
   return (
     <div className="lesson mock-run" ref={top}>
@@ -234,6 +243,9 @@ function ExamRun({
           ))}
         </nav>
         <p className="mock-legend home-muted">Filled squares are answered; a bookmark marks a flagged question.</p>
+        <p className="key-hint" aria-hidden="true">
+          Keys: <kbd>1</kbd>–<kbd>4</kbd> to choose · <kbd>Enter</kbd> for the next question · <kbd>F</kbd> to flag
+        </p>
 
         {confirming ? (
           <div className="mock-confirm" role="alert">
@@ -292,6 +304,9 @@ function MockResults({
 
   return (
     <main className="tree courses mock">
+      <button type="button" className="link-button back-link" onClick={onCourse}>
+        <Icon name="chevron-left" size={18} /> {course.code}
+      </button>
       <p className="lesson-branch">{course.code} · Mock exam results</p>
       <h1>
         {score}% · {correct} of {questions.length} correct

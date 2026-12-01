@@ -5,6 +5,7 @@ import { entryById } from '../content/library'
 import { chapterMaterials } from '../content/library/links'
 import { RichText } from '../ui/RichText'
 import { Icon } from '../ui/Icon'
+import { usePageTitle } from '../ui/pageTitle'
 
 /** A sortable property: label, unit and how to read it from a material. */
 interface SortKey {
@@ -183,6 +184,7 @@ export function MaterialDetail({
   onOpenChapter: (chapterId: string) => void
 }) {
   const m = materials.find((x) => x.id === id)
+  usePageTitle(m?.name)
   if (!m) return null
   const readMore = (chaptersFor.get(m.id) ?? []).flatMap((c) => entryById.get(c) ?? [])
   const rows: [string, string][] = [

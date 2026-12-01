@@ -221,11 +221,15 @@ export function HomeScreen({
                   </span>
                   {next && nextTitle ? (
                     <button type="button" className="primary" onClick={() => onStart(next.nodeId)}>
-                      <Icon name="play" size={18} /> {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextTitle} />
+                      <Icon name="play" size={18} />
+                      <span>
+                        {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextTitle} />
+                      </span>
                     </button>
                   ) : (
                     <button type="button" className="secondary" onClick={() => onCourse(c.id)}>
-                      <Icon name="star" size={18} /> All mastered: open course
+                      <Icon name="star" size={18} />
+                      <span>All mastered: open course</span>
                     </button>
                   )}
                 </li>
@@ -309,29 +313,29 @@ export function HomeScreen({
           Go to
         </h2>
         <div className="home-links">
-          <button type="button" className="secondary" onClick={() => onTab('tree')}>
-            <Icon name="tree" size={18} /> Skill tree
+          <button type="button" className="link-button home-link" onClick={() => onTab('tree')}>
+            <Icon name="tree" size={16} /> Skill tree
           </button>
-          <button type="button" className="secondary" onClick={onCourses}>
-            <Icon name="layers" size={18} /> Course paths
+          <button type="button" className="link-button home-link" onClick={onCourses}>
+            <Icon name="layers" size={16} /> Course paths
           </button>
-          <button type="button" className="secondary" onClick={() => onTab('skills')}>
-            <Icon name="award" size={18} /> My skills
+          <button type="button" className="link-button home-link" onClick={() => onTab('skills')}>
+            <Icon name="award" size={16} /> My skills
           </button>
-          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'topics' })}>
-            <Icon name="book" size={18} /> Library
+          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'topics' })}>
+            <Icon name="book" size={16} /> Library
           </button>
-          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'materials' })}>
-            <Icon name="target" size={18} /> Encyclopedia
+          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'materials' })}>
+            <Icon name="target" size={16} /> Encyclopedia
           </button>
-          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'tools' })}>
-            <Icon name="tool" size={18} /> Tools
+          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'tools' })}>
+            <Icon name="tool" size={16} /> Tools
           </button>
-          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'cases' })}>
-            <Icon name="help" size={18} /> Case studies
+          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'cases' })}>
+            <Icon name="help" size={16} /> Case studies
           </button>
-          <button type="button" className="secondary" onClick={() => onLibrary({ kind: 'glossary' })}>
-            <Icon name="bookmark" size={18} /> Glossary
+          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'glossary' })}>
+            <Icon name="bookmark" size={16} /> Glossary
           </button>
         </div>
       </section>

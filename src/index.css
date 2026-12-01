@@ -2388,8 +2388,10 @@ button {
   text-align: left;
 }
 
-.related-chip:hover {
-  border-color: var(--primary);
+@media (hover: hover) {
+  .related-chip:hover {
+    border-color: var(--primary);
+  }
 }
 
 .related-chip.is-chapter {
@@ -2415,8 +2417,10 @@ button {
   text-decoration: none;
 }
 
-.letter-bar a:hover {
-  background: var(--primary-soft);
+@media (hover: hover) {
+  .letter-bar a:hover {
+    background: var(--primary-soft);
+  }
 }
 
 .glossary-letter {
@@ -2584,9 +2588,11 @@ button {
   overflow-wrap: anywhere;
 }
 
-a.paper-title:hover {
-  color: var(--primary);
-  text-decoration: underline;
+@media (hover: hover) {
+  a.paper-title:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
 }
 
 .paper-meta {
@@ -3757,7 +3763,7 @@ h3,
   flex-direction: column;
 }
 
-#root > :not(.badge-toast, .search-overlay, .update-toast) {
+#root > :not(.badge-toast, .search-overlay, .update-toast, .skip-link) {
   width: 100%;
   flex-shrink: 0;
 }
@@ -5596,10 +5602,13 @@ sup {
   background: var(--good-soft);
 }
 
-.course-page h1 {
+/* Page title shared by course, cheat sheet and mock exam pages (same look as the other page titles). */
+.course-page h1,
+.sheet h1,
+.mock h1 {
   font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
   line-height: 1.15;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--rule);
   overflow-wrap: anywhere;
@@ -5984,15 +5993,6 @@ sup {
   gap: 8px;
 }
 
-.sheet h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
-  line-height: 1.15;
-  margin: 0 0 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--rule);
-  overflow-wrap: anywhere;
-}
-
 .sheet > .lesson-branch {
   margin: 0 0 6px;
 }
@@ -6147,15 +6147,6 @@ sup {
 }
 
 /* ---- Mock exam: setup, exam navigation and results. ---- */
-
-.mock h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
-  line-height: 1.15;
-  margin: 0 0 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--rule);
-  overflow-wrap: anywhere;
-}
 
 .mock > .lesson-branch {
   margin: 8px 0 6px;
@@ -6322,4 +6313,160 @@ sup {
   gap: 6px;
   margin: 8px 0 0;
   font-weight: 600;
+}
+
+/* ==========================================================================
+   Polish: touch targets of at least 44px everywhere.
+   ========================================================================== */
+
+.related-chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.letter-bar a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+a.paper-title {
+  display: inline-block;
+  padding: 9px 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Buttons whose label wraps keep their icon on the first line. */
+.home-course .primary,
+.home-course .secondary,
+.course-page .home-actions .primary {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.home-course .primary svg,
+.home-course .secondary svg,
+.course-page .home-actions .primary svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+/* ---- Keyboard hints (computers only) and skip link. ---- */
+
+.key-hint {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .key-hint {
+    display: block;
+  }
+}
+
+.key-hint kbd {
+  font: inherit;
+  font-weight: 700;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Headings focused after navigation (for screen readers) don't need a focus ring. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* ---- Home: compact progress on phones; "Go to" as a light row of links. ---- */
+
+@media (max-width: 600px) {
+  .home-stats {
+    gap: 8px;
+  }
+  .home-stat {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .home-stat-value {
+    font-size: 1.3rem;
+  }
+  .home-stat-value small {
+    font-size: 0.8125rem;
+  }
+}
+
+.home-links {
+  gap: 0 18px;
+}
+
+.home-links .home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 0;
+}
+
+/* ---- Motion: short fades between pages and questions, a small pop on answers. Off for reduced motion. ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  #root > main,
+  #root main.lesson-body,
+  #root .lesson > main {
+    animation: page-in 160ms ease-out both;
+  }
+  .choice.is-correct,
+  .choice.is-wrong {
+    animation: answer-pop 240ms ease-out;
+  }
+  .feedback {
+    animation: page-in 180ms ease-out both;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes answer-pop {
+  50% {
+    transform: scale(1.015);
+  }
 }

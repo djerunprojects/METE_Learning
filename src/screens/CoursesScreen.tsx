@@ -198,7 +198,10 @@ export function CoursePage({ course, a }: { course: Course; a: CourseActions }) 
           <div className="home-actions">
             {nextNode && next && (
               <button type="button" className="primary" onClick={() => a.onStart(nextNode.id)}>
-                <Icon name="play" size={18} /> {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextNode.title} />
+                <Icon name="play" size={18} />
+                <span>
+                  {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextNode.title} />
+                </span>
               </button>
             )}
             <button type="button" className="secondary" onClick={() => a.onExam(course.id)}>

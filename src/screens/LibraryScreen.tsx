@@ -19,6 +19,7 @@ import { PaperCard, PapersPage } from './PapersPage'
 import { papers } from '../content/library/papers'
 import { MaterialDetail, MaterialsList } from './MaterialsView'
 import { Icon } from '../ui/Icon'
+import { usePageTitle } from '../ui/pageTitle'
 import { NotFound } from '../ui/ErrorBoundary'
 import type { ToolId } from '../game/progress'
 import { ToolsPage } from './tools/ToolsPage'
@@ -291,6 +292,7 @@ function Chapter({
   onView: (v: LibraryView) => void
   onRead: (nodeId: string) => void
 }) {
+  usePageTitle(entry.title)
   const topic = topicById.get(entry.topicId)!
   const index = topic.entries.findIndex((e) => e.id === entry.id)
   const prev = topic.entries[index - 1]

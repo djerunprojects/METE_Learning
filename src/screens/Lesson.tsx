@@ -7,6 +7,7 @@ import { QuestionView } from '../ui/QuestionView'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 import { Icon } from '../ui/Icon'
+import { useQuizKeys } from '../ui/quizKeys'
 
 export function Lesson({
   label,
@@ -25,6 +26,8 @@ export function Lesson({
   const [response, setResponse] = useState<Response | null>(null)
   const [checked, setChecked] = useState(false)
   const [results, setResults] = useState<boolean[]>([])
+  const body = useRef<HTMLElement>(null)
+  useQuizKeys(() => body.current)
 
   const q = questions[index]
   const isCorrect = checked && response !== null && grade(q, response)
@@ -76,7 +79,7 @@ export function Lesson({
         </span>
       </header>
 
-      <main className="lesson-body" key={q.id}>
+      <main className="lesson-body" key={q.id} ref={body}>
         <p className="lesson-node">{label}</p>
         <h1 className="prompt">
           <RichText text={q.prompt} />
@@ -91,6 +94,12 @@ export function Lesson({
               {q.type === 'ordering' ? 'Check order' : 'Submit'}
             </button>
           </div>
+        )}
+
+        {!checked && (
+          <p className="key-hint" aria-hidden="true">
+            Keys: <kbd>1</kbd>–<kbd>4</kbd> to choose · <kbd>Enter</kbd> to check or continue
+          </p>
         )}
 
         {checked && (

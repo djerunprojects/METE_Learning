@@ -114,6 +114,11 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   `#/tools/phase/fe-c`, `#/practice/<skill>`, …); `parseHash`/`toHash` round-trip (tested). Back/Forward work;
   leaving a quiz with Back asks first; unknown addresses and ids show "Page not found". Add a route there for any
   new screen.
+- Navigation polish: `ui/pageTitle.ts` gives every route a tab title (`routeTitle`; Library chapters, materials and
+  cases set theirs with `usePageTitle`) and moves focus to the page's h1 after navigating; a "Skip to content" button
+  appears on Tab. Quizzes and mock exams take keyboard shortcuts (`ui/quizKeys.ts`: 1–9 pick by visible position,
+  Enter checks/continues, F flags in mock exams; hint shown only on fine-pointer devices). Pages and questions fade
+  in (160ms) and answers pop slightly, only when the user allows motion.
 - Errors: `src/ui/ErrorBoundary.tsx` wraps each page (keyed by route) and the whole app; failed downloads show a
   "Couldn't load" page with retry. Unreadable saved progress is kept under `mete-learning-progress-unreadable` and
   offered in Settings. `localStorage['mete-learning-test-crash'] = '1'` makes pages throw (for tests).

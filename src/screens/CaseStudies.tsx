@@ -8,6 +8,7 @@ import { LessonText } from '../ui/LessonText'
 import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 import { Icon } from '../ui/Icon'
+import { usePageTitle } from '../ui/pageTitle'
 
 /** List of all case studies, with a ✓ on finished ones. */
 export function CaseList({ done, onOpen }: { done: string[]; onOpen: (id: string) => void }) {
@@ -66,6 +67,7 @@ export function CasePlayer({
   onBack: () => void
   onOpenChapter: (id: string) => void
 }) {
+  usePageTitle(study.title)
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
   const [orders] = useState(() => study.steps.map((s) => shuffle(s.options.map((_, i) => i))))
   const [results, setResults] = useState<boolean[]>([])
