@@ -47,10 +47,10 @@ const lightweight: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are 7xxx aluminum alloys often used in an overaged (T7) temper in aircraft?',
     options: [
-      'Overaging gives up a little strength but greatly improves resistance to stress corrosion cracking',
-      'Overaging makes them stronger than peak aging',
-      'T7 tempers are cheaper to weld',
-      'Overaging makes them lighter',
+      'It trades a little strength for much better stress corrosion resistance',
+      'Overaging makes them stronger than the peak-aged temper',
+      'T7 tempers are easier and cheaper to weld in the factory',
+      'Overaging dissolves the zinc, which makes the alloy lighter',
     ],
     answer: 0,
     explanation:
@@ -62,10 +62,10 @@ const lightweight: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are titanium alloys often used next to carbon fiber composites in aircraft structures?',
     options: [
-      'Titanium does not form a damaging galvanic couple with carbon, and its thermal expansion is closer to CFRP than aluminum’s',
-      'Titanium is lighter than aluminum',
-      'Titanium is cheaper than aluminum',
-      'Titanium conducts electricity better than carbon',
+      'No galvanic problem with carbon, and closer thermal expansion',
+      'Titanium is lighter than aluminum for the same part',
+      'Titanium costs less than aluminum when machined',
+      'Titanium conducts electricity better, which protects against lightning',
     ],
     answer: 0,
     explanation:
@@ -107,10 +107,10 @@ const lightweight: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is magnesium used only sparingly in modern airliners?',
     options: [
-      'Concerns about corrosion and flammability have limited it, despite its low density',
-      'It is too dense',
-      'It is too stiff',
-      'It cannot be cast',
+      'Corrosion and flammability concerns',
+      'It is denser than aluminum',
+      'It is too stiff for wing skins',
+      'It cannot be cast into complex parts',
     ],
     answer: 0,
     explanation:
@@ -141,10 +141,10 @@ const superalloys: Question[] = [
     type: 'multiple_choice',
     prompt: 'What are the two main phases in a nickel-based superalloy?',
     options: [
-      'An FCC γ matrix and coherent γ′ (Ni₃(Al,Ti)) precipitates',
-      'Ferrite and cementite',
-      'Austenite and martensite',
-      'α and β titanium',
+      'FCC γ matrix with coherent γ′ precipitates',
+      'Ferrite and cementite in fine layers',
+      'Austenite and martensite after quenching',
+      'α and β phases, as in titanium alloys',
     ],
     answer: 0,
     explanation:
@@ -156,10 +156,10 @@ const superalloys: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is nickel a good base for alloys that work close to their melting point?',
     options: [
-      'It stays FCC up to its melting point, with no phase changes, and tolerates lots of alloying',
-      'It is the lightest metal',
-      'It has no oxide film',
-      'It is BCC at high temperature',
+      'It stays FCC to its melting point and takes lots of alloying',
+      'It is the lightest structural metal, so blades spin more easily',
+      'It forms no oxide film, so nothing can flake off when hot',
+      'It turns BCC at high temperature, which slows creep',
     ],
     answer: 0,
     explanation:
@@ -180,10 +180,10 @@ const superalloys: Question[] = [
     type: 'multiple_choice',
     prompt: 'How did turbine blade microstructures evolve to improve creep life?',
     options: [
-      'Equiaxed grains → directionally solidified columnar grains → single crystals',
-      'Single crystals → equiaxed grains → powder',
-      'Cast iron → steel → aluminum',
-      'They have not changed',
+      'Equiaxed → columnar (directionally solidified) → single crystal',
+      'Single crystal → equiaxed → powder metallurgy',
+      'Cast iron → steel → aluminum alloys',
+      'Fine grains → coarser grains → nanocrystalline grains',
     ],
     answer: 0,
     explanation:
@@ -195,10 +195,10 @@ const superalloys: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are refractory elements such as rhenium, tungsten and molybdenum added to modern single-crystal superalloys?',
     options: [
-      'They strengthen the γ matrix and slow diffusion, improving creep resistance',
-      'They lower the cost',
-      'They reduce the density',
-      'They make the alloy magnetic',
+      'They strengthen the matrix and slow diffusion',
+      'They make the alloy much cheaper to produce',
+      'They lower the density of the blades',
+      'They raise the γ′ fraction to nearly 100%, removing the matrix',
     ],
     answer: 0,
     explanation:
@@ -222,10 +222,10 @@ const superalloys: Question[] = [
     type: 'multiple_choice',
     prompt: 'How can turbine blades operate in gas hotter than the melting point of the alloy?',
     options: [
-      'Internal cooling passages, film cooling holes and thermal barrier coatings keep the metal cooler than the gas',
-      'The alloys have no melting point',
-      'The gas cools down before it reaches the blades',
-      'The blades are replaced every flight',
+      'Cooling passages, film cooling and coatings keep the metal cooler',
+      'Superalloys have no melting point, so they only soften',
+      'The gas cools down before it reaches the turbine blades',
+      'The blades are replaced after every flight before they melt',
     ],
     answer: 0,
     explanation:
@@ -282,10 +282,10 @@ const tbc: Question[] = [
     type: 'multiple_choice',
     prompt: 'What are the layers of a typical TBC system on a turbine blade, from the outside in?',
     options: [
-      'Ceramic topcoat (YSZ) → thin thermally grown alumina (TGO) → metallic bond coat → superalloy',
-      'Superalloy → ceramic → paint',
-      'Polymer → steel → copper',
-      'Only a single layer of aluminum',
+      'YSZ topcoat → thin alumina layer → bond coat → superalloy',
+      'Superalloy → ceramic topcoat → paint',
+      'Bond coat → superalloy → ceramic → alumina layer',
+      'A single thick layer of aluminum over the blade',
     ],
     answer: 0,
     explanation:
@@ -297,10 +297,10 @@ const tbc: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is YSZ the standard TBC topcoat?',
     options: [
-      'Very low thermal conductivity, relatively high thermal expansion for a ceramic, and stability at high temperature',
-      'It is a metal',
+      'Very low conductivity, fairly high expansion and stability when hot',
+      'It is a metal, so it bonds well to the superalloy',
       'It has the highest thermal conductivity of any ceramic',
-      'It is transparent to heat',
+      'It is transparent to heat, so blades stay at gas temperature',
     ],
     answer: 0,
     explanation:
@@ -324,10 +324,10 @@ const tbc: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main job of the metallic bond coat?',
     options: [
-      'To form a slow-growing, protective alumina scale and help the ceramic adhere',
-      'To insulate against heat',
-      'To carry the mechanical load',
-      'To color the blade',
+      'To grow a protective alumina scale and hold the ceramic on',
+      'To insulate the blade against most of the heat',
+      'To carry the centrifugal load on the blade',
+      'To give the blade a dark color that radiates heat',
     ],
     answer: 0,
     explanation:
@@ -350,10 +350,10 @@ const tbc: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do electron-beam vapor-deposited TBCs have a columnar structure?',
     options: [
-      'Separated columns can open and close as the metal expands, making the coating strain tolerant',
-      'Columns make the coating conduct more heat',
-      'Columns are needed to make it transparent',
-      'Columns prevent any oxidation',
+      'The columns can open and close as the metal expands',
+      'Columns conduct more heat, which keeps the coating cool',
+      'Columns are needed to make the coating transparent',
+      'Columns seal the surface so no oxygen reaches the bond coat',
     ],
     answer: 0,
     explanation:
@@ -385,10 +385,10 @@ const tbc: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the purpose of EBCs on SiC/SiC ceramic matrix composites?',
     options: [
-      'To protect the SiC from water vapor in combustion gas, which would otherwise volatilize its protective silica',
+      'To stop water vapor from removing the protective silica',
       'To make the CMC electrically conductive',
-      'To increase the weight',
-      'To provide lubrication',
+      'To add weight that damps blade vibration',
+      'To lubricate the blade tips against the casing',
     ],
     answer: 0,
     explanation:
@@ -429,10 +429,10 @@ const aeroComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is "barely visible impact damage" in composite structures?',
     options: [
-      'Internal delaminations from an impact (e.g. a dropped tool) that leave little or no visible mark on the surface',
-      'A large dent that is easy to see',
-      'Paint scratches only',
-      'Corrosion spots',
+      'Internal delaminations that leave little or no surface mark',
+      'A large dent that is easy to spot on walk-around inspections',
+      'Scratches in the paint that do not reach the composite',
+      'Small corrosion spots around fasteners in the skin',
     ],
     answer: 0,
     explanation:
@@ -455,10 +455,10 @@ const aeroComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do CFRP aircraft skins need lightning strike protection, such as embedded copper mesh?',
     options: [
-      'CFRP conducts electricity much worse than aluminum, so a strike can overheat and damage it',
-      'Carbon attracts lightning more than metal',
-      'Copper makes the skin stiffer',
-      'It is only decorative',
+      'CFRP conducts far worse than aluminum, so a strike can overheat it',
+      'Carbon attracts lightning more strongly than metal does',
+      'The copper mesh makes the skin stiffer and stronger',
+      'It is decorative and helps inspectors see the skin layers',
     ],
     answer: 0,
     explanation:
@@ -479,10 +479,10 @@ const aeroComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do composite fuselages suffer much less from fatigue and corrosion than aluminum ones?',
     options: [
-      'Carbon fibers resist fatigue well and do not corrode like aluminum',
-      'Composites are never loaded',
-      'Composites are heavier',
-      'Composites are made of steel',
+      'Carbon fibers resist fatigue well and do not corrode',
+      'Composite fuselages are never loaded by cabin pressure',
+      'Composites are heavier, so their stresses are lower',
+      'The fuselage is lined with stainless steel inside',
     ],
     answer: 0,
     explanation:
@@ -515,10 +515,10 @@ const aeroComposites: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are holes and fasteners a weak point in composite structures?',
     options: [
-      'Drilling cuts fibers and creates stress concentrations, and the material cannot yield locally to redistribute stress like metal',
-      'Composites cannot be drilled',
-      'Fasteners make composites heavier only',
-      'Holes improve strength',
+      'Drilling cuts fibers and the material cannot yield to relieve stress',
+      'Composites cannot be drilled at all, so holes are molded in',
+      'Fasteners only add weight; they have no effect on strength',
+      'Holes improve strength by stopping cracks that reach them',
     ],
     answer: 0,
     explanation:
@@ -549,10 +549,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does an ablative heat shield, such as PICA, protect a spacecraft?',
     options: [
-      'The material chars and decomposes, and the gases and removed material carry heat away',
+      'It chars and erodes, carrying heat away',
       'It reflects all heat like a mirror',
-      'It conducts heat quickly into the cabin',
-      'It is cooled by water',
+      'It conducts heat quickly into the cabin structure',
+      'Water stored inside it boils and cools the surface',
     ],
     answer: 0,
     explanation:
@@ -564,10 +564,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why were the Space Shuttle’s silica tiles such good insulators?',
     options: [
-      'They were highly porous (about 90% empty space) silica with very low thermal conductivity',
-      'They were made of solid copper',
-      'They were dense metal plates',
-      'They were filled with water',
+      'Highly porous silica with very low conductivity',
+      'Solid copper plates that spread the heat',
+      'Dense metal plates that stored the heat',
+      'Hollow tiles filled with water that boiled away',
     ],
     answer: 0,
     explanation:
@@ -579,10 +579,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'Where was RCC used on the Space Shuttle?',
     options: [
-      'On the nose cap and wing leading edges, the hottest areas (above about 1260 °C)',
-      'On the cabin windows',
-      'Inside the engines',
-      'As cabin insulation',
+      'Nose cap and wing leading edges',
+      'The cabin windows',
+      'Inside the main engines',
+      'Cabin insulation behind the walls',
     ],
     answer: 0,
     explanation:
@@ -614,10 +614,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why did Shuttle tiles have a black, high-emissivity surface coating?',
     options: [
-      'To radiate as much heat as possible back away from the vehicle',
-      'To absorb more sunlight',
-      'For decoration only',
-      'To conduct heat into the structure',
+      'To radiate as much heat as possible',
+      'To absorb more sunlight in orbit',
+      'For appearance only, matching the nose',
+      'To conduct heat into the aluminum structure',
     ],
     answer: 0,
     explanation:
@@ -629,10 +629,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main trade-off between ablative and reusable heat shields?',
     options: [
-      'Ablators handle very high heating but are consumed; reusable systems survive many flights but tolerate lower peak heating or need careful maintenance',
-      'Ablators are always reusable',
-      'Reusable systems are always cheaper per kilogram',
-      'There is no trade-off',
+      'Ablators take more heat but are used up; reusable shields last but take less',
+      'Ablators can always be reused after a quick repaint',
+      'Reusable systems are always cheaper per kilogram than ablators',
+      'There is no trade-off; reusable systems are better in every way',
     ],
     answer: 0,
     explanation:
@@ -655,10 +655,10 @@ const tps: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do carbon–carbon composites need an oxidation-protection coating?',
     options: [
-      'Carbon burns in oxygen at high temperature, so it must be sealed off',
-      'Carbon melts at 500 °C',
-      'Coatings make it lighter',
-      'Carbon is attacked by vacuum',
+      'Carbon burns in oxygen at high temperature',
+      'Carbon melts at about 500 °C',
+      'The coating makes the parts lighter',
+      'Carbon is attacked by the vacuum of space',
     ],
     answer: 0,
     explanation:
