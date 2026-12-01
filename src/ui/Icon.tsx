@@ -109,6 +109,15 @@ const PATHS: Record<string, ReactNode> = {
     </>
   ),
   play: <path d="m7 4 13 8-13 8z" />,
+  thermometer: <path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0zM12 9v8" />,
+  bar: (
+    <>
+      <rect x="9" y="2" width="6" height="14" rx="1" />
+      <path d="M12 19v.01M9 21v.01M15 21v.01M9 6h6" />
+    </>
+  ),
+  peaks: <path d="M3 20h18M5 20l2-12 2 12M11 20l1-6 1 6M15 20l2-16 2 16" />,
+  crack: <path d="M4 3h16v18H4zM12 3l-2 5 3 3-3 4 2 3-1 3" />,
   cloud: <path d="M17.5 19H7a5 5 0 1 1 1.2-9.86A6 6 0 0 1 19.7 10.6 4.25 4.25 0 0 1 17.5 19z" />,
   'cloud-off': <path d="M3 3l18 18M8.5 8.6A5 5 0 0 0 7 19h10.5M20.2 17.3A4.25 4.25 0 0 0 19.7 10.6 6 6 0 0 0 11 6.3" />,
   'log-out': <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,

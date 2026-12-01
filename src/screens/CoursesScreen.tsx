@@ -25,6 +25,8 @@ export interface CourseActions {
   onStart: (nodeId: string) => void
   onRead: (nodeId: string) => void
   onExam: (courseId: string) => void
+  onSheet: (courseId: string) => void
+  onMock: (courseId: string) => void
   onLibrary: (view: LibraryView) => void
 }
 
@@ -156,6 +158,16 @@ export function CourseList(a: CourseActions) {
   )
 }
 
+function MockHistory({ list }: { list: { correct: number; total: number }[] }) {
+  if (!list.length) return null
+  const p = (r: { correct: number; total: number }) => Math.round((100 * r.correct) / r.total)
+  return (
+    <p className="course-mocks">
+      <Icon name="award" size={18} /> Mock exams: best {Math.max(...list.map(p))}% · last {p(list[list.length - 1])}% · {list.length} taken
+    </p>
+  )
+}
+
 const STATUS_LABEL = { locked: 'Locked in the tree', available: 'Ready', learned: 'Learned', mastered: 'Mastered' } as const
 
 /** One course: its skills in study order, exam practice and related reading. */
@@ -192,12 +204,19 @@ export function CoursePage({ course, a }: { course: Course; a: CourseActions }) 
             <button type="button" className="secondary" onClick={() => a.onExam(course.id)}>
               <Icon name="clipboard" size={18} /> Exam practice
             </button>
+            <button type="button" className="secondary" onClick={() => a.onMock(course.id)}>
+              <Icon name="award" size={18} /> Mock exam
+            </button>
+            <button type="button" className="secondary" onClick={() => a.onSheet(course.id)}>
+              <Icon name="book" size={18} /> Cheat sheet
+            </button>
             <MyCourseButton id={course.id} progress={a.progress} onToggle={a.onToggle} />
           </div>
           <p className="home-muted course-hint">
-            Exam practice mixes 15 questions from all the skills below, with more from your weaker ones. It earns XP but does not
-            change ranks.
+            Exam practice: 15 questions with instant feedback, more from your weaker skills. Mock exam: 20 to 40 questions under exam
+            conditions, scored at the end. Both earn XP without changing ranks.
           </p>
+          <MockHistory list={a.progress.mocks[course.id] ?? []} />
 
           <section className="course-section" aria-labelledby="course-skills">
             <h2 className="section-title" id="course-skills">

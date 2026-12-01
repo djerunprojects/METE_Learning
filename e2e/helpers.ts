@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 export const PROGRESS_KEY = 'mete-learning-progress'
 
@@ -22,16 +22,16 @@ export async function closeToast(page: Page) {
 }
 
 /** Answers whatever question is on screen (any type) and submits it. */
-async function answerOne(page: Page) {
+export async function answerOne(page: Page, scope: Page | Locator = page) {
   // Wait until the question's answer controls are on screen (diagrams render a moment later).
-  await page.locator('.region-label[role="radio"], .matching, .ordering, .choice').first().waitFor()
-  const regions = page.locator('.region-label[role="radio"]')
+  await scope.locator('.region-label[role="radio"], .matching, .ordering, .choice').first().waitFor()
+  const regions = scope.locator('.region-label[role="radio"]')
   if (await regions.count()) {
     await regions.first().click()
     return
   }
-  if (await page.locator('.matching').count()) {
-    const cols = page.locator('.matching-col')
+  if (await scope.locator('.matching').count()) {
+    const cols = scope.locator('.matching-col')
     const n = await cols.nth(0).locator('button').count()
     for (let i = 0; i < n; i++) {
       await cols.nth(0).locator('button').nth(i).click()
@@ -39,12 +39,12 @@ async function answerOne(page: Page) {
     }
     return
   }
-  if (await page.locator('.ordering').count()) {
-    const pool = page.locator('.order-pool .choice:not(.is-used)')
+  if (await scope.locator('.ordering').count()) {
+    const pool = scope.locator('.order-pool .choice:not(.is-used)')
     while (await pool.count()) await pool.first().click()
     return
   }
-  await page.locator('.choice').first().click()
+  await scope.locator('.choice').first().click()
 }
 
 /** Plays a whole practice or review session and returns on the results screen. */

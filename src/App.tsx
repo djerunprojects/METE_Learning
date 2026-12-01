@@ -9,6 +9,7 @@ import { levelInfo } from './game/levels'
 import {
   applyCase,
   applyExam,
+  applyMock,
   applyLesson,
   applyReview,
   currentStreak,
@@ -52,6 +53,8 @@ import { sync } from './sync'
 const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
 // Course paths: loaded on first open (they show case studies from the Library).
 const CoursesScreen = lazy(() => import('./screens/CoursesScreen'))
+const CheatSheet = lazy(() => import('./screens/CheatSheet'))
+const MockExam = lazy(() => import('./screens/MockExam'))
 // Search loads its index (all content) the first time it opens.
 const SearchPanel = lazy(() => import('./screens/SearchPanel'))
 
@@ -70,6 +73,12 @@ const hasLesson = new Set(LESSON_NODES)
 const playable = new Set(PLAYABLE_NODES)
 const nodeById = new Map(nodes.map((n) => [n.id, n]))
 const LEAVE_QUIZ = 'Leave this lesson? Your answers so far won’t count.'
+
+/** True while a mock exam is in progress: only then does leaving it with Back ask first. */
+const mockRunning = { current: false }
+const setMockRunning = (running: boolean) => {
+  mockRunning.current = running
+}
 
 /** The route from the address bar; a results page can't be restored after a reload, so it opens Home. */
 function initialRoute(): Route {
@@ -236,7 +245,8 @@ function App() {
     const onPop = () => {
       const current = routeRef.current
       let next = parseHash(window.location.hash)
-      if (isQuiz(current) && toHash(next) !== toHash(current) && !window.confirm(LEAVE_QUIZ)) {
+      const asks = isQuiz(current) || (current.page === 'mock' && mockRunning.current)
+      if (asks && toHash(next) !== toHash(current) && !window.confirm(LEAVE_QUIZ)) {
         // Stay: put the lesson's address back.
         window.history.pushState(null, '', toHash(current))
         return
@@ -279,6 +289,9 @@ function App() {
   const openCourses = () => navigate({ page: 'courses' })
   const openCourse = (id: string) => navigate({ page: 'course', id })
   const exam = (courseId: string) => navigate({ page: 'exam', courseId })
+  const sheet = (courseId: string) => navigate({ page: 'sheet', courseId })
+  const mock = (courseId: string) => navigate({ page: 'mock', courseId })
+
   const toggleMyCourse = (id: string) => updateProgress(toggleCourse(progress, id))
   const review = () => navigate({ page: 'review' })
   const read = (nodeId: string) => navigate({ page: 'learn', nodeId, practice: false })
@@ -449,6 +462,32 @@ function App() {
       )
     }
 
+    if (route.page === 'mock') {
+      const course = courseById.get(route.courseId)
+      if (!course) return notFound(toHash(route).slice(1))
+      return (
+        <WithBank onHome={toHome}>
+          {(bank) => (
+            <Suspense fallback={<Loading label="Preparing the mock exam…" />}>
+              <MockExam
+                course={course}
+                questions={bank.questions}
+                history={progress.mocks[course.id] ?? []}
+                onRunning={setMockRunning}
+                onSubmit={(records) => {
+                  const correct = records.filter((r) => r.correct).length
+                  updateProgress(applyMock(progress, course.id, records, correct * XP_PER_CORRECT))
+                }}
+                onCourse={() => openCourse(course.id)}
+                onStart={start}
+                onRead={read}
+              />
+            </Suspense>
+          )}
+        </WithBank>
+      )
+    }
+
     if (route.page === 'results' && results) {
       const node = results.nodeId ? (nodeById.get(results.nodeId) ?? null) : null
       const examCourse = results.examCourseId ? courseById.get(results.examCourseId) : undefined
@@ -522,6 +561,8 @@ function App() {
               onStart={start}
               onRead={read}
               onExam={exam}
+              onSheet={sheet}
+              onMock={mock}
               onLibrary={openLibrary}
             />
           </Suspense>
@@ -575,6 +616,19 @@ function App() {
             />
           </Suspense>
         )
+      case 'sheet': {
+        const course = courseById.get(route.courseId)
+        if (!course) return notFound(toHash(route).slice(1))
+        return (
+          <WithBank onHome={toHome}>
+            {(bank) => (
+              <Suspense fallback={<Loading label="Making the cheat sheet…" />}>
+                <CheatSheet course={course} lessons={bank.lessons} onBack={() => openCourse(course.id)} />
+              </Suspense>
+            )}
+          </WithBank>
+        )
+      }
       case 'notfound':
         return notFound(route.path)
       default:

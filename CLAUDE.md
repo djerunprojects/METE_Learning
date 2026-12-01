@@ -74,6 +74,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   course page can be studied even when locked in the tree. Exam practice (`#/exam/<id>`, `buildExam`) mixes 15
   questions from the course's skills, weighted toward weak ones; it is scored like a review (`applyExam`: XP, no rank
   changes). "My courses" is `progress.courses` (`toggleCourse`) and shows on Home. Courses are also in global search.
+  Cheat sheet (`#/courses/<id>/sheet`, lazy `screens/CheatSheet.tsx`): key points, formulas (printed statically) and
+  key terms of the course's skills, with a print stylesheet (`@media print` forces light tokens, hides the chrome).
+  Mock exam (`#/mock/<id>`, lazy `screens/MockExam.tsx`, full screen): 20/30/40 questions spread evenly over the
+  skills (`buildMock`), no timer and no feedback until submit, all questions stay mounted (hidden) so answers survive
+  navigation, flags, then score, per-skill breakdown and answer review. `applyMock` records it like exam practice plus
+  `progress.mocks[courseId]` (last 10; parsed, merged in sync). Back asks first only while the exam runs.
 - Installable app (PWA): `public/manifest.webmanifest`, icons in `public/icons/` (BCC unit-cell mark), and an offline
   service worker generated at build time from `pwa/sw.template.js` by the plugin in `vite.config.ts` (precaches every
   built file; version = hash of the build). `ui/pwa.ts` registers it (production only), keeps the install prompt and
@@ -100,7 +106,9 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Tools (Tools tab, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection
   chart (Ashby-style), Phase diagram explorer, TTT/CCT explorer, Stress–strain explorer (`stressStrain.ts`), Unit cells
   and Miller indices (`crystal.ts`), Diffusion and carburizing (`diffusion.ts`, Fick's second law with erf), Composite
-  designer (`composite.ts`, rule of mixtures). Tool ids are `TOOL_IDS` in `progress.ts` (the Full toolkit badge needs all). Charts measure their width (`useWidth`) so SVG text
+  designer (`composite.ts`, rule of mixtures), Ellingham diagram (`ellingham.ts`, lines from ΔHf° and S° at 298 K),
+  Jominy hardenability (`jominy.ts`, teaching curves), XRD pattern simulator (`xrd.ts`, cubic extinction rules and
+  Bragg's law) and fatigue crack growth (`fatigue.ts`, Paris law). Tool ids are `TOOL_IDS` in `progress.ts` (the Full toolkit badge needs all). Charts measure their width (`useWidth`) so SVG text
   stays at real size (at least 12px).
 - Routing (`src/game/route.ts`): every screen has a hash address (`#/home`, `#/library/chapter/<id>`,
   `#/tools/phase/fe-c`, `#/practice/<skill>`, …); `parseHash`/`toHash` round-trip (tested). Back/Forward work;

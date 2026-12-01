@@ -124,4 +124,13 @@ describe('mergeProgress', () => {
     expect(m.ranks).toEqual({})
     expect(m.courses).toEqual([])
   })
+
+  it('combines mock exam histories from both devices', () => {
+    const r = (h: number, c: number) => ({ date: `2026-12-01T${String(h).padStart(2, '0')}:00:00.000Z`, correct: c, total: 20 })
+    const local = { ...base, mocks: { mete303: [r(9, 10), r(11, 15)] } }
+    const cloud = { ...base, mocks: { mete303: [r(9, 10), r(10, 12)], mete201: [r(8, 19)] } }
+    const m = mergeProgress(local, cloud, base)
+    expect(m.mocks.mete303.map((x) => x.correct)).toEqual([10, 12, 15])
+    expect(m.mocks.mete201.length).toBe(1)
+  })
 })

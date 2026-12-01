@@ -3,8 +3,8 @@ import { nodes, PLAYABLE_NODES } from '../content'
 import { questions } from '../content/bank'
 import { courseById, courses } from '../content/courses'
 import { findCapsTokens, glossary } from '../content/glossary'
-import { buildExam, courseProgress, EXAM_LENGTH, examWeight, nextCourseSkill } from './courses'
-import { emptyProgress, parseProgress, toggleCourse } from './progress'
+import { buildExam, buildMock, courseProgress, EXAM_LENGTH, examWeight, nextCourseSkill } from './courses'
+import { applyMock, emptyProgress, MOCK_HISTORY, parseProgress, toggleCourse } from './progress'
 import { parseHash, toHash } from './route'
 
 /** Deterministic random numbers for repeatable tests. */
@@ -126,5 +126,45 @@ describe('my courses', () => {
     expect(parseProgress(json).courses).toEqual(['mete303', 'mete201'])
     const { courses: _omit, ...old } = emptyProgress()
     expect(parseProgress(JSON.stringify(old)).courses).toEqual([])
+  })
+})
+
+describe('mock exam', () => {
+  it('spreads questions evenly over the course skills', () => {
+    const c = courseById.get('mete303')!
+    const exam = buildMock(questions, c, 30, seeded(3))
+    expect(exam.length).toBe(30)
+    expect(new Set(exam.map((q) => q.id)).size).toBe(30)
+    const counts = c.skills.map((id) => exam.filter((q) => q.nodeId === id).length)
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1)
+  })
+
+  it('can build the largest mock exam for every course', () => {
+    for (const course of courses) expect(buildMock(questions, course, 40, seeded(5)).length, course.id).toBe(40)
+  })
+
+  it('records the score history, keeping the latest ten per course', () => {
+    let p = emptyProgress()
+    const rec = (ok: boolean) => ({ questionId: 'com-001', nodeId: 'classes-of-materials', correct: ok })
+    for (let i = 0; i < 12; i++) p = applyMock(p, 'mete303', [rec(true), rec(i % 2 === 0)], 10, new Date(2026, 11, 1, 10, i))
+    expect(p.mocks.mete303.length).toBe(MOCK_HISTORY)
+    expect(p.mocks.mete303.at(-1)).toMatchObject({ correct: 1, total: 2 })
+    expect(p.ranks).toEqual({})
+    expect(p.xp).toBe(120)
+  })
+
+  it('keeps valid mock results on import and drops bad ones', () => {
+    const json = JSON.stringify({
+      ...emptyProgress(),
+      mocks: {
+        mete303: [
+          { date: '2026-12-01T10:00:00.000Z', correct: 18, total: 20 },
+          { date: 'nope', correct: 1, total: 2 },
+          { date: '2026-12-01T11:00:00.000Z', correct: 5, total: 4 },
+        ],
+        mete999: [{ date: '2026-12-01T10:00:00.000Z', correct: 1, total: 2 }],
+      },
+    })
+    expect(parseProgress(json).mocks).toEqual({ mete303: [{ date: '2026-12-01T10:00:00.000Z', correct: 18, total: 20 }] })
   })
 })

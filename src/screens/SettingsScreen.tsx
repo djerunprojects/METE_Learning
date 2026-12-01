@@ -8,10 +8,17 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '1.7'
+export const APP_VERSION = '1.8'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '1.8',
+    items: [
+      'Mock exams and printable cheat sheets for every course path.',
+      'New tools: Ellingham diagram, Jominy hardenability, XRD pattern simulator, fatigue crack growth.',
+    ],
+  },
   {
     version: '1.7',
     items: [

@@ -15,7 +15,9 @@ describe('routes', () => {
     '#/practice/diffusion',
     '#/courses',
     '#/courses/mete303',
+    '#/courses/mete303/sheet',
     '#/exam/mete303',
+    '#/mock/mete303',
     '#/library',
     '#/library/topic/structure',
     '#/library/chapter/fe-c-diagram',
@@ -37,6 +39,10 @@ describe('routes', () => {
     '#/tools/unit-cell',
     '#/tools/diffusion',
     '#/tools/composite',
+    '#/tools/ellingham',
+    '#/tools/jominy',
+    '#/tools/xrd',
+    '#/tools/fatigue-crack',
   ]
 
   it('round-trips every route', () => {
@@ -74,6 +80,7 @@ describe('routes', () => {
     expect(tabOf(parseHash('#/courses/mete303'))).toBe('tree')
     expect(tabOf(parseHash('#/exam/mete303'))).toBeNull()
     expect(parseHash('#/courses/a/b').page).toBe('notfound')
+    expect(tabOf(parseHash('#/courses/mete303/sheet'))).toBe('tree')
     expect(isQuiz(parseHash('#/review'))).toBe(true)
     expect(isQuiz(parseHash('#/learn/diffusion'))).toBe(false)
   })

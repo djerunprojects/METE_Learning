@@ -5861,3 +5861,465 @@ sup {
 .sync-error {
   color: var(--bad);
 }
+
+/* ---- Tools: Ellingham, Jominy, XRD, fatigue crack growth. ---- */
+
+.ell-line {
+  stroke: var(--muted);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.ell-label.curve-1 {
+  fill: var(--primary);
+}
+
+.ell-label.curve-2 {
+  fill: var(--c-ceramic);
+}
+
+.ell-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ell-table th,
+.ell-table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ell-table th:not(:first-child),
+.ell-table td:not(:first-child) {
+  text-align: right;
+}
+
+.ell-table tr.is-picked td {
+  font-weight: 700;
+  background: var(--primary-soft);
+}
+
+.xrd-peak {
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+
+.inspection-mark {
+  stroke: var(--c-ceramic);
+  stroke-width: 2;
+}
+
+.chart-note {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.tool-fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px 10px;
+  margin: 0;
+  min-width: 0;
+}
+
+.tool-fieldset legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.tool-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2px 12px;
+}
+
+.tool-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tool-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  flex: none;
+}
+
+.ss-fact-group {
+  display: contents;
+}
+
+.explorer-sliders .tool-fieldset {
+  grid-column: 1 / -1;
+}
+
+.explorer-sliders .tool-label {
+  align-content: start;
+}
+
+/* ---- Course cheat sheet (screen and print). ---- */
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sheet-actions .primary {
+  flex: none;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.sheet > .lesson-branch {
+  margin: 0 0 6px;
+}
+
+.sheet-intro {
+  color: var(--muted);
+  max-width: 72ch;
+  margin: 0 0 20px;
+}
+
+.sheet-body {
+  columns: 1;
+  column-gap: 40px;
+}
+
+@media (min-width: 1000px) {
+  .sheet-body {
+    columns: 2;
+  }
+}
+
+.sheet-section {
+  break-inside: avoid-column;
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sheet-section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--border);
+}
+
+.sheet-points {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+
+.sheet-points li {
+  margin: 3px 0;
+}
+
+.sheet-formula {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.sheet-formula p {
+  margin: 0;
+}
+
+.sheet-formula-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sheet-formula-expr {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 2px 0 !important;
+}
+
+.sheet-symbols {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.sheet-terms {
+  margin: 10px 0 0;
+}
+
+.sheet-terms div {
+  margin: 4px 0;
+}
+
+.sheet-terms dt {
+  display: inline;
+  font-weight: 700;
+}
+
+.sheet-terms dt::after {
+  content: ': ';
+}
+
+.sheet-terms dd {
+  display: inline;
+  margin: 0;
+}
+
+@media print {
+  /* Paper is always light, whatever the screen theme (!important beats the theme selectors). */
+  :root {
+    color-scheme: light !important;
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f3f3f3 !important;
+    --text: #000000 !important;
+    --muted: #333333 !important;
+    --border: #bbbbbb !important;
+    --rule: #000000 !important;
+    --primary: #000000 !important;
+  }
+  body {
+    background: #ffffff;
+    font-size: 10pt;
+  }
+  .player-bar,
+  .tabs,
+  .site-footer,
+  .no-print,
+  .badge-toast,
+  .update-toast {
+    display: none !important;
+  }
+  .sheet {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .sheet-body {
+    columns: 2;
+    column-gap: 24px;
+  }
+  .sheet-section {
+    padding: 0;
+    border: 0;
+    margin-bottom: 14px;
+    break-inside: auto;
+  }
+  .sheet-section h2 {
+    break-after: avoid;
+  }
+  .sheet-formula,
+  .sheet-points li,
+  .sheet-terms div {
+    break-inside: avoid;
+  }
+  .sheet h1 {
+    font-size: 18pt;
+  }
+  .abbr,
+  abbr {
+    text-decoration: none;
+    border: 0;
+  }
+}
+
+/* ---- Mock exam: setup, exam navigation and results. ---- */
+
+.mock h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.mock > .lesson-branch {
+  margin: 8px 0 6px;
+}
+
+.mock-setup {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 72ch;
+}
+
+.mock-setup p {
+  margin: 0;
+}
+
+.mock-setup .segmented button {
+  min-height: 44px;
+  padding: 6px 16px;
+}
+
+.mock .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.mock-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.mock-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+
+.mock-nav .primary {
+  margin-left: auto;
+}
+
+.mock-flag.is-on {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.mock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.mock-cell {
+  position: relative;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mock-cell.is-answered {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.mock-cell.is-current {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.mock-cell svg {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  color: var(--accent-strong);
+}
+
+.mock-legend {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+}
+
+.mock-confirm {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.mock-confirm p {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.mock-submit-early {
+  margin-top: 12px;
+}
+
+.mock-skills,
+.mock-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 72ch;
+}
+
+.mock-skills .home-bar {
+  margin-top: 4px;
+  max-width: 20rem;
+}
+
+.mock-review-item {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--bad);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.mock-review-item.is-correct {
+  border-left-color: var(--good);
+}
+
+.mock-review-item p {
+  margin: 4px 0;
+}
+
+.mock-review-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--bad);
+}
+
+.mock-review-item.is-correct .mock-review-status {
+  color: var(--good);
+}
+
+.mock-review-q {
+  font-weight: 700;
+}
+
+.course-mocks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-weight: 600;
+}

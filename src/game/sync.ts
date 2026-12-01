@@ -10,7 +10,7 @@
 //   removals made on either side since the base.
 // - Settings-like values (daily goal) take the side that changed it since the base.
 
-import { MISTAKE_LIMIT, parseProgress } from './progress'
+import { MISTAKE_LIMIT, MOCK_HISTORY, parseProgress } from './progress'
 import type { Progress, Stats } from './progress'
 
 /** Adds what each side gained since `base`; without a base, the larger value. */
@@ -44,6 +44,16 @@ function mergeScalar<T>(local: T, cloud: T, base: T | undefined): T {
 }
 
 const later = (a: string | undefined, b: string | undefined) => (!a ? b : !b ? a : Date.parse(a) >= Date.parse(b) ? a : b)
+
+/** Mock exam histories: every result from both sides (same timestamp = same exam), newest MOCK_HISTORY kept. */
+function mergeMocks(local: Progress['mocks'], cloud: Progress['mocks']): Progress['mocks'] {
+  const out: Progress['mocks'] = {}
+  for (const id of new Set([...Object.keys(local), ...Object.keys(cloud)])) {
+    const byDate = new Map([...(cloud[id] ?? []), ...(local[id] ?? [])].map((r) => [r.date, r]))
+    out[id] = [...byDate.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-MOCK_HISTORY)
+  }
+  return out
+}
 
 export function mergeProgress(local: Progress, cloud: Progress, base: Progress | null): Progress {
   const b = base ?? undefined
@@ -104,6 +114,7 @@ export function mergeProgress(local: Progress, cloud: Progress, base: Progress |
     },
     cases: mergeSet(local.cases, cloud.cases, undefined),
     courses: mergeSet(local.courses, cloud.courses, b?.courses),
+    mocks: mergeMocks(local.mocks, cloud.mocks),
     daily,
     dailyGoal: mergeScalar(local.dailyGoal, cloud.dailyGoal, b?.dailyGoal),
     stats,

@@ -21,6 +21,8 @@ export interface Progress {
   cases: string[]
   /** Course ids the learner marked as "My courses" (shown on Home), in the order added. */
   courses: string[]
+  /** Mock exam scores per course id, oldest first (at most MOCK_HISTORY each). */
+  mocks: Record<string, MockResult[]>
   /** Practice sessions (lessons, reviews, first-time cases) finished on `day`. */
   daily: { day: string | null; count: number }
   /** Sessions per day the learner aims for. */
@@ -30,6 +32,15 @@ export interface Progress {
   /** Achievement ids already announced (so each badge pops up once). */
   badgesSeen: string[]
 }
+
+export interface MockResult {
+  /** ISO timestamp when the exam was submitted. */
+  date: string
+  correct: number
+  total: number
+}
+
+export const MOCK_HISTORY = 10
 
 export interface Stats {
   /** Skill lessons finished. */
@@ -46,7 +57,7 @@ export interface Stats {
   tools: string[]
 }
 
-export const TOOL_IDS = ['compare', 'chart', 'phase', 'ttt', 'stress', 'cell', 'diffusion', 'composite'] as const
+export const TOOL_IDS = ['compare', 'chart', 'phase', 'ttt', 'stress', 'cell', 'diffusion', 'composite', 'ellingham', 'jominy', 'xrd', 'fatigue'] as const
 export type ToolId = (typeof TOOL_IDS)[number]
 
 export type DailyGoal = 1 | 3 | 5
@@ -73,6 +84,7 @@ export const emptyProgress = (): Progress => ({
   library: { read: [], bookmarks: [] },
   cases: [],
   courses: [],
+  mocks: {},
   daily: { day: null, count: 0 },
   dailyGoal: 3,
   stats: { lessons: 0, perfect: 0, reviewsCleared: 0, goalDays: 0, bestStreak: 0, tools: [] },
@@ -229,6 +241,13 @@ export function applyCase(p: Progress, caseId: string, now: Date = new Date()): 
   }
 }
 
+/** Records a finished mock exam: like exam practice (XP, accuracy, mistakes; no ranks), plus the score history. */
+export function applyMock(p: Progress, courseId: string, records: AnswerRecord[], xp: number, now: Date = new Date()): Progress {
+  const next = applyExam(p, records, xp, now)
+  const result: MockResult = { date: now.toISOString(), correct: records.filter((r) => r.correct).length, total: records.length }
+  return { ...next, mocks: { ...next.mocks, [courseId]: [...(next.mocks[courseId] ?? []), result].slice(-MOCK_HISTORY) } }
+}
+
 /** Adds or removes a course from "My courses". */
 export function toggleCourse(p: Progress, courseId: string): Progress {
   if (!courseById.has(courseId)) return p
@@ -315,6 +334,23 @@ export function parseProgress(json: string): Progress {
     p.badgesSeen = [...new Set(raw.badgesSeen.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   if (Array.isArray(raw.cases))
     p.cases = [...new Set(raw.cases.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
+  if (isObj(raw.mocks)) {
+    for (const [id, list] of Object.entries(raw.mocks)) {
+      if (!courseById.has(id) || !Array.isArray(list)) continue
+      const ok = list.filter(
+        (r): r is MockResult =>
+          isObj(r) &&
+          typeof r.date === 'string' &&
+          !Number.isNaN(Date.parse(r.date)) &&
+          Number.isInteger(r.correct) &&
+          Number.isInteger(r.total) &&
+          (r.total as number) > 0 &&
+          (r.correct as number) >= 0 &&
+          (r.correct as number) <= (r.total as number),
+      )
+      if (ok.length) p.mocks[id] = ok.map(({ date, correct, total }) => ({ date, correct, total })).slice(-MOCK_HISTORY)
+    }
+  }
   if (Array.isArray(raw.courses))
     p.courses = [...new Set(raw.courses.filter((id): id is string => typeof id === 'string' && courseById.has(id)))]
   return p

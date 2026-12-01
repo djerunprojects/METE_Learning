@@ -65,3 +65,34 @@ export function buildExam(
   }
   return shuffle(picked, rng)
 }
+
+export const MOCK_SIZES = [20, 30, 40] as const
+
+/**
+ * A mock exam: `size` questions spread evenly over the course's skills (round-robin from each skill's shuffled
+ * questions), then shuffled. Unlike exam practice it is not weighted: it should look like the real course.
+ */
+export function buildMock(questions: readonly Question[], course: Course, size: number, rng: () => number = Math.random): Question[] {
+  const pools = course.skills
+    .map((id) =>
+      shuffle(
+        questions.filter((q) => q.nodeId === id),
+        rng,
+      ),
+    )
+    .filter((p) => p.length)
+  const picked: Question[] = []
+  let progress = true
+  while (picked.length < size && progress) {
+    progress = false
+    for (const pool of shuffle(pools, rng)) {
+      if (picked.length >= size) break
+      const q = pool.pop()
+      if (q) {
+        picked.push(q)
+        progress = true
+      }
+    }
+  }
+  return shuffle(picked, rng)
+}

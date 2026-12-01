@@ -146,6 +146,29 @@ test.describe('METE Learning', () => {
     expect(saved.stats.tools.sort()).toEqual(['chart', 'compare', 'phase', 'ttt'])
   })
 
+  test('the hardenability, Ellingham, XRD and crack growth tools respond', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/tools/ellingham')
+    await closeToast(page)
+    await expect(page.locator('.compare-card h2').first()).toContainText('can reduce FeO above about')
+    await page.getByLabel('Reducing agent').selectOption('al2o3')
+    await page.getByLabel('Oxide to reduce').selectOption('cr2o3')
+    await expect(page.locator('.compare-card h2').first()).toContainText('at every temperature')
+
+    await page.goto('/#/tools/jominy')
+    await expect(page.locator('.chart-legend li')).toHaveCount(3)
+    await page.getByRole('checkbox', { name: /1080/ }).check()
+    await expect(page.locator('.chart-legend')).toContainText('1080')
+
+    await page.goto('/#/tools/xrd')
+    await expect(page.locator('.ell-table tbody tr').first()).toContainText('(110)')
+    await page.getByRole('radio', { name: 'Face-centered cubic' }).click()
+    await expect(page.locator('.ell-table tbody tr').first()).toContainText('(111)')
+
+    await page.goto('/#/tools/fatigue-crack')
+    await expect(page.locator('.compare-card h2').first()).toContainText('Life:')
+  })
+
   test('the new tools render and respond', async ({ page }) => {
     await fresh(page)
     await page.goto('/#/tools/stress-strain')
@@ -245,7 +268,7 @@ test.describe('METE Learning', () => {
 
   test('main screens have no sideways scrolling or small tap targets', async ({ page }) => {
     await fresh(page)
-    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/tools/stress-strain', '/#/tools/unit-cell', '/#/tools/diffusion', '/#/tools/composite', '/#/cases', '/#/courses', '/#/courses/mete303', '/#/settings']) {
+    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/tools/stress-strain', '/#/tools/unit-cell', '/#/tools/diffusion', '/#/tools/composite', '/#/tools/ellingham', '/#/tools/jominy', '/#/tools/xrd', '/#/tools/fatigue-crack', '/#/cases', '/#/courses', '/#/courses/mete303', '/#/courses/mete303/sheet', '/#/mock/mete303', '/#/settings']) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       await closeToast(page)
