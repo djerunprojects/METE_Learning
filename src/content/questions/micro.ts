@@ -15,6 +15,9 @@ const fc = forNode('fe-c-diagram')
 const IRONS = ['Grey cast iron', 'White cast iron', 'Ductile cast iron', 'Malleable cast iron']
 const rx = forNode('recovery-recrystallization')
 const mg = forNode('microstructure-grains')
+const pd = forNode('phase-diagrams')
+const ps = forNode('polymer-structure')
+const fcx = forNode('fiber-composites')
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -73,4 +76,22 @@ export const microQuestions: Question[] = [
   sc.im('mi-21', 'How can the uneven composition seen in this casting be removed?', 'dendrites_doitpoms_10',
     ['A homogenizing anneal at high temperature', 'Quenching it from the melt even faster', 'Cold rolling it at room temperature', 'Cooling it more slowly from the anneal'], 0,
     'Coring comes from too little time for diffusion during solidification. A long **homogenizing** anneal just below the solidus lets Cu and Ni diffuse and even out.'),
+  pd.im('mi-22', 'This Al–Cu alloy has less copper than the eutectic composition. What are the large light, rounded regions?', 'hypoeutectic_doitpoms_1',
+    ['Primary aluminium (α) dendrites', 'Eutectic lamellae of Al and CuAl₂', 'Pores left by shrinkage', 'Large CuAl₂ crystals'], 0,
+    'In a **hypoeutectic** alloy, primary α forms first as dendrites while cooling through the two-phase field. The remaining liquid reaches the eutectic composition and freezes as the fine, striped **eutectic** between them.'),
+  pd.im('mi-23', 'How could you estimate the fraction of the light primary phase in this alloy?', 'hypoeutectic_doitpoms_1',
+    ['Lever rule just above the eutectic temperature', 'Lever rule at room temperature only', 'It always equals the copper content', 'It is always exactly one half'], 0,
+    'Just above the eutectic temperature the alloy is primary α plus liquid of eutectic composition; the **lever rule** there gives the primary fraction, and that liquid becomes the eutectic.'),
+  ps.im('mi-24', 'This thin polymer film is seen between crossed polarizers. What are the round features with a dark cross?', 'spherulites_doitpoms_601',
+    ['Spherulites', 'Gas bubbles', 'Filler particles', 'Crazes'], 0,
+    '**Spherulites** are radial arrays of folded-chain crystalline lamellae growing out from a nucleus. In polarized light they show the typical **Maltese cross**; where neighbours meet, straight boundaries form.'),
+  ps.im('mi-25', 'What would give smaller, more numerous features of this kind in the same polymer?', 'spherulites_doitpoms_601',
+    ['Adding a nucleating agent', 'Cooling the melt more slowly', 'Raising the molecular weight', 'Holding near the melting point'], 0,
+    'Each spherulite starts at a nucleus. **Nucleating agents** (or faster cooling) create many more nuclei, so spherulites stay small, which improves clarity and often toughness.'),
+  fcx.im('mi-26', 'This plastic part was injection moulded. What are the short light streaks?', 'shortfibre_doitpoms_596',
+    ['Short glass fibres', 'Continuous carbon fibres', 'Cracks from moulding', 'Air bubbles'], 0,
+    'The short, light, randomly placed streaks are **short glass fibres** cut at different angles. Their orientation follows the melt flow in the mould, so properties vary with direction.'),
+  fcx.im('mi-27', 'What kind of composite does this section show?', 'woven_doitpoms_670',
+    ['Woven continuous fibre bundles', 'Randomly placed short fibres', 'Particles in a metal matrix', 'A single unreinforced polymer'], 0,
+    'The regular bands are bundles (tows) of **continuous fibres** woven in two directions, seen in cross-section and along their length. Weaving gives good stiffness and strength in both in-plane directions.'),
 ]
