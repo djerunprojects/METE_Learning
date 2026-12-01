@@ -33,6 +33,28 @@ const curveFamilies: DiagramArt = {
 
 export const curveDiagramArt = {
   curve_families: curveFamilies,
+  // Chart: schematic DSC heating curve of a quenched semicrystalline polymer such as PET (endothermic down):
+  // a step at Tg (A), an exothermic cold-crystallization peak (B) and an endothermic melting peak (C).
+  dsc_curve: {
+    viewBox: '0 0 400 280',
+    regions: [{ id: 'field', d: 'M50 18 H385 V230 H50 Z', label: [392, 14] as [number, number] }],
+    overlay: (
+      <>
+        <line x1={50} y1={230} x2={385} y2={230} className="axis" />
+        <line x1={50} y1={230} x2={50} y2={18} className="axis" />
+        <text x={385} y={252} textAnchor="end" className="axis-label">
+          Temperature (heating) →
+        </text>
+        <text x={18} y={125} textAnchor="middle" className="axis-label" transform="rotate(-90 18 125)">
+          Heat flow (exo up)
+        </text>
+        <path d="M55 110 L110 110 C118 110, 122 128, 130 128 L170 128 C185 128, 192 70, 200 70 C208 70, 215 128, 230 128 L280 128 C292 128, 300 200, 310 200 C320 200, 326 128, 340 128 L375 128" className="curve" />
+        <text x={124} y={150} textAnchor="middle" className="diagram-note">A</text>
+        <text x={200} y={62} textAnchor="middle" className="diagram-note">B</text>
+        <text x={310} y={218} textAnchor="middle" className="diagram-note">C</text>
+      </>
+    ),
+  },
   xrd_patterns: {
     viewBox: '0 0 400 280',
     regions: [{ id: 'field', d: 'M50 18 H385 V230 H50 Z', label: [392, 14] as [number, number] }],

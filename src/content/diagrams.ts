@@ -248,5 +248,10 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
     title: 'Two X-ray powder diffraction patterns, A (top) and B (bottom), Cu Kα radiation (schematic peak heights)',
     regions: [{ id: 'field', label: 'Whole chart' }],
   },
+  dsc_curve: {
+    id: 'dsc_curve',
+    title: 'DSC heating curve of a quenched semicrystalline polymer, with features A, B and C (schematic)',
+    regions: [{ id: 'field', label: 'Whole chart' }],
+  },
 }
 

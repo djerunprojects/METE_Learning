@@ -10,6 +10,9 @@ const pv = forNode('viscoelasticity')
 const cs = forNode('ceramic-structures')
 const xr = forNode('xrd')
 const X = 'xrd_patterns'
+const pt = forNode('polymer-thermal')
+const D = 'dsc_curve'
+const ABC = ['Feature A', 'Feature B', 'Feature C', 'None of them']
 
 const C = 'curve_families'
 const ABCD = ['Curve A', 'Curve B', 'Curve C', 'Curve D']
@@ -46,4 +49,14 @@ export const curveQuestions: Question[] = [
   xr.ch('cv-12', 'If the lattice parameter of the metal in pattern A were larger, how would its peaks move?', X,
     ['To lower 2θ angles', 'To higher 2θ angles', 'They would not move at all', 'They would become taller only'], 0,
     "Larger a means larger plane spacings d. By **Bragg's law** (λ = 2d sin θ), a larger d needs a smaller θ, so every peak shifts to lower angle."),
+  pt.ch('cv-13', 'Which feature is the glass transition (Tg)?', D, ABC, 0,
+    'At **Tg** the amorphous regions go from glassy to rubbery and the heat capacity rises, so DSC shows a **step** in the baseline, not a peak: feature A.'),
+  pt.ch('cv-14', 'Which feature is melting of the crystals?', D, ABC, 2,
+    'Melting absorbs latent heat, so it is an **endothermic peak** (downward here): feature C, at Tm.'),
+  pt.ch('cv-15', 'Why does this quenched polymer show the upward peak B on heating?', D,
+    ['Chains that could not crystallize on quenching do so now', 'The crystals melt and absorb heat at this point', 'The sample loses its absorbed water as steam', 'Crosslinks form and permanently cure the resin'], 0,
+    'Quenching froze the chains in a mostly amorphous state. Above Tg they are mobile enough to crystallize (**cold crystallization**), which releases heat: an exothermic peak.'),
+  pt.ch('cv-16', 'If this polymer were cooled slowly instead of quenched, what would change on this curve?', D,
+    ['Peak B would shrink or vanish', 'Peak C would disappear completely', 'Step A would become a sharp peak', 'Nothing would change at all'], 0,
+    'Slow cooling lets the polymer crystallize during cooling, so little amorphous material is left to cold-crystallize on reheating: **peak B shrinks**. Melting (C) remains.'),
 ]
