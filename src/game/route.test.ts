@@ -13,6 +13,9 @@ describe('routes', () => {
     '#/learn/fe-c-diagram',
     '#/learn/fe-c-diagram?practice',
     '#/practice/diffusion',
+    '#/courses',
+    '#/courses/mete303',
+    '#/exam/mete303',
     '#/library',
     '#/library/topic/structure',
     '#/library/chapter/fe-c-diagram',
@@ -67,6 +70,10 @@ describe('routes', () => {
     expect(tabOf(parseHash('#/cases/pump-shaft'))).toBe('cases')
     expect(tabOf(parseHash('#/library/chapter/fe-c-diagram'))).toBe('library')
     expect(tabOf(parseHash('#/practice/diffusion'))).toBeNull()
+    expect(tabOf(parseHash('#/courses'))).toBe('tree')
+    expect(tabOf(parseHash('#/courses/mete303'))).toBe('tree')
+    expect(tabOf(parseHash('#/exam/mete303'))).toBeNull()
+    expect(parseHash('#/courses/a/b').page).toBe('notfound')
     expect(isQuiz(parseHash('#/review'))).toBe(true)
     expect(isQuiz(parseHash('#/learn/diffusion'))).toBe(false)
   })

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { branches, nodes } from '../content'
 import { lessons } from '../content/bank'
+import { courses } from '../content/courses'
 import { libraryEntries, topicById } from '../content/library'
 import { caseStudies } from '../content/library/cases'
 import { glossaryEntries } from '../content/library/glossaryPage'
@@ -14,12 +15,13 @@ import type { LibraryView } from './LibraryScreen'
 import { TOOLS } from './toolsList'
 
 /** Where a search result leads. */
-export type SearchTarget = { kind: 'skill'; id: string } | { kind: 'library'; view: LibraryView }
+export type SearchTarget = { kind: 'skill'; id: string } | { kind: 'course'; id: string } | { kind: 'library'; view: LibraryView }
 
 const RECENT_KEY = 'mete-learning-recent-searches'
 
 const KINDS: { kind: ResultKind; title: string; icon: string }[] = [
   { kind: 'skill', title: 'Skills', icon: 'tree' },
+  { kind: 'course', title: 'Course paths', icon: 'layers' },
   { kind: 'tool', title: 'Tools', icon: 'tool' },
   { kind: 'chapter', title: 'Library chapters', icon: 'book' },
   { kind: 'material', title: 'Materials', icon: 'target' },
@@ -43,6 +45,14 @@ function buildIndex() {
         text: [n.summary, ...(l ? [...l.cards.flatMap((c) => [c.title, ...c.body]), ...l.keyPoints] : [])].join(' '),
       }
     }),
+    ...courses.map((c) => ({
+      kind: 'course' as const,
+      id: c.id,
+      title: `${c.code} ${c.name}`,
+      subtitle: `Course path · ${c.kind === 'must' ? `Year ${c.year}, must course` : 'Technical elective'}`,
+      text: c.summary,
+      keywords: `${c.id} ${c.code.slice(5)}`,
+    })),
     ...TOOLS.map((t) => ({ kind: 'tool' as const, id: t.id, title: t.title, subtitle: 'Tool', text: t.description, keywords: t.keywords })),
     ...libraryEntries.map((e) => ({
       kind: 'chapter' as const,
@@ -92,6 +102,8 @@ function targetOf(r: SearchResult): SearchTarget {
   switch (kind) {
     case 'skill':
       return { kind: 'skill', id }
+    case 'course':
+      return { kind: 'course', id }
     case 'chapter':
       return { kind: 'library', view: { kind: 'chapter', id } }
     case 'material':

@@ -12,6 +12,7 @@ import { RankPips } from '../ui/RankPips'
 import { RichText } from '../ui/RichText'
 import { ReviewCard } from '../ui/ReviewCard'
 import { Icon } from '../ui/Icon'
+import { ViewSwitch } from '../ui/ViewSwitch'
 
 const LAYERS: { layer: Layer; title: string; description: string }[] = [
   { layer: 'root', title: 'Foundations', description: 'Every path starts here.' },
@@ -121,6 +122,7 @@ export function TreeScreen({
   onRead,
   onReview,
   onOpenSettings,
+  onCourses,
 }: {
   progress: Progress
   saveFailed: boolean
@@ -128,6 +130,7 @@ export function TreeScreen({
   onRead: (nodeId: string) => void
   onReview: () => void
   onOpenSettings: () => void
+  onCourses: () => void
 }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const open = openId ? nodes.find((n) => n.id === openId)! : null
@@ -138,6 +141,7 @@ export function TreeScreen({
     <>
       <main className="tree">
         <div className="tree-intro">
+          <ViewSwitch current="tree" onTree={() => undefined} onCourses={onCourses} />
           <h1>Metallurgical and Materials Engineering Skill Tree</h1>
           <p>
             {learned}/{nodes.length} skills learned · {mastered} mastered. Tap a skill to see what it needs.

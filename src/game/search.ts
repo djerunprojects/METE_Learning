@@ -1,6 +1,6 @@
 // Global search: accent- and case-insensitive word matching with simple ranking.
 
-export type ResultKind = 'skill' | 'chapter' | 'material' | 'paper' | 'journal' | 'case' | 'term' | 'tool'
+export type ResultKind = 'skill' | 'course' | 'chapter' | 'material' | 'paper' | 'journal' | 'case' | 'term' | 'tool'
 
 export interface SearchItem {
   kind: ResultKind
@@ -44,7 +44,7 @@ export function indexItems(items: SearchItem[]): IndexedItem[] {
   return items.map((i) => ({ ...i, nTitle: normalize(i.title), nKeywords: normalize(i.keywords ?? ''), nText: normalize(i.text) }))
 }
 
-const KIND_WEIGHT: Record<ResultKind, number> = { skill: 3, tool: 3, chapter: 2, material: 2, case: 1, term: 1, paper: 0, journal: 0 }
+const KIND_WEIGHT: Record<ResultKind, number> = { skill: 3, course: 3, tool: 3, chapter: 2, material: 2, case: 1, term: 1, paper: 0, journal: 0 }
 
 /** Ranks the items for a query. Every word must match (as a word prefix) somewhere. */
 export function search(index: IndexedItem[], query: string, limit = 60): SearchResult[] {

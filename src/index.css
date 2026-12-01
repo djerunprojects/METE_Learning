@@ -5428,3 +5428,351 @@ sub,
 sup {
   font-size: max(0.75rem, 0.75em);
 }
+
+/* ==========================================================================
+   Course paths (Skill tree tab): view switch, course list, course page, Home "My courses".
+   ========================================================================== */
+
+.view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-switch button.is-active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+@media (hover: hover) {
+  .view-switch button:not(.is-active):hover {
+    color: var(--text);
+  }
+}
+
+.courses .tree-intro p {
+  max-width: 72ch;
+}
+
+.tree-intro .course-note,
+.course-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.course-page > .course-note {
+  margin-top: 32px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.course-toolbar {
+  margin-top: 8px;
+}
+
+.course-search {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.course-search .library-search {
+  margin: 0;
+  min-height: 44px;
+}
+
+.course-empty {
+  margin: 20px 0;
+}
+
+.course-section {
+  margin-top: 28px;
+}
+
+.course-section .section-title {
+  margin-bottom: 12px;
+}
+
+.course-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+}
+
+.course-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.course-open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 8px 14px 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.course-open .lesson-branch {
+  margin: 0;
+}
+
+.course-open .topic-name,
+.home-course-name {
+  overflow-wrap: anywhere;
+}
+
+.course-open .home-bar {
+  margin-top: 6px;
+}
+
+@media (hover: hover) {
+  .course-card:hover {
+    border-color: var(--primary);
+  }
+}
+
+.course-count {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.course-mine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.course-mine.is-compact {
+  align-self: start;
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 8px 8px 0 0;
+  padding: 0;
+  color: var(--muted);
+}
+
+.course-mine.is-on {
+  color: var(--good);
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.course-page h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.course-page > .lesson-branch {
+  margin: 8px 0 6px;
+}
+
+.course-layout {
+  display: grid;
+  gap: 8px 40px;
+}
+
+@media (min-width: 1000px) {
+  .course-layout {
+    grid-template-columns: minmax(0, 72ch) minmax(16rem, 24rem);
+  }
+  .course-side > .course-section:first-child {
+    margin-top: 0;
+  }
+}
+
+.course-summary {
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+  max-width: 72ch;
+}
+
+.course-progress {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  max-width: 32rem;
+}
+
+.course-page .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.course-page .home-actions .primary {
+  white-space: normal;
+  text-align: left;
+}
+
+.course-hint {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+.course-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.course-skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.course-skill.status-learned {
+  border-left-color: var(--primary);
+}
+
+.course-skill.status-mastered {
+  border-left-color: var(--accent);
+}
+
+.course-skill-num {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+.course-skill-body {
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.course-skill-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.course-skill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.course-skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-skill-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+.course-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.course-links .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-align: left;
+}
+
+.home-course {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.home-course h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.home-course .lesson-branch {
+  margin: 0;
+}
+
+.home-course-name {
+  padding: 0;
+  min-height: 44px;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.home-course .primary,
+.home-course .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: normal;
+  margin-top: 4px;
+}

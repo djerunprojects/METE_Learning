@@ -13,6 +13,11 @@ export type Route =
   | { page: 'learn'; nodeId: string; practice: boolean }
   | { page: 'practice'; nodeId: string }
   | { page: 'review' }
+  /** Course paths (inside the Skill tree tab) and one course. */
+  | { page: 'courses' }
+  | { page: 'course'; id: string }
+  /** Exam practice: a mixed quiz from a course's skills. */
+  | { page: 'exam'; courseId: string }
   | { page: 'results' }
   | { page: 'notfound'; path: string }
 
@@ -27,12 +32,13 @@ const CASE_VIEWS = new Set(['cases', 'case'])
 
 export function tabOf(r: Route): TabId | null {
   if (r.page === 'library') return TOOL_VIEWS.has(r.view.kind) ? 'tools' : CASE_VIEWS.has(r.view.kind) ? 'cases' : 'library'
+  if (r.page === 'courses' || r.page === 'course') return 'tree'
   if (r.page === 'home' || r.page === 'tree' || r.page === 'skills' || r.page === 'settings') return r.page
   return null
 }
 
 /** Screens with questions: leaving them asks first. */
-export const isQuiz = (r: Route) => r.page === 'practice' || r.page === 'review'
+export const isQuiz = (r: Route) => r.page === 'practice' || r.page === 'review' || r.page === 'exam'
 
 export function parseHash(hash: string): Route {
   const raw = hash.replace(/^#/, '')
@@ -49,6 +55,9 @@ export function parseHash(hash: string): Route {
     return { page: a }
   if (a === 'learn' && parts.length === 2 && id(b)) return { page: 'learn', nodeId: b, practice: params.has('practice') }
   if (a === 'practice' && parts.length === 2 && id(b)) return { page: 'practice', nodeId: b }
+  if (a === 'courses' && parts.length === 1) return { page: 'courses' }
+  if (a === 'courses' && parts.length === 2 && id(b)) return { page: 'course', id: b }
+  if (a === 'exam' && parts.length === 2 && id(b)) return { page: 'exam', courseId: b }
 
   const lib = (view: LibraryView): Route => ({ page: 'library', view })
   if (a === 'library') {
@@ -144,6 +153,10 @@ export function toHash(r: Route): string {
       return `#/learn/${r.nodeId}${r.practice ? '?practice' : ''}`
     case 'practice':
       return `#/practice/${r.nodeId}`
+    case 'course':
+      return `#/courses/${r.id}`
+    case 'exam':
+      return `#/exam/${r.courseId}`
     case 'notfound':
       return `#${r.path}`
     default:

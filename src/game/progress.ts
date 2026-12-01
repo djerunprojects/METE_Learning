@@ -1,6 +1,7 @@
 import { MAX_RANK, nodes } from '../content'
 import type { Rank } from '../content'
 import type { LessonOutcome } from './scoring'
+import { courseById } from '../content/courses'
 
 /** Everything the app remembers about the learner. Saved in the browser. */
 export interface Progress {
@@ -18,6 +19,8 @@ export interface Progress {
   library: { read: string[]; bookmarks: string[] }
   /** Ids of case studies finished at least once. */
   cases: string[]
+  /** Course ids the learner marked as "My courses" (shown on Home), in the order added. */
+  courses: string[]
   /** Practice sessions (lessons, reviews, first-time cases) finished on `day`. */
   daily: { day: string | null; count: number }
   /** Sessions per day the learner aims for. */
@@ -69,6 +72,7 @@ export const emptyProgress = (): Progress => ({
   mistakes: [],
   library: { read: [], bookmarks: [] },
   cases: [],
+  courses: [],
   daily: { day: null, count: 0 },
   dailyGoal: 3,
   stats: { lessons: 0, perfect: 0, reviewsCleared: 0, goalDays: 0, bestStreak: 0, tools: [] },
@@ -187,11 +191,16 @@ export function applyLesson(
   }
 }
 
+/** Records a finished exam practice: like a review (several skills, no rank changes), but never counts as clearing mistakes. */
+export function applyExam(p: Progress, records: AnswerRecord[], xp: number, now: Date = new Date()): Progress {
+  return applyReview(p, records, xp, now, false)
+}
+
 /**
  * Records a finished mistake review: questions from several skills. Adds XP, updates each
  * skill's recent answers (proficiency) and the mistake list, but never changes ranks.
  */
-export function applyReview(p: Progress, records: AnswerRecord[], xp: number, now: Date = new Date()): Progress {
+export function applyReview(p: Progress, records: AnswerRecord[], xp: number, now: Date = new Date(), isReview = true): Progress {
   const recent = { ...p.recent }
   const lastPlayed = { ...p.lastPlayed }
   for (const r of records) {
@@ -204,7 +213,7 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
     xp: p.xp + xp,
     recent,
     lastPlayed,
-    ...finishSession(p, now, { reviewsCleared: p.mistakes.length > 0 && mistakes.length === 0 ? 1 : 0 }),
+    ...finishSession(p, now, { reviewsCleared: isReview && p.mistakes.length > 0 && mistakes.length === 0 ? 1 : 0 }),
     mistakes,
   }
 }
@@ -218,6 +227,13 @@ export function applyCase(p: Progress, caseId: string, now: Date = new Date()): 
     progress: { ...p, xp: p.xp + CASE_XP, cases: [...p.cases, caseId], ...finishSession(p, now) },
     xp: CASE_XP,
   }
+}
+
+/** Adds or removes a course from "My courses". */
+export function toggleCourse(p: Progress, courseId: string): Progress {
+  if (!courseById.has(courseId)) return p
+  const next = p.courses.includes(courseId) ? p.courses.filter((id) => id !== courseId) : [...p.courses, courseId]
+  return { ...p, courses: next }
 }
 
 /** Adds or removes a Library chapter from the read list or the bookmarks. */
@@ -299,6 +315,8 @@ export function parseProgress(json: string): Progress {
     p.badgesSeen = [...new Set(raw.badgesSeen.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
   if (Array.isArray(raw.cases))
     p.cases = [...new Set(raw.cases.filter((id): id is string => typeof id === 'string' && CHAPTER_ID.test(id)))].slice(-LIBRARY_LIMIT)
+  if (Array.isArray(raw.courses))
+    p.courses = [...new Set(raw.courses.filter((id): id is string => typeof id === 'string' && courseById.has(id)))]
   return p
 }
 

@@ -47,7 +47,7 @@ async function answerOne(page: Page) {
 
 /** Plays a whole practice or review session and returns on the results screen. */
 export async function playQuiz(page: Page) {
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 60; i++) {
     const results = page.getByRole('button', { name: 'See results' })
     const cont = page.getByRole('button', { name: 'Continue' })
     if (await results.isVisible()) {

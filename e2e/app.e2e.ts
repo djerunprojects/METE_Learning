@@ -245,7 +245,7 @@ test.describe('METE Learning', () => {
 
   test('main screens have no sideways scrolling or small tap targets', async ({ page }) => {
     await fresh(page)
-    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/tools/stress-strain', '/#/tools/unit-cell', '/#/tools/diffusion', '/#/tools/composite', '/#/cases', '/#/settings']) {
+    for (const path of ['/#/home', '/#/tree', '/#/skills', '/#/library', '/#/tools', '/#/tools/chart', '/#/tools/phase/fe-c', '/#/tools/ttt', '/#/tools/stress-strain', '/#/tools/unit-cell', '/#/tools/diffusion', '/#/tools/composite', '/#/cases', '/#/courses', '/#/courses/mete303', '/#/settings']) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       await closeToast(page)

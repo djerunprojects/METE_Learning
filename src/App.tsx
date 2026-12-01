@@ -3,9 +3,12 @@ import { LESSON_NODES, nodes, PLAYABLE_NODES } from './content'
 import type { Question } from './content'
 import { loadBank } from './content/loader'
 import { buildLesson, buildReview } from './game/lesson'
+import { buildExam } from './game/courses'
+import { courseById } from './content/courses'
 import { levelInfo } from './game/levels'
 import {
   applyCase,
+  applyExam,
   applyLesson,
   applyReview,
   currentStreak,
@@ -17,6 +20,7 @@ import {
   recordToolUse,
   saveProgress,
   setDailyGoal,
+  toggleCourse,
   toggleLibrary,
 } from './game/progress'
 import type { AnswerRecord, Progress, ToolId } from './game/progress'
@@ -45,12 +49,16 @@ import { WithBank } from './ui/WithBank'
 
 // The Library is loaded on first open, to keep the main bundle small.
 const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
+// Course paths: loaded on first open (they show case studies from the Library).
+const CoursesScreen = lazy(() => import('./screens/CoursesScreen'))
 // Search loads its index (all content) the first time it opens.
 const SearchPanel = lazy(() => import('./screens/SearchPanel'))
 
 interface ResultsState {
-  /** Skill node id, or null for a mistake review. */
+  /** Skill node id, or null for a mistake review or exam practice. */
   nodeId: string | null
+  /** Course id for exam practice. */
+  examCourseId?: string
   outcome: LessonOutcome
   levelBefore: number
   levelAfter: number
@@ -246,6 +254,10 @@ function App() {
     navigate(firstTime && hasLesson.has(nodeId) ? { page: 'learn', nodeId, practice: true } : { page: 'practice', nodeId })
   }
   const practice = (nodeId: string) => navigate({ page: 'practice', nodeId })
+  const openCourses = () => navigate({ page: 'courses' })
+  const openCourse = (id: string) => navigate({ page: 'course', id })
+  const exam = (courseId: string) => navigate({ page: 'exam', courseId })
+  const toggleMyCourse = (id: string) => updateProgress(toggleCourse(progress, id))
   const review = () => navigate({ page: 'review' })
   const read = (nodeId: string) => navigate({ page: 'learn', nodeId, practice: false })
 
@@ -284,7 +296,8 @@ function App() {
 
   const openSearchResult = (t: SearchTarget) => {
     setSearchOpen(false)
-    if (t.kind === 'skill') {
+    if (t.kind === 'course') openCourse(t.id)
+    else if (t.kind === 'skill') {
       if (hasLesson.has(t.id)) read(t.id)
       else goTab('tree')
     } else openLibrary(t.view)
@@ -382,26 +395,65 @@ function App() {
       )
     }
 
+    if (route.page === 'exam') {
+      const course = courseById.get(route.courseId)
+      if (!course) return notFound(toHash(route).slice(1))
+      return (
+        <WithBank onHome={toHome}>
+          {(bank) => (
+            <QuizRun
+              key={`exam-${course.id}-${run}`}
+              label={`${course.code} exam practice`}
+              pick={() => buildExam(bank.questions, course, progress.recent)}
+              onQuit={backToOrigin}
+              onFinish={(questions, answers) => {
+                const records: AnswerRecord[] = questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
+                const correct = answers.filter(Boolean).length
+                // Like reviews: XP for each right answer, ranks unchanged.
+                const outcome = { ...lessonOutcome(correct, answers.length, 2), xp: correct * XP_PER_CORRECT }
+                const next = applyExam(progress, records, outcome.xp)
+                updateProgress(next)
+                showResults({
+                  nodeId: null,
+                  examCourseId: course.id,
+                  outcome,
+                  levelBefore: levelInfo(progress.xp).level,
+                  levelAfter: levelInfo(next.xp).level,
+                })
+              }}
+            />
+          )}
+        </WithBank>
+      )
+    }
+
     if (route.page === 'results' && results) {
       const node = results.nodeId ? (nodeById.get(results.nodeId) ?? null) : null
+      const examCourse = results.examCourseId ? courseById.get(results.examCourseId) : undefined
       const remaining = results.remaining ?? 0
       const back = tabOf(origin)
       return (
         <Results
-          title={node ? node.title : 'Review mistakes'}
+          title={node ? node.title : examCourse ? `${examCourse.code} exam practice` : 'Review mistakes'}
           note={
             node
               ? undefined
+              : examCourse
+                ? 'Exam practice earns XP and updates your skill accuracy, but does not change ranks. Wrong answers go to your mistakes list.'
               : remaining === 0
                 ? 'All mistakes cleared. Nice work!'
                 : `${remaining} question${remaining === 1 ? '' : 's'} left to review. Correct answers are removed from the list.`
           }
           outcome={results.outcome}
           levelUp={results.levelAfter > results.levelBefore ? results.levelAfter : null}
-          onRetry={node ? () => practice(node.id) : remaining > 0 ? review : undefined}
+          onRetry={node ? () => practice(node.id) : examCourse ? () => exam(examCourse.id) : remaining > 0 ? review : undefined}
           onHome={backToOrigin}
           homeLabel={
-            back === 'tree'
+            origin.page === 'course'
+              ? 'Back to course'
+              : origin.page === 'courses'
+                ? 'Back to course paths'
+                : back === 'tree'
               ? 'Back to tree'
               : back === 'library'
                 ? 'Back to library'
@@ -430,7 +482,27 @@ function App() {
             onRead={read}
             onReview={review}
             onOpenSettings={() => goTab('settings')}
+            onCourses={openCourses}
           />
+        )
+      case 'courses':
+      case 'course':
+        if (route.page === 'course' && !courseById.has(route.id)) return notFound(toHash(route).slice(1))
+        return (
+          <Suspense fallback={<Loading label="Opening course paths…" />}>
+            <CoursesScreen
+              courseId={route.page === 'course' ? route.id : undefined}
+              progress={progress}
+              onTree={() => goTab('tree')}
+              onCourses={openCourses}
+              onCourse={openCourse}
+              onToggle={toggleMyCourse}
+              onStart={start}
+              onRead={read}
+              onExam={exam}
+              onLibrary={openLibrary}
+            />
+          </Suspense>
         )
       case 'skills':
         return <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />
@@ -485,6 +557,8 @@ function App() {
             onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
             onTab={goTab}
             onLibrary={openLibrary}
+            onCourses={openCourses}
+            onCourse={openCourse}
           />
         )
     }

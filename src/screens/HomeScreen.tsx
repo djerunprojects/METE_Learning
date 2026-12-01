@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { branches } from '../content'
+import { branches, nodes } from '../content'
 import { facts } from '../content/facts'
+import { courseById } from '../content/courses'
+import { courseProgress, nextCourseSkill } from '../game/courses'
 import { layerProgress, nextFactIndex, nextStep, weakestSkill } from '../game/home'
 import { levelInfo } from '../game/levels'
 import { band } from '../game/proficiency'
@@ -75,6 +77,8 @@ export function HomeScreen({
   onSetGoal,
   onTab,
   onLibrary,
+  onCourses,
+  onCourse,
 }: {
   progress: Progress
   onStart: (nodeId: string) => void
@@ -82,6 +86,8 @@ export function HomeScreen({
   onSetGoal: (goal: DailyGoal) => void
   onTab: (tab: Tab) => void
   onLibrary: (view: LibraryView) => void
+  onCourses: () => void
+  onCourse: (id: string) => void
 }) {
   const [now] = useState(() => new Date())
   const lvl = levelInfo(progress.xp)
@@ -97,6 +103,7 @@ export function HomeScreen({
   const earnedCount = badges.filter((b) => b.earned).length
   const latestId = [...progress.badgesSeen].reverse().find((id) => badges.some((b) => b.id === id && b.earned))
   const latest = badges.find((b) => b.id === latestId)
+  const myCourses = progress.courses.flatMap((id) => courseById.get(id) ?? [])
 
   return (
     <main className="home">
@@ -183,6 +190,51 @@ export function HomeScreen({
         </section>
       </div>
 
+      {myCourses.length > 0 && (
+        <section className="home-section" aria-labelledby="home-courses">
+          <div className="skills-toolbar">
+            <h2 className="section-title" id="home-courses">
+              My courses
+            </h2>
+            <button type="button" className="link-button" onClick={onCourses}>
+              All course paths <Icon name="arrow-right" size={16} />
+            </button>
+          </div>
+          <ul className="course-grid">
+            {myCourses.map((c) => {
+              const cp = courseProgress(c, progress.ranks)
+              const next = nextCourseSkill(c, progress.ranks)
+              const nextTitle = next ? nodes.find((n) => n.id === next.nodeId)?.title : undefined
+              return (
+                <li key={c.id} className="home-card home-course">
+                  <p className="lesson-branch">{c.code}</p>
+                  <h3>
+                    <button type="button" className="link-button home-course-name" onClick={() => onCourse(c.id)}>
+                      {c.name}
+                    </button>
+                  </h3>
+                  <span className="home-bar" aria-hidden="true">
+                    <span style={{ width: `${(cp.learned / cp.total) * 100}%` }} />
+                  </span>
+                  <span className="course-count">
+                    {cp.learned}/{cp.total} skills learned · {cp.mastered} mastered
+                  </span>
+                  {next && nextTitle ? (
+                    <button type="button" className="primary" onClick={() => onStart(next.nodeId)}>
+                      <Icon name="play" size={18} /> {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextTitle} />
+                    </button>
+                  ) : (
+                    <button type="button" className="secondary" onClick={() => onCourse(c.id)}>
+                      <Icon name="star" size={18} /> All mastered: open course
+                    </button>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
       <section className="home-card home-fact" aria-labelledby="home-fact">
         <span className="home-fact-icon">
           <Icon name="bulb" size={26} />
@@ -259,6 +311,9 @@ export function HomeScreen({
         <div className="home-links">
           <button type="button" className="secondary" onClick={() => onTab('tree')}>
             <Icon name="tree" size={18} /> Skill tree
+          </button>
+          <button type="button" className="secondary" onClick={onCourses}>
+            <Icon name="layers" size={18} /> Course paths
           </button>
           <button type="button" className="secondary" onClick={() => onTab('skills')}>
             <Icon name="award" size={18} /> My skills
