@@ -11,10 +11,10 @@ const structures: Question[] = [
     type: 'multiple_choice',
     prompt: 'In ionic ceramics, which two factors mainly decide the crystal structure?',
     options: [
-      'Electrical neutrality and the ratio of cation to anion radius',
-      'Color and density',
-      'Melting point and hardness',
-      'Grain size and porosity',
+      'Charge neutrality and the cation-to-anion radius ratio',
+      'The electronegativity of the anion and the firing temperature',
+      'The melting point of the oxide and its hardness',
+      'The grain size and porosity left after sintering',
     ],
     answer: 0,
     explanation:
@@ -51,10 +51,10 @@ const structures: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are ceramics much stronger in compression than in tension?',
     options: [
-      'Tension opens small flaws and cracks and makes them grow, while compression closes them',
-      'Ceramics have no flaws',
-      'Compression makes ceramics ductile',
-      'Ceramics are metallic in compression',
+      'Tension opens and grows flaws; compression closes them',
+      'Compression lets ceramics deform plastically by dislocation slip',
+      'Ceramic bonds are stronger when atoms are pushed together than pulled apart',
+      'Ceramics contain no flaws, so only tensile tests reveal weaknesses',
     ],
     answer: 0,
     explanation:
@@ -101,10 +101,10 @@ const structures: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do strength values of a ceramic scatter so much, so that Weibull statistics are needed?',
     options: [
-      'Strength depends on the largest flaw in each specimen, and flaw sizes vary from sample to sample',
-      'Ceramics have identical flaws in every specimen',
-      'Measurements on ceramics are always wrong',
-      'Ceramics change composition during testing',
+      'Strength depends on the largest flaw, which differs from piece to piece',
+      'Ceramics creep during testing, so the measured load drifts each time',
+      'Small changes in loading rate change the strength by a factor of ten',
+      'Each specimen has a different grain orientation, so its modulus varies',
     ],
     answer: 0,
     explanation:
@@ -127,10 +127,10 @@ const structures: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does transformation toughening work in partially stabilized zirconia?',
     options: [
-      'Tetragonal grains near a crack tip transform to monoclinic with a volume increase, squeezing the crack shut',
-      'The zirconia melts at the crack tip',
-      'Zirconia becomes metallic under stress',
-      'The crack is filled by glass',
+      'Grains near the crack turn monoclinic and expand, squeezing it shut',
+      'Zirconia melts locally at the crack tip, and the liquid heals the crack',
+      'Stress makes the zirconia metallic, so the crack tip blunts plastically',
+      'Yttria particles at the crack tip pin it in place like precipitates',
     ],
     answer: 0,
     explanation:
@@ -145,10 +145,10 @@ const sintering: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the driving force for sintering?',
     options: [
-      'Reducing the total surface energy by reducing surface area',
-      'Melting the whole powder',
-      'Applying an electric current',
-      'Increasing porosity',
+      'Lowering the total surface energy',
+      'Melting the powder at the particle contacts',
+      'The pressure applied when the powder is compacted',
+      'Raising the density of dislocations in the particles',
     ],
     answer: 0,
     explanation:
@@ -182,10 +182,10 @@ const sintering: Question[] = [
     type: 'multiple_choice',
     prompt: 'What happens in the three stages of solid-state sintering?',
     options: [
-      'Necks form between particles → open pore channels shrink → isolated closed pores are eliminated',
-      'Melting → pouring → solidifying',
-      'Pressing → cutting → polishing',
-      'Grain growth → cracking → densification',
+      'Necks form → open pore channels shrink → closed pores disappear',
+      'Particles melt → liquid fills the gaps → the part solidifies',
+      'Pores grow → grains coarsen → the part cracks and densifies',
+      'Binder burns out → powder recrystallizes → grains grow freely',
     ],
     answer: 0,
     explanation:
@@ -206,10 +206,10 @@ const sintering: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is grain growth controlled during final-stage sintering?',
     options: [
-      'Fast-moving grain boundaries can leave pores trapped inside grains, where they are almost impossible to remove',
-      'Grain growth always increases density',
-      'Larger grains make ceramics tougher in all cases',
-      'Grain growth has no effect on pores',
+      'Fast-moving boundaries can trap pores inside grains for good',
+      'Grain growth always raises density, so it must be maximized',
+      'Large grains make every ceramic tougher, so growth is encouraged',
+      'Grain growth closes pores, so it is controlled to keep some porosity',
     ],
     answer: 0,
     explanation:
@@ -221,10 +221,10 @@ const sintering: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is liquid-phase sintering?',
     options: [
-      'A small amount of liquid wets the particles and speeds up rearrangement and densification',
-      'The whole part is melted and cast',
-      'Sintering in a water bath',
-      'Sintering without any heating',
+      'A little liquid wets the particles and speeds up densification',
+      'The whole part is melted and then cast into its final shape',
+      'The powder is sintered in water to keep its temperature down',
+      'The powder is pressed so hard that it densifies with no heat at all',
     ],
     answer: 0,
     explanation:
@@ -236,10 +236,10 @@ const sintering: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does hot pressing add to sintering?',
     options: [
-      'Applied pressure during heating, giving higher density at lower temperature',
-      'A magnetic field',
-      'A coating',
-      'Faster cooling',
+      'Pressure during heating: denser parts at lower temperature',
+      'A magnetic field that lines up the grains as they grow',
+      'A protective coating that keeps oxygen away from the powder',
+      'Faster cooling, so the grains have no time to grow',
     ],
     answer: 0,
     explanation:
@@ -279,10 +279,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is a glass?',
     options: [
-      'An amorphous solid with no long-range atomic order',
-      'A polycrystalline ceramic',
-      'A metal alloy',
-      'A liquid at room temperature',
+      'An amorphous solid with no long-range order',
+      'A ceramic made of many very small crystals',
+      'A metal alloy cooled too fast to crystallize',
+      'A very slowly flowing liquid at room temperature',
     ],
     answer: 0,
     explanation:
@@ -294,10 +294,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the glass transition temperature?',
     options: [
-      'The temperature where a supercooled liquid becomes a rigid glass, seen as a change in slope of volume vs temperature',
-      'The melting point of the crystal',
-      'The boiling point',
-      'The temperature where glass becomes metallic',
+      'Where a supercooled liquid becomes a rigid glass on cooling',
+      'The temperature at which the crystalline form of the glass melts',
+      'The temperature at which glass starts to crystallize when heated',
+      'The lowest temperature at which glass can be blown into shape',
     ],
     answer: 0,
     explanation:
@@ -309,10 +309,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does adding Na₂O to silica glass do, as in soda-lime glass?',
     options: [
-      'It acts as a network modifier: it breaks Si–O–Si bridges and lowers viscosity and working temperature',
-      'It makes the glass crystalline',
-      'It raises the melting point a lot',
-      'It turns the glass into a metal',
+      'It breaks Si–O–Si bridges, lowering viscosity and working temperature',
+      'It joins silica tetrahedra into longer chains, raising the viscosity',
+      'It makes the glass crystallize into quartz as it cools',
+      'It raises the melting point, so the glass can be used hotter',
     ],
     answer: 0,
     explanation:
@@ -346,10 +346,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does thermal tempering strengthen glass?',
     options: [
-      'Rapid air cooling of the surface leaves it in compression and the core in tension, so surface flaws are held closed',
-      'It makes the glass crystalline',
-      'It removes all flaws',
-      'It adds a polymer coating',
+      'Fast surface cooling puts the surface in compression',
+      'It crystallizes the glass surface into a tough ceramic layer',
+      'Slow cooling removes all the flaws from the glass surface',
+      'It adds a thin polymer film that holds surface cracks closed',
     ],
     answer: 0,
     explanation:
@@ -370,10 +370,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why can glass-ceramic cooktops survive sudden temperature changes?',
     options: [
-      'Their thermal expansion is close to zero, so thermal stresses are tiny',
-      'They are very thick',
-      'They conduct heat like copper',
-      'They are made of metal',
+      'Their thermal expansion is almost zero, so stresses stay tiny',
+      'They are so thick that heat cannot reach the far side quickly',
+      'They conduct heat as well as copper, so they never get hot spots',
+      'A metal layer inside them carries the thermal stresses instead',
     ],
     answer: 0,
     explanation:
@@ -385,10 +385,10 @@ const glass: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does annealing a glass do?',
     options: [
-      'Relieves internal thermal stresses by holding near the annealing point and then cooling slowly',
-      'Makes the glass crystalline',
-      'Makes the glass harder by quenching',
-      'Melts the glass',
+      'Relieves internal stresses by holding near the annealing point, then cooling slowly',
+      'Turns the glass partly crystalline, so it becomes stronger',
+      'Quenches the surface to make it harder than the core',
+      'Remelts the surface to heal scratches',
     ],
     answer: 0,
     explanation:
@@ -414,10 +414,10 @@ const refractories: Question[] = [
     type: 'multiple_choice',
     prompt: 'What makes a material a refractory?',
     options: [
-      'It keeps its strength and stability at high temperature and resists attack by molten metal and slag',
-      'It conducts electricity well',
-      'It melts at a low temperature',
-      'It is transparent',
+      'It stays strong and stable when hot and resists molten metal and slag',
+      'It conducts electricity, so it can heat the furnace from the inside',
+      'It melts at a low temperature and seals the gaps in a furnace lining',
+      'It is transparent, so operators can watch the melt through it',
     ],
     answer: 0,
     explanation:
@@ -479,10 +479,10 @@ const refractories: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which combination of properties gives good thermal shock resistance?',
     options: [
-      'Low thermal expansion, high thermal conductivity and high strength or toughness',
-      'High thermal expansion and low conductivity',
-      'High density only',
-      'Low strength and high expansion',
+      'Low expansion, high conductivity and high strength or toughness',
+      'High expansion and low conductivity, so heat stays at the surface',
+      'High density, whatever the expansion or the conductivity',
+      'Low strength, so small cracks relieve stress before it builds up',
     ],
     answer: 0,
     explanation:
@@ -515,10 +515,10 @@ const refractories: Question[] = [
     type: 'multiple_choice',
     prompt: 'Where is highly porous insulating firebrick used in a furnace?',
     options: [
-      'As a backup layer behind the dense working lining, to reduce heat loss',
-      'In direct contact with molten slag',
-      'As the hearth under molten metal',
-      'As electrical wiring',
+      'As a backup layer behind the dense lining, to cut heat loss',
+      'In direct contact with molten slag, where its pores absorb the slag',
+      'As the hearth under molten metal, where it carries the heaviest load',
+      'On the outside of the furnace shell, as a decorative cladding',
     ],
     answer: 0,
     explanation:

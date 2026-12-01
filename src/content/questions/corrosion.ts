@@ -36,10 +36,10 @@ const electrochem: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which four elements are needed for a corrosion cell to work?',
     options: [
-      'An anode, a cathode, an electrolyte and an electrical connection between them',
-      'Heat, light, oxygen and pressure',
-      'Only water',
-      'Only a metal',
+      'Anode, cathode, electrolyte and an electrical path between them',
+      'Heat, light, oxygen and pressure acting on the metal together',
+      'Two different metals, salt and a temperature difference',
+      'A metal surface, moisture, oxygen and a source of stress',
     ],
     answer: 0,
     explanation:
@@ -82,10 +82,10 @@ const electrochem: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is passivity?',
     options: [
-      'A very thin, protective oxide film forms on the metal and greatly slows corrosion',
-      'The metal stops conducting electricity',
-      'The metal becomes radioactive',
-      'The metal dissolves faster',
+      'A thin protective oxide film forms and slows corrosion',
+      'The metal stops conducting electricity at its surface',
+      'The metal becomes noble, like gold, all the way through',
+      'The metal dissolves faster but evenly over its surface',
     ],
     answer: 0,
     explanation:
@@ -108,10 +108,10 @@ const electrochem: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does dissolved oxygen matter so much for steel corroding in neutral water?',
     options: [
-      'Oxygen reduction is the main cathode reaction, so oxygen supply often controls the corrosion rate',
-      'Oxygen makes the water acidic',
-      'Oxygen forms a perfect barrier on steel',
-      'Oxygen has no effect',
+      'Its reduction is the main cathode reaction, so supply sets the rate',
+      'It makes neutral water acidic, which attacks the steel directly',
+      'It forms a perfect barrier film on steel, so it stops corrosion',
+      'It has little effect; dissolved salts control the corrosion rate',
     ],
     answer: 0,
     explanation:
@@ -152,10 +152,10 @@ const forms: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why can type 304 stainless steel suffer intergranular corrosion next to a weld?',
     options: [
-      'Chromium carbides form at grain boundaries at about 500–800 °C, depleting the nearby metal of chromium',
-      'Welding adds copper to the grain boundaries',
-      'The weld becomes magnetic',
-      'Grain boundaries become more noble',
+      'Chromium carbides form at grain boundaries and deplete nearby chromium',
+      'Welding adds copper to the grain boundaries, which then corrode',
+      'The heat makes the weld zone magnetic, which attracts corrosion',
+      'The grain boundaries become more noble than the grains around them',
     ],
     answer: 0,
     explanation:
@@ -167,10 +167,10 @@ const forms: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does SCC need in order to happen?',
     options: [
-      'A tensile stress, a susceptible alloy and a specific environment, all at once',
-      'Only high temperature',
-      'Only compressive stress',
-      'Any metal in any water',
+      'Tensile stress, a susceptible alloy and a specific environment',
+      'High temperature alone, whatever the stress or environment',
+      'Compressive stress combined with any kind of water',
+      'A coarse grain size and a cyclic load at room temperature',
     ],
     answer: 0,
     explanation:
@@ -201,10 +201,10 @@ const forms: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is erosion–corrosion?',
     options: [
-      'Accelerated attack where a moving fluid wears away the protective film, often at bends and high velocities',
-      'Corrosion in still air',
-      'Corrosion only at grain boundaries',
-      'Oxidation at high temperature',
+      'Fast flow wears away the protective film, speeding attack',
+      'Corrosion in still, humid air without any liquid flow',
+      'Corrosion that follows only the grain boundaries',
+      'Oxidation of a metal surface at high temperature',
     ],
     answer: 0,
     explanation:
@@ -238,10 +238,10 @@ const forms: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is hydrogen embrittlement?',
     options: [
-      'Atomic hydrogen enters a metal (especially high-strength steel) and causes brittle cracking under stress',
-      'Hydrogen gas makes metals stronger',
-      'Water freezing in cracks',
-      'Rust forming in dry air',
+      'Hydrogen entering a metal causes brittle cracking under stress',
+      'Hydrogen gas makes metals stronger but harder to machine',
+      'Water freezing inside cracks and splitting the metal apart',
+      'Rust forming on steel in dry air that contains hydrogen',
     ],
     answer: 0,
     explanation:
@@ -312,10 +312,10 @@ const oxidation: Question[] = [
     type: 'multiple_choice',
     prompt: 'What controls the rate when oxidation follows parabolic kinetics?',
     options: [
-      'Diffusion of ions (or electrons) through the growing oxide scale',
-      'The supply of liquid water',
-      'The color of the oxide',
-      'Nothing; the rate is constant',
+      'Diffusion of ions through the growing scale',
+      'The supply of liquid water to the surface',
+      'The rate at which oxygen reaches the outer surface of the scale',
+      'Nothing; the scale grows at a constant rate',
     ],
     answer: 0,
     explanation:
@@ -328,9 +328,9 @@ const oxidation: Question[] = [
     prompt: 'Why are chromium and aluminum added to heat-resistant alloys?',
     options: [
       'They form slow-growing, protective Cr₂O₃ or Al₂O₃ scales',
-      'They lower the melting point',
-      'They make the alloy magnetic',
-      'They make the oxide scale porous',
+      'They lower the melting point, so the alloy is easier to cast',
+      'They make the alloy magnetic, which keeps oxygen away',
+      'They make the scale porous, so stresses can escape',
     ],
     answer: 0,
     explanation:
@@ -362,10 +362,10 @@ const oxidation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is thermal cycling hard on oxide scales?',
     options: [
-      'Different expansion of metal and oxide creates stresses that crack and spall the scale, exposing fresh metal',
-      'Cycling makes the oxide thicker and safer',
-      'Oxides expand more than metals',
-      'Cycling stops diffusion',
+      'Mismatched expansion cracks and spalls the scale',
+      'Cycling makes the scale thicker and therefore more protective',
+      'Each cycle melts a little of the scale, which then flows away',
+      'Cooling stops diffusion, so the scale dissolves back into the metal',
     ],
     answer: 0,
     explanation:
@@ -377,10 +377,10 @@ const oxidation: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is hot corrosion in gas turbines?',
     options: [
-      'Accelerated attack when molten salt deposits, such as sodium sulfate, dissolve the protective oxide',
-      'Corrosion of cold parts by rainwater',
-      'Normal slow oxidation',
-      'Fatigue cracking',
+      'Molten salt deposits dissolve the protective oxide',
+      'Rainwater corroding the cold parts of the engine',
+      'Normal slow oxidation of the blades in hot air',
+      'Fatigue cracks growing from oxidized surfaces',
     ],
     answer: 0,
     explanation:
@@ -392,10 +392,10 @@ const oxidation: Question[] = [
     type: 'multiple_choice',
     prompt: 'Above about 1000 °C, why are alumina-forming alloys preferred over chromia-forming alloys?',
     options: [
-      'Cr₂O₃ reacts further to form volatile CrO₃, so the chromia scale thins out',
-      'Alumina melts at a lower temperature',
-      'Chromium becomes radioactive',
-      'Chromia scales become porous at room temperature',
+      'Cr₂O₃ turns into volatile CrO₃, thinning the scale',
+      'Alumina melts at a lower temperature, sealing the surface',
+      'Chromia stops growing, so it no longer heals when cracked',
+      'Aluminum diffuses more slowly, so it stays in the alloy longer',
     ],
     answer: 0,
     explanation:
@@ -410,10 +410,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does cathodic protection with a sacrificial anode work?',
     options: [
-      'A more active metal such as zinc or magnesium is connected to the structure and corrodes instead of it',
-      'A more noble metal is attached and corrodes',
-      'The structure is painted',
-      'The structure is heated',
+      'A more active metal is connected and corrodes instead',
+      'A more noble metal is attached and corrodes in its place',
+      'Paint on the structure blocks current between anode and cathode',
+      'The anode heats the structure, which drives off moisture',
     ],
     answer: 0,
     explanation:
@@ -425,10 +425,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does impressed-current cathodic protection work?',
     options: [
-      'An external DC power supply drives current so that the structure is made the cathode',
-      'A battery heats the structure',
-      'Zinc paint is applied',
-      'The structure is insulated from the ground',
+      'A DC supply drives current so the structure becomes the cathode',
+      'A battery heats the structure above the dew point to keep it dry',
+      'A current makes the structure the anode, so it passivates',
+      'Zinc is sprayed on continuously by an electric arc',
     ],
     answer: 0,
     explanation:
@@ -440,10 +440,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is galvanized steel still protected where the zinc coating is scratched?',
     options: [
-      'Zinc is more active than iron, so it corrodes sacrificially and protects the exposed steel',
-      'Zinc is more noble than iron',
-      'Scratches heal by themselves',
-      'Zinc is an insulator',
+      'Zinc is more active, so it corrodes and protects the steel',
+      'Zinc is more noble, so the steel next to it becomes passive',
+      'Zinc flows into the scratch and seals it within a few hours',
+      'Zinc insulates the steel electrically, so no current can flow',
     ],
     answer: 0,
     explanation:
@@ -464,10 +464,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'What are corrosion inhibitors?',
     options: [
-      'Chemicals added in small amounts to the environment that slow corrosion, for example by forming a film on the metal',
-      'Metals that corrode first',
-      'Paints only',
-      'Acids that clean the surface',
+      'Small additions to the environment that slow corrosion',
+      'Metals that are attached to a structure and corrode first',
+      'Thick paint layers that keep water away from the metal',
+      'Acids that clean rust away before the metal is coated',
     ],
     answer: 0,
     explanation:
@@ -490,10 +490,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does anodizing aluminum do?',
     options: [
-      'Thickens the protective aluminum oxide layer electrochemically',
-      'Coats the aluminum with zinc',
-      'Removes all oxide from the surface',
-      'Makes the aluminum magnetic',
+      'Thickens the protective oxide layer electrochemically',
+      'Coats the aluminum with a thin layer of zinc',
+      'Removes all oxide so the bare metal can be painted',
+      'Hardens the aluminum below the surface by heat treatment',
     ],
     answer: 0,
     explanation:
@@ -505,10 +505,10 @@ const protection: Question[] = [
     type: 'multiple_choice',
     prompt: 'Which is a good corrosion-conscious design practice?',
     options: [
-      'Avoid crevices and dissimilar metal contact, and allow water to drain',
-      'Use small anodes connected to large cathodes',
-      'Leave pockets where water can collect',
-      'Join copper and steel directly in seawater',
+      'Avoid crevices and dissimilar metals; let water drain',
+      'Connect small anodes to large cathodes so the anodes last longer',
+      'Leave pockets where water can collect, to keep the surface wet evenly',
+      'Join copper and steel directly in seawater for a better electrical path',
     ],
     answer: 0,
     explanation:

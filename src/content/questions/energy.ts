@@ -12,10 +12,10 @@ const battery: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does a lithium-ion battery store and release energy?',
     options: [
-      'Lithium ions shuttle between two host electrodes (intercalation) through an electrolyte, while electrons flow through the external circuit',
-      'Lithium metal burns inside the cell',
-      'Electrons are stored in the electrolyte',
-      'The electrodes melt and resolidify',
+      'Li⁺ ions move between two host electrodes while electrons go round the circuit',
+      'Lithium metal slowly burns inside the cell, releasing energy as electricity',
+      'Electrons are stored in the electrolyte and released when a load is connected',
+      'The electrodes melt and resolidify on each charge, storing latent heat',
     ],
     answer: 0,
     explanation:
@@ -41,10 +41,10 @@ const battery: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the SEI?',
     options: [
-      'A thin layer formed on the anode in the first cycles from electrolyte breakdown; it lets Li⁺ through but blocks further electrolyte reaction',
-      'A type of cathode',
-      'A battery management chip',
-      'The metal case',
+      'A thin film from electrolyte breakdown that passes Li⁺ but blocks more reaction',
+      'A ceramic cathode layer that stores most of the lithium in the cell',
+      'The microchip that measures voltage and prevents overcharging',
+      'The porous plastic separator that keeps the electrodes apart',
     ],
     answer: 0,
     explanation:
@@ -56,10 +56,10 @@ const battery: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is LFP considered safer than layered oxide cathodes?',
     options: [
-      'Its olivine structure with strong P–O bonds does not release oxygen easily when overheated',
-      'It has the highest voltage',
-      'It contains no lithium',
-      'It is liquid',
+      'Its strong P–O bonds keep it from releasing oxygen when hot',
+      'It has the highest voltage of any common cathode material',
+      'It contains no lithium, so nothing in it can catch fire',
+      'It is a liquid, so it absorbs heat as the cell warms up',
     ],
     answer: 0,
     explanation:
@@ -82,10 +82,10 @@ const battery: Question[] = [
     type: 'multiple_choice',
     prompt: 'Silicon anodes can store about ten times more lithium than graphite. What is their main problem?',
     options: [
-      'Silicon swells by roughly 300% when fully lithiated, so particles crack and the SEI keeps re-forming',
-      'Silicon does not react with lithium',
-      'Silicon is too heavy',
-      'Silicon is a metal',
+      'It swells about 300%, so particles crack and the SEI keeps re-forming',
+      'Silicon does not react with lithium at room temperature',
+      'Silicon is far denser than graphite, so cells become too heavy',
+      'Silicon is a metal, so it short-circuits the cell',
     ],
     answer: 0,
     explanation:
@@ -117,10 +117,10 @@ const battery: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the main appeal of solid-state electrolytes?',
     options: [
-      'They replace flammable liquid electrolytes and may allow lithium metal anodes with much higher energy density',
-      'They are cheaper to make than any liquid',
-      'They conduct electrons well',
-      'They make batteries heavier on purpose',
+      'They replace flammable liquids and may allow lithium metal anodes',
+      'They are cheaper to make than any liquid electrolyte in use today',
+      'They conduct electrons well, which lowers the internal resistance',
+      'They work only at high temperature, which speeds up charging',
     ],
     answer: 0,
     explanation:
@@ -163,10 +163,10 @@ const fuelCells: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do PEMFCs need platinum catalysts while SOFCs usually do not?',
     options: [
-      'At about 80 °C reactions are slow and need a very active catalyst; at SOFC temperatures, reactions are fast with cheaper materials such as nickel',
-      'Platinum conducts oxide ions',
-      'SOFCs do not use any electrodes',
-      'Platinum melts at SOFC temperatures',
+      'At about 80 °C reactions are slow and need a very active catalyst',
+      'Platinum conducts oxide ions, which only low-temperature cells need',
+      'SOFCs have no electrodes, so they need no catalyst at all',
+      'Platinum would melt at the operating temperature of an SOFC',
     ],
     answer: 0,
     explanation:
@@ -198,10 +198,10 @@ const fuelCells: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why does adding yttria to zirconia make it an oxide-ion conductor?',
     options: [
-      'Replacing Zr⁴⁺ with Y³⁺ creates oxygen vacancies to keep charge balance, and oxide ions hop through them',
-      'Yttrium adds free electrons',
-      'Yttria makes zirconia metallic',
-      'Yttria removes all vacancies',
+      'Y³⁺ on Zr⁴⁺ sites creates oxygen vacancies that oxide ions hop through',
+      'Yttrium adds free electrons that carry the current through the oxide',
+      'Yttria makes zirconia metallic above about 500 °C',
+      'Yttria fills the oxygen vacancies, so the lattice becomes more ordered',
     ],
     answer: 0,
     explanation:
@@ -213,10 +213,10 @@ const fuelCells: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is high-strength steel a concern for hydrogen pipelines and tanks?',
     options: [
-      'Hydrogen enters the steel and causes hydrogen embrittlement, lowering ductility and fatigue resistance',
-      'Hydrogen makes steel melt',
-      'Hydrogen is a lubricant',
-      'Hydrogen does not interact with metals',
+      'Hydrogen enters the steel and embrittles it',
+      'Hydrogen dissolves the steel\'s protective oxide and corrodes it fast',
+      'Hydrogen is a lubricant, so bolted joints slowly work loose',
+      'Hydrogen does not interact with metals, so tanks become too heavy',
     ],
     answer: 0,
     explanation:
@@ -281,10 +281,10 @@ const pv: Question[] = [
     type: 'multiple_choice',
     prompt: 'How does a solar cell produce electricity?',
     options: [
-      'Photons with enough energy excite electrons across the band gap, and the p–n junction separates the electrons and holes',
-      'Sunlight heats a wire',
-      'Photons push the atoms',
-      'Light melts the silicon',
+      'Photons excite electrons across the gap; the junction separates the charges',
+      'Sunlight heats a junction of two metals, which makes a voltage',
+      'Photons push atoms along the silicon, carrying charge with them',
+      'Light melts a thin surface layer, which releases trapped electrons',
     ],
     answer: 0,
     explanation:
@@ -296,10 +296,10 @@ const pv: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why can photons with energy below the band gap not produce current in a solar cell?',
     options: [
-      'They do not have enough energy to lift an electron across the gap, so they pass through or are absorbed as heat',
-      'They are always reflected',
-      'They produce too much current',
-      'They destroy the junction',
+      'They have too little energy to lift an electron across the gap',
+      'They are always reflected by the anti-reflection coating',
+      'They produce so much current that the cell overheats',
+      'They damage the p–n junction, so the cell switches them off',
     ],
     answer: 0,
     explanation:
@@ -331,10 +331,10 @@ const pv: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why do crystalline silicon cells need wafers about 100–200 µm thick, while thin-film cells can be only a few micrometers thick?',
     options: [
-      'Silicon has an indirect band gap and absorbs light weakly; materials like CdTe have a direct gap and absorb strongly',
-      'Silicon is transparent to all light',
-      'Thin films are always more efficient',
-      'Thicker wafers are cheaper',
+      'Silicon has an indirect gap and absorbs weakly; CdTe absorbs strongly',
+      'Silicon is transparent to visible light, so it must be very thick',
+      'Thin films are always more efficient, so they can be made thinner',
+      'Thicker wafers cost less to cut, so silicon cells use them',
     ],
     answer: 0,
     explanation:
@@ -357,10 +357,10 @@ const pv: Question[] = [
     type: 'multiple_choice',
     prompt: 'What do surface texturing and anti-reflection coatings on solar cells do?',
     options: [
-      'Reduce reflection and trap more light inside the cell',
-      'Make the cell stronger',
-      'Increase the band gap',
-      'Cool the cell',
+      'Cut reflection and trap more light',
+      'Make the cell stronger against hail',
+      'Raise the band gap of the silicon',
+      'Keep the cell cool in strong sunlight',
     ],
     answer: 0,
     explanation:
@@ -372,10 +372,10 @@ const pv: Question[] = [
     type: 'multiple_choice',
     prompt: 'What is the biggest obstacle for perovskite solar cells?',
     options: [
-      'Long-term stability: they degrade with moisture, heat and light',
-      'They have very low efficiency',
-      'They need extremely pure silicon',
-      'They cannot absorb visible light',
+      'They degrade with moisture, heat and light',
+      'Their efficiency is still below that of amorphous silicon',
+      'They need extremely pure silicon wafers underneath',
+      'They cannot absorb visible light at all',
     ],
     answer: 0,
     explanation:
@@ -415,10 +415,10 @@ const nuclear: Question[] = [
     type: 'multiple_choice',
     prompt: 'What does a fast neutron do when it hits a metal lattice?',
     options: [
-      'It knocks atoms out of their sites, creating cascades of vacancies and interstitials',
-      'It makes the metal transparent',
-      'It has no effect',
-      'It instantly melts the metal',
+      'Knocks atoms off their sites in cascades of vacancies and interstitials',
+      'Ionizes the atoms, which makes the metal transparent to light',
+      'Passes straight through without disturbing the lattice at all',
+      'Fuses with an atom, which instantly melts the surrounding metal',
     ],
     answer: 0,
     explanation:
@@ -456,10 +456,10 @@ const nuclear: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why are zirconium alloys used for fuel cladding in water-cooled reactors?',
     options: [
-      'Zirconium absorbs very few neutrons and resists corrosion in hot water',
-      'Zirconium is the strongest metal',
-      'Zirconium is the cheapest metal',
-      'Zirconium melts at a low temperature',
+      'It absorbs few neutrons and resists hot water',
+      'It is the strongest metal available at any price',
+      'It is the cheapest metal that does not rust in water',
+      'Its low melting point makes the tubes easy to seal',
     ],
     answer: 0,
     explanation:
@@ -480,10 +480,10 @@ const nuclear: Question[] = [
     type: 'multiple_choice',
     prompt: 'Why is uranium dioxide (UO₂) used as nuclear fuel instead of uranium metal?',
     options: [
-      'It has a very high melting point (about 2800 °C), is chemically stable and holds fission products well',
-      'It conducts heat better than metal',
-      'It is lighter',
-      'It is not radioactive',
+      'Very high melting point, chemical stability, holds fission products',
+      'It conducts heat much better than uranium metal does',
+      'It is much lighter than uranium metal, so rods weigh less',
+      'Oxygen makes it non-radioactive until it is inside the reactor',
     ],
     answer: 0,
     explanation:
@@ -507,10 +507,10 @@ const nuclear: Question[] = [
     type: 'multiple_choice',
     prompt: 'How do ODS steels resist radiation damage?',
     options: [
-      'Very fine, stable oxide nanoparticles trap helium and defects and keep the microstructure stable',
-      'They contain no iron',
-      'They absorb all neutrons',
-      'They are amorphous',
+      'Fine stable oxide particles trap helium and defects',
+      'They contain no iron, so neutrons cannot displace atoms',
+      'They absorb all neutrons before they reach the lattice',
+      'They are amorphous, so there is no lattice to damage',
     ],
     answer: 0,
     explanation:
@@ -522,10 +522,10 @@ const nuclear: Question[] = [
     type: 'multiple_choice',
     prompt: 'Where does helium in irradiated metals come from, and why is it harmful?',
     options: [
-      'Nuclear reactions (transmutation) produce helium atoms, which collect in bubbles at grain boundaries and embrittle the metal',
-      'It is added during manufacturing',
-      'It comes from the air',
-      'It makes metals stronger',
+      'Made by transmutation; it forms bubbles at grain boundaries and embrittles',
+      'Added during steelmaking; it makes the metal harder to weld later',
+      'Absorbed from the air; it makes the metal stronger but less ductile',
+      'Released from the coolant; it corrodes the metal from the surface',
     ],
     answer: 0,
     explanation:
