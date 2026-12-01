@@ -8,6 +8,9 @@ import { forNode } from './build'
 const ht = forNode('heat-treatment-steels')
 const tt = forNode('ttt-cct')
 const mt = forNode('martensitic-transformations')
+const fg = forNode('fractography')
+const fl = forNode('fracture-toughness')
+const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
 
@@ -27,4 +30,16 @@ export const microQuestions: Question[] = [
   ht.im('mi-06', 'How does the hardness of this kind of structure usually compare with pearlite and martensite in the same steel?', 'bainite_doitpoms_135',
     ['Between pearlite and martensite', 'Softer than coarse pearlite', 'Harder than fresh martensite', 'Equal to spheroidite'], 0,
     'Bainite has much finer features than pearlite but is not as supersaturated with carbon as martensite, so its hardness lies between them, usually with good toughness.'),
+  fg.im('mi-07', 'This notched bar broke suddenly on impact. Which fracture type does its surface show?', 'cleavage_doitpoms_75', FRACTURE, 1,
+    'Flat, shiny facets with straight steps, crossing whole grains, are **cleavage**: the crack split the crystals along low-index planes with little plastic work.'),
+  fg.im('mi-08', 'Which fracture type does this steel impact specimen show?', 'intergranular_doitpoms_146', FRACTURE, 2,
+    'The surface is made of rounded, many-sided grain faces, like a pile of stones: the crack ran **along the grain boundaries**, a sign of weakened boundaries (for example temper embrittlement or segregated impurities).'),
+  fg.im('mi-09', 'Which fracture type does this copper bar show?', 'dimples_doitpoms_142', FRACTURE, 0,
+    'Cup-shaped hollows all over the surface are **dimples**: voids opened at particles, grew and joined up (microvoid coalescence), the mark of ductile fracture.'),
+  fl.im('mi-10', 'How much energy did this fracture absorb, compared with a cleavage fracture of a similar part?', 'dimples_doitpoms_142',
+    ['Much more: voids grew by plastic flow', 'Much less: the crack ran straight through', 'About the same: only the path differs', 'None: dimples form after the fracture'], 0,
+    'Every dimple is a void that grew by plastic deformation, so ductile fracture absorbs far more energy than cleavage, which splits crystals with little plastic work.'),
+  fl.im('mi-11', 'A steel part shows this surface after breaking in service. What is a likely cause to check?', 'intergranular_doitpoms_146',
+    ['Grain boundaries weakened by segregation', 'Too much plastic stretching before failure', 'The load was applied far too slowly', 'The part was made far too tough'], 0,
+    'Intergranular fracture in steel points to weak boundaries: temper embrittlement (P, Sb, Sn segregation), hydrogen embrittlement, or grain-boundary films or precipitates.'),
 ]
