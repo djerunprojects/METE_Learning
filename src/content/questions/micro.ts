@@ -18,6 +18,7 @@ const mg = forNode('microstructure-grains')
 const pd = forNode('phase-diagrams')
 const ps = forNode('polymer-structure')
 const fcx = forNode('fiber-composites')
+const sn = forNode('sintering')
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -94,4 +95,10 @@ export const microQuestions: Question[] = [
   fcx.im('mi-27', 'What kind of composite does this section show?', 'woven_doitpoms_670',
     ['Woven continuous fibre bundles', 'Randomly placed short fibres', 'Particles in a metal matrix', 'A single unreinforced polymer'], 0,
     'The regular bands are bundles (tows) of **continuous fibres** woven in two directions, seen in cross-section and along their length. Weaving gives good stiffness and strength in both in-plane directions.'),
+  sn.im('mi-28', 'This salt powder was heated below its melting point. What are the narrow bridges joining the particles?', 'sintering_doitpoms_628',
+    ['Sintering necks formed by diffusion', 'Liquid that melted and froze again', 'Glue added to bind the powder', 'Cracks from cooling too fast'], 0,
+    'Atoms diffuse toward the contacts to lower the total surface energy, growing **necks** between particles. This is the first stage of **sintering**, well below the melting point.'),
+  sn.im('mi-29', 'The particles here joined but the pores stayed open. What would help the compact become denser?', 'sintering_doitpoms_628',
+    ['Higher temperature or finer powder', 'Lower temperature and a shorter time', 'Coarser particles with less contact', 'Cooling the powder before heating it'], 0,
+    'Densification needs grain-boundary and lattice diffusion, which speed up at higher temperature, and finer powders have more surface energy to drive it. Pressure (hot pressing) also helps.'),
 ]

@@ -196,6 +196,17 @@ export const photos = {
     license: CC_NC_SA,
     licenseUrl: CC_NC_SA_URL,
   },
+  sintering_doitpoms_628: {
+    id: 'sintering_doitpoms_628',
+    file: 'micrographs/ceramic-sintering.webp',
+    alt: 'Scanning electron micrograph of a partly sintered salt (NaCl) powder compact (scale bar 140 µm).',
+    shows: 'Sintered salt (NaCl) particles joined by necks',
+    author: 'J A Curran',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=628',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof photos
