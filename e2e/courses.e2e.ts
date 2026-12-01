@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { answerOne, closeToast, fresh, playQuiz, PROGRESS_KEY } from './helpers'
+import { PROGRESS_KEY, answerOne, closeToast, fresh, openTab, playQuiz } from './helpers'
 
 test.describe('Course paths', () => {
   test('switch from the tree, add a course to My courses and see it on Home', async ({ page }) => {
@@ -17,7 +17,7 @@ test.describe('Course paths', () => {
     await expect(page.getByRole('button', { name: 'In my courses' })).toHaveAttribute('aria-pressed', 'true')
     const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), PROGRESS_KEY)
     expect(saved.courses).toEqual(['mete303'])
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Home', exact: true }).click()
+    await openTab(page, 'Home')
     await expect(page.locator('.home-course')).toContainText('METE 303')
   })
 

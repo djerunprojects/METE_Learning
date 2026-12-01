@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { levelInfo } from '../game/levels'
 import { Icon } from './Icon'
 
@@ -92,5 +93,57 @@ export function PlayerBar({
         </div>
       </nav>
     </header>
+  )
+}
+
+/** Phones: a bottom tab bar within thumb reach. "More" opens a small sheet with the remaining sections. */
+export function BottomNav({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+  const [open, setOpen] = useState(false)
+  const sheet = useRef<HTMLDivElement>(null)
+  const moreActive = tab === 'tools' || tab === 'cases' || tab === 'settings'
+  useEffect(() => {
+    if (!open) return
+    sheet.current?.querySelector<HTMLButtonElement>('button')?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+  const go = (t: Tab) => {
+    setOpen(false)
+    onTab(t)
+  }
+  const item = (id: Tab, label: string, icon: string) => (
+    <button key={id} type="button" className={`bottom-tab${tab === id ? ' is-active' : ''}`} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}>
+      <Icon name={icon} size={22} />
+      <span>{label}</span>
+    </button>
+  )
+  return (
+    <>
+      {open && <div className="bottom-scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
+      {open && (
+        <div className="bottom-sheet" ref={sheet} role="dialog" aria-label="More sections">
+          {item('tools', 'Tools', 'tool')}
+          {item('cases', 'Case studies', 'clipboard')}
+          {item('settings', 'Settings', 'settings')}
+        </div>
+      )}
+      <nav className="bottom-nav" aria-label="Sections (phone)">
+        {item('home', 'Home', 'home')}
+        {item('tree', 'Tree', 'tree')}
+        {item('skills', 'Skills', 'award')}
+        {item('library', 'Library', 'book')}
+        <button
+          type="button"
+          className={`bottom-tab${moreActive || open ? ' is-active' : ''}`}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <Icon name="more" size={22} />
+          <span>More</span>
+        </button>
+      </nav>
+    </>
   )
 }

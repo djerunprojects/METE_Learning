@@ -109,6 +109,9 @@ const PATHS: Record<string, ReactNode> = {
     </>
   ),
   play: <path d="m7 4 13 8-13 8z" />,
+  list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
+  'chevron-right': <path d="m9 18 6-6-6-6" />,
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" />,
   thermometer: <path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0zM12 9v8" />,
   bar: (
     <>

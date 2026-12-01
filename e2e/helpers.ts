@@ -10,6 +10,8 @@ export async function fresh(page: Page, progress?: object) {
       if (sessionStorage.getItem('e2e-init')) return
       sessionStorage.setItem('e2e-init', '1')
       localStorage.clear()
+      // Tests skip the first-run welcome unless they ask for it.
+      if (!sessionStorage.getItem('e2e-welcome')) localStorage.setItem('mete-learning-welcomed', '1')
       if (value) localStorage.setItem(key, value)
     },
     [PROGRESS_KEY, progress ? JSON.stringify(progress) : ''] as const,
@@ -82,4 +84,27 @@ export async function layoutIssues(page: Page) {
     }
     return issues
   })
+}
+
+/** Opens a main section the way a user would: top tabs on wide screens, the bottom bar (or its More sheet) on phones. */
+export async function openTab(page: Page, name: 'Home' | 'Skill tree' | 'My skills' | 'Library' | 'Tools' | 'Case studies' | 'Settings') {
+  const top = page.getByRole('navigation', { name: 'Sections', exact: true })
+  if (await top.isVisible()) {
+    await top.getByRole('button', { name, exact: true }).click()
+    return
+  }
+  const bottom = page.getByRole('navigation', { name: 'Sections (phone)' })
+  const short: Record<string, string> = { 'Skill tree': 'Tree', 'My skills': 'Skills' }
+  const direct = bottom.getByRole('button', { name: short[name] ?? name, exact: true })
+  if (await direct.count()) {
+    await direct.click()
+    return
+  }
+  await bottom.getByRole('button', { name: 'More' }).click()
+  await page.getByRole('dialog', { name: 'More sections' }).getByRole('button', { name, exact: true }).click()
+}
+
+/** The tab marked as the current page, on either layout. */
+export function currentTab(page: Page) {
+  return page.locator('nav[aria-label^="Sections"]:visible .is-active')
 }

@@ -24,7 +24,7 @@ import {
   toggleCourse,
   toggleLibrary,
 } from './game/progress'
-import type { AnswerRecord, Progress, ToolId } from './game/progress'
+import type { AnswerRecord, DailyGoal, Progress, ToolId } from './game/progress'
 import { newBadges } from './game/achievements'
 import type { Achievement } from './game/achievements'
 import { applySettings, loadSettings, saveSettings } from './game/settings'
@@ -44,7 +44,7 @@ import { SkillsScreen } from './screens/SkillsScreen'
 import { TreeScreen } from './screens/TreeScreen'
 import { BadgeToast } from './ui/Badges'
 import { CrashTest, ErrorBoundary, Loading, NotFound } from './ui/ErrorBoundary'
-import { PlayerBar } from './ui/PlayerBar'
+import { BottomNav, PlayerBar } from './ui/PlayerBar'
 import type { Tab } from './ui/PlayerBar'
 import { WithBank } from './ui/WithBank'
 import { sync } from './sync'
@@ -56,6 +56,18 @@ const LibraryScreen = lazy(() => import('./screens/LibraryScreen'))
 const CoursesScreen = lazy(() => import('./screens/CoursesScreen'))
 const CheatSheet = lazy(() => import('./screens/CheatSheet'))
 const MockExam = lazy(() => import('./screens/MockExam'))
+const Welcome = lazy(() => import('./screens/Welcome'))
+
+const WELCOME_KEY = 'mete-learning-welcomed'
+/** True for a brand-new learner who has not seen (or skipped) the welcome yet. */
+function needsWelcome(p: Progress): boolean {
+  try {
+    if (localStorage.getItem(WELCOME_KEY)) return false
+  } catch {
+    return false
+  }
+  return p.xp === 0 && Object.keys(p.ranks).length === 0 && Object.keys(p.lastPlayed).length === 0
+}
 // Search loads its index (all content) the first time it opens.
 const SearchPanel = lazy(() => import('./screens/SearchPanel'))
 
@@ -143,6 +155,7 @@ function App() {
   const [saveFailed, setSaveFailed] = useState(false)
   const [settings, setSettings] = useState<Settings>(loadSettings)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [welcome, setWelcome] = useState(() => needsWelcome(initial.progress))
   const [toast, setToast] = useState<Achievement[]>(initial.fresh)
   useEffect(() => {
     if (initial.fresh.length) saveProgress(initial.progress)
@@ -351,8 +364,27 @@ function App() {
     } else openLibrary(t.view)
   }
 
+  const finishWelcome = (choice: { courses: string[]; goal: DailyGoal } | null) => {
+    try {
+      localStorage.setItem(WELCOME_KEY, '1')
+    } catch {
+      // Not critical: the welcome may show again next time.
+    }
+    setWelcome(false)
+    if (choice) {
+      let next = setDailyGoal(progress, choice.goal)
+      for (const id of choice.courses) next = toggleCourse(next, id)
+      updateProgress(next)
+    }
+  }
+
   const overlay = (
     <>
+      {welcome && route.page === 'home' && (
+        <Suspense fallback={null}>
+          <Welcome onDone={finishWelcome} />
+        </Suspense>
+      )}
       <button type="button" className="skip-link" onClick={() => focusPageHeading()}>
         Skip to content
       </button>
@@ -690,6 +722,7 @@ function App() {
         <CrashTest />
         {page()}
       </ErrorBoundary>
+      <BottomNav tab={tabOf(route) ?? tabOf(origin) ?? 'home'} onTab={goTab} />
     </>
   )
 }

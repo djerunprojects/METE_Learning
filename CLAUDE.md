@@ -100,7 +100,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Header: search (lazy `SearchPanel.tsx`, also opened with "/") and Settings (`SettingsScreen.tsx`: theme, text size,
   daily goal, backup/restore, reset, about and what's new). Achievements show on My skills and Home; a toast announces
   new badges.
-- Tabs: Home, Skill tree, My skills, Library, Tools, Case studies (phones show short labels: Tree, Skills, Cases).
+- Tabs: Home, Skill tree, My skills, Library, Tools, Case studies. On phones (≤700px) the top tabs are hidden and
+  `BottomNav` (in `ui/PlayerBar.tsx`) shows Home, Tree, Skills, Library and More (sheet: Tools, Case studies, Settings).
+  The Skill tree has a Columns/List layout switch (list = collapsible branches with the next skill highlighted; default
+  on phones; saved under `mete-learning-tree-layout`). First visit with empty progress shows `screens/Welcome.tsx`
+  (3 skippable steps: intro, pick courses, daily goal; background inert; `mete-learning-welcomed`; e2e `fresh()` skips
+  it unless `sessionStorage['e2e-welcome']`). Use `openTab()` from `e2e/helpers.ts` to switch sections in tests.
   Tools and Case studies are their own tabs (`#/tools…`, `#/cases…`) but still render inside the lazy Library
   screen; `tabOf` in `route.ts` maps their views to the tab. Old `#/library/cases…` addresses redirect.
 - Tools (Tools tab, `screens/tools/`, listed in `screens/toolsList.ts`): Compare materials, Material selection

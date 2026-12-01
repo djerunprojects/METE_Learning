@@ -13,6 +13,7 @@ import { RichText } from '../ui/RichText'
 import { ReviewCard } from '../ui/ReviewCard'
 import { Icon } from '../ui/Icon'
 import { ViewSwitch } from '../ui/ViewSwitch'
+import { nextStep } from '../game/home'
 
 const LAYERS: { layer: Layer; title: string; description: string }[] = [
   { layer: 'root', title: 'Foundations', description: 'Every path starts here.' },
@@ -115,6 +116,77 @@ function BranchColumn({ branch, ranks, onOpen }: { branch: Branch; ranks: Record
   )
 }
 
+const LAYOUT_KEY = 'mete-learning-tree-layout'
+type Layout = 'columns' | 'list'
+
+/** Columns on wide screens, a list on phones, unless the learner picked one. */
+function initialLayout(): Layout {
+  try {
+    const saved = localStorage.getItem(LAYOUT_KEY)
+    if (saved === 'columns' || saved === 'list') return saved
+  } catch {
+    // Storage blocked: use the default.
+  }
+  return window.matchMedia?.('(max-width: 700px)').matches ? 'list' : 'columns'
+}
+
+function SkillRow({ node, ranks, next, onOpen }: { node: SkillNode; ranks: Record<string, Rank>; next: boolean; onOpen: () => void }) {
+  const status = nodeStatus(node, ranks)
+  const label = status === 'locked' ? 'Locked' : status === 'available' ? 'Ready' : status === 'learned' ? 'Learned' : 'Mastered'
+  return (
+    <li>
+      <button type="button" className={`tree-row status-${status}${next ? ' is-next' : ''}`} onClick={onOpen}>
+        <StatusIcon status={status} />
+        <span className="tree-row-body">
+          <span className="node-title">
+            <RichText text={node.title} />
+          </span>
+          <span className="tree-row-status">
+            <RankPips rank={ranks[node.id] ?? 0} /> {next ? 'Up next' : label}
+          </span>
+        </span>
+        <Icon name="chevron-right" size={18} />
+      </button>
+    </li>
+  )
+}
+
+function TreeList({ ranks, nextId, onOpen }: { ranks: Record<string, Rank>; nextId: string | null; onOpen: (n: SkillNode) => void }) {
+  return (
+    <>
+      {LAYERS.map(({ layer, title }) => (
+        <section key={layer} className="tree-list-layer" aria-labelledby={`list-${layer}`}>
+          <h2 className="section-title" id={`list-${layer}`}>
+            {title}
+          </h2>
+          {branches
+            .filter((b) => b.layer === layer)
+            .map((b) => {
+              const list = nodes.filter((n) => n.branch === b.id)
+              const learned = list.filter((n) => (ranks[n.id] ?? 0) >= 1).length
+              const hasNext = list.some((n) => n.id === nextId)
+              return (
+                <details key={b.id} className="tree-branch" open={hasNext || undefined} style={{ '--c': BRANCH_COLORS[b.id] } as CSSProperties}>
+                  <summary>
+                    <span className="tree-branch-name">{b.name}</span>
+                    <span className="branch-count">
+                      {learned}/{list.length}
+                    </span>
+                  </summary>
+                  <ol className="tree-rows">
+                    {list.map((n) => (
+                      <SkillRow key={n.id} node={n} ranks={ranks} next={n.id === nextId} onOpen={() => onOpen(n)} />
+                    ))}
+                  </ol>
+                </details>
+              )
+            })}
+        </section>
+      ))}
+    </>
+  )
+}
+
 export function TreeScreen({
   progress,
   saveFailed,
@@ -133,6 +205,17 @@ export function TreeScreen({
   onCourses: () => void
 }) {
   const [openId, setOpenId] = useState<string | null>(null)
+  const [layout, setLayoutState] = useState<Layout>(initialLayout)
+  const setLayout = (l: Layout) => {
+    setLayoutState(l)
+    try {
+      localStorage.setItem(LAYOUT_KEY, l)
+    } catch {
+      // Not critical.
+    }
+  }
+  const step = nextStep(progress)
+  const nextId = step.kind === 'practice' ? step.node.id : null
   const open = openId ? nodes.find((n) => n.id === openId)! : null
   const learned = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 1).length
   const mastered = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 2).length
@@ -146,7 +229,7 @@ export function TreeScreen({
           <p>
             {learned}/{nodes.length} skills learned · {mastered} mastered. Tap a skill to see what it needs.
           </p>
-          <ul className="legend" aria-label="Legend">
+          <ul className="legend" aria-label="Legend" hidden={layout === 'list'}>
             <li><span className="legend-dot status-locked" /> Locked</li>
             <li><span className="legend-dot status-available" /> Ready</li>
             <li><span className="legend-dot status-learned" /> Learned</li>
@@ -154,6 +237,13 @@ export function TreeScreen({
             <li><span className="legend-dot is-soon" /> Coming soon</li>
             <li><span className="node-cross">+1</span> Needs a skill from another branch</li>
           </ul>
+          <div className="segmented tree-layout" role="radiogroup" aria-label="Tree layout">
+            {(['columns', 'list'] as const).map((l) => (
+              <button key={l} type="button" role="radio" aria-checked={layout === l} className={layout === l ? 'is-active' : ''} onClick={() => setLayout(l)}>
+                <Icon name={l === 'columns' ? 'layers' : 'list'} size={16} /> {l === 'columns' ? 'Columns' : 'List'}
+              </button>
+            ))}
+          </div>
           <ReviewCard count={progress.mistakes.length} onReview={onReview} />
           {saveFailed && (
             <p className="warning" role="alert">
@@ -162,7 +252,9 @@ export function TreeScreen({
           )}
         </div>
 
-        {LAYERS.map(({ layer, title, description }) => (
+        {layout === 'list' && <TreeList ranks={progress.ranks} nextId={nextId} onOpen={(n) => setOpenId(n.id)} />}
+
+        {layout === 'columns' && LAYERS.map(({ layer, title, description }) => (
           <section key={layer} className={`layer layer-${layer}`} aria-labelledby={`layer-${layer}`}>
             <div className="layer-head">
               <h2 id={`layer-${layer}`}>{title}</h2>

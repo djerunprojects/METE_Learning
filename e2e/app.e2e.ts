@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { closeToast, fresh, layoutIssues, playQuiz, PROGRESS_KEY } from './helpers'
+import { PROGRESS_KEY, closeToast, currentTab, fresh, layoutIssues, openTab, playQuiz } from './helpers'
 
 test.describe('METE Learning', () => {
   test('home loads without errors', async ({ page }) => {
@@ -46,9 +46,9 @@ test.describe('METE Learning', () => {
     await fresh(page)
     await page.goto('/')
     await closeToast(page)
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Library', exact: true }).click()
+    await openTab(page, 'Library')
     await expect(page).toHaveURL(/#\/library$/)
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Tools', exact: true }).click()
+    await openTab(page, 'Tools')
     await expect(page).toHaveURL(/#\/tools$/)
     await page.locator('.tool-card', { hasText: 'Phase diagram' }).click()
     await expect(page).toHaveURL(/#\/tools\/phase$/)
@@ -73,12 +73,12 @@ test.describe('METE Learning', () => {
     await fresh(page)
     await page.goto('/')
     await closeToast(page)
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Case studies', exact: true }).click()
+    await openTab(page, 'Case studies')
     await expect(page).toHaveURL(/#\/cases$/)
-    await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Case studies', exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(currentTab(page).first()).toContainText(/Case studies|More/)
     await page.locator('.chapter-list button').first().click()
     await expect(page).toHaveURL(/#\/cases\/[a-z0-9-]+$/)
-    await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Tools', exact: true }).click()
+    await openTab(page, 'Tools')
     await expect(page.locator('.tools-grid')).toBeVisible()
     await page.goBack()
     await expect(page).toHaveURL(/#\/cases\/[a-z0-9-]+$/)
@@ -235,7 +235,7 @@ test.describe('METE Learning', () => {
     await page.goto('/#/skills')
     await closeToast(page)
     await page.evaluate(() => localStorage.setItem('mete-learning-test-crash', '1'))
-    await page.locator('.tab', { hasText: 'Home' }).click()
+    await openTab(page, 'Home')
     await expect(page.getByRole('heading', { name: 'Something went wrong on this page' })).toBeVisible()
     await expect(page.locator('.player-bar')).toBeVisible()
     await page.evaluate(() => localStorage.removeItem('mete-learning-test-crash'))

@@ -54,6 +54,24 @@ function useFact() {
   return [facts[index], () => setIndex((i) => nextFactIndex(facts.length, i))] as const
 }
 
+/** Ring around the level number, filled by progress to the next level. */
+function LevelRing({ level, frac }: { level: number; frac: number }) {
+  const r = 26
+  const c = 2 * Math.PI * r
+  return (
+    <svg className="level-ring" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label={`Level ${level}, ${Math.round(frac * 100)}% of the way to the next level`}>
+      <circle cx="32" cy="32" r={r} className="goal-ring-track" />
+      <circle cx="32" cy="32" r={r} className="level-ring-fill" strokeDasharray={`${Math.min(1, frac) * c} ${c}`} transform="rotate(-90 32 32)" />
+      <text x="32" y="28" textAnchor="middle" className="level-ring-label">
+        LEVEL
+      </text>
+      <text x="32" y="44" textAnchor="middle" className="level-ring-num">
+        {level}
+      </text>
+    </svg>
+  )
+}
+
 /** Ring showing today's sessions against the daily goal. */
 function GoalRing({ done, goal }: { done: number; goal: number }) {
   const r = 34
@@ -109,10 +127,22 @@ export function HomeScreen({
     <main className="home">
       <header className="home-head">
         <h1>{greeting(now)}</h1>
-        <p className="skills-intro">
-          Level {lvl.level} · {progress.xp} XP · {lvl.needed - lvl.current} XP to level {lvl.level + 1}
-          {streak > 0 && ` · ${streak}-day streak`}
-        </p>
+        <div className="home-hero">
+          <LevelRing level={lvl.level} frac={lvl.current / lvl.needed} />
+          <div className="home-hero-text">
+            <strong>{progress.xp} XP</strong>
+            <span>
+              {lvl.needed - lvl.current} XP to level {lvl.level + 1}
+            </span>
+          </div>
+          <div className={`home-hero-streak${streak > 0 ? ' is-on' : ''}`}>
+            <Icon name="flame" size={22} />
+            <span>
+              <strong>{streak}</strong> day{streak === 1 ? '' : 's'}
+              <small>streak</small>
+            </span>
+          </div>
+        </div>
         <button type="button" className="home-badge-line" onClick={() => onTab('skills')}>
           {latest ? (
             <>
