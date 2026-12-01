@@ -8,6 +8,8 @@ const mt = forNode('mechanical-testing')
 const ss = forNode('stress-strain')
 const pv = forNode('viscoelasticity')
 const cs = forNode('ceramic-structures')
+const xr = forNode('xrd')
+const X = 'xrd_patterns'
 
 const C = 'curve_families'
 const ABCD = ['Curve A', 'Curve B', 'Curve C', 'Curve D']
@@ -32,4 +34,16 @@ export const curveQuestions: Question[] = [
   mt.ch('cv-08', 'For curve B, where is the tensile strength?', C,
     ['At the highest point of the curve', 'At the point where the line breaks', 'Where the straight part first ends', 'At the very end of the strain axis'], 0,
     'Tensile strength is the maximum engineering stress, the top of the curve. After it, necking concentrates the strain and the engineering stress falls.'),
+  xr.ch('cv-09', 'Pattern A comes from a cubic metal. Which crystal structure does it show?', X,
+    ['Body-centred cubic (BCC)', 'Face-centred cubic (FCC)', 'Simple cubic', 'Hexagonal close-packed'], 0,
+    'BCC reflects only planes with h + k + l even: 110, 200, 211, 220… with fairly even spacing in sin²θ. Pattern A has that sequence, starting with a strong 110 peak.'),
+  xr.ch('cv-10', 'Pattern B comes from a cubic metal. Which crystal structure does it show?', X,
+    ['Face-centred cubic (FCC)', 'Body-centred cubic (BCC)', 'Simple cubic', 'Diamond cubic'], 0,
+    'FCC reflects only planes whose h, k, l are all odd or all even: 111, 200, 220, 311, 222. The close pair 111 and 200 at low angle, then a gap, is its fingerprint.'),
+  xr.ch('cv-11', 'Why is there no 100 peak in either pattern?', X,
+    ['Waves from the other atoms in the cell cancel it', 'The 100 planes are too far apart to diffract', 'The X-rays are absorbed before reaching them', 'The 100 peak lies above 2θ = 100° here'], 0,
+    'In BCC and FCC, extra atoms sit halfway between the 100 planes and scatter exactly out of phase, so the structure factor is zero and the peak is **systematically absent**.'),
+  xr.ch('cv-12', 'If the lattice parameter of the metal in pattern A were larger, how would its peaks move?', X,
+    ['To lower 2θ angles', 'To higher 2θ angles', 'They would not move at all', 'They would become taller only'], 0,
+    "Larger a means larger plane spacings d. By **Bragg's law** (λ = 2d sin θ), a larger d needs a smaller θ, so every peak shifts to lower angle."),
 ]

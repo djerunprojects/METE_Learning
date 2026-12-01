@@ -140,6 +140,7 @@ export interface DiagramDef {
 
 export type DiagramId =
   | 'curve_families'
+  | 'xrd_patterns'
   | 'stress_strain_ductile'
   | 'binary_eutectic'
   | 'fe_c_steel'

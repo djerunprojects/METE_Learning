@@ -243,5 +243,10 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
     title: 'Four tensile stress–strain curves, A to D (schematic, same axes)',
     regions: [{ id: 'field', label: 'Whole chart' }],
   },
+  xrd_patterns: {
+    id: 'xrd_patterns',
+    title: 'Two X-ray powder diffraction patterns, A (top) and B (bottom), Cu Kα radiation (schematic peak heights)',
+    regions: [{ id: 'field', label: 'Whole chart' }],
+  },
 }
 

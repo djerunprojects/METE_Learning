@@ -28,4 +28,41 @@ const curveFamilies: DiagramArt = {
   ),
 }
 
-export const curveDiagramArt = { curve_families: curveFamilies }
+// Chart: two schematic X-ray powder patterns (Cu Kα): A = BCC iron (110, 200, 211, 220), B = FCC copper
+// (111, 200, 220, 311, 222). Peak positions from Bragg's law with a = 2.866 Å and 3.615 Å; heights are schematic.
+
+export const curveDiagramArt = {
+  curve_families: curveFamilies,
+  xrd_patterns: {
+    viewBox: '0 0 400 280',
+    regions: [{ id: 'field', d: 'M50 18 H385 V230 H50 Z', label: [392, 14] as [number, number] }],
+    overlay: (
+      <>
+        <line x1={50} y1={230} x2={385} y2={230} className="axis" />
+        <line x1={50} y1={120} x2={385} y2={120} className="axis" />
+      <line x1={97.1} y1={230} x2={97.1} y2={235} className="axis" />
+      <text x={97.1} y={248} textAnchor="middle" className="axis-label">40</text>
+      <line x1={191.4} y1={230} x2={191.4} y2={235} className="axis" />
+      <text x={191.4} y={248} textAnchor="middle" className="axis-label">60</text>
+      <line x1={285.7} y1={230} x2={285.7} y2={235} className="axis" />
+      <text x={285.7} y={248} textAnchor="middle" className="axis-label">80</text>
+      <line x1={380.0} y1={230} x2={380.0} y2={235} className="axis" />
+      <text x={380.0} y={248} textAnchor="middle" className="axis-label">100</text>
+        <text x={385} y={270} textAnchor="end" className="axis-label">
+          Diffraction angle 2θ (degrees)
+        </text>
+        <text x={56} y={34} className="diagram-note">A</text>
+        <text x={56} y={144} className="diagram-note">B</text>
+      <path d="M114.3 120 L119.3 37.5 L124.3 120" className="curve" />
+      <path d="M210.0 120 L215.0 98.0 L220.0 120" className="curve" />
+      <path d="M291.6 120 L296.6 81.5 L301.6 120" className="curve" />
+      <path d="M369.8 120 L374.8 106.25 L379.8 120" className="curve" />
+      <path d="M107.7 230 L112.7 147.5 L117.7 230" className="curve" />
+      <path d="M141.2 230 L146.2 191.5 L151.2 230" className="curve" />
+      <path d="M252.89999999999998 230 L257.9 208.0 L262.9 230" className="curve" />
+      <path d="M327.4 230 L332.4 205.25 L337.4 230" className="curve" />
+      <path d="M351.9 230 L356.9 221.75 L361.9 230" className="curve" />
+      </>
+    ),
+  },
+}
