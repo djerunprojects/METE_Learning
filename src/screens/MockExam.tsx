@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { diagrams, nodes } from '../content'
+import { nodes } from '../content'
 import type { Question } from '../content'
 import type { Course } from '../content/courses'
 import { buildMock, MOCK_SIZES } from '../game/courses'
@@ -7,6 +7,7 @@ import { grade } from '../game/lesson'
 import type { Response } from '../game/lesson'
 import type { AnswerRecord, MockResult } from '../game/progress'
 import { XP_PER_CORRECT } from '../game/scoring'
+import { answerText, questionLine } from '../ui/answerText'
 import { Formula } from '../ui/Formula'
 import { Icon } from '../ui/Icon'
 import { useQuizKeys } from '../ui/quizKeys'
@@ -15,35 +16,6 @@ import { RegionDiagram } from '../ui/RegionDiagram'
 import { RichText } from '../ui/RichText'
 
 const nodeById = new Map(nodes.map((n) => [n.id, n]))
-const TREND_TEXT = { increases: 'Increases', decreases: 'Decreases', no_change: 'No change', depends: 'It depends' } as const
-
-/** The correct answer written out, for the review after the exam. */
-function answerText(q: Question): string {
-  switch (q.type) {
-    case 'multiple_choice':
-      return q.options[q.answer]
-    case 'true_false':
-      return q.answer ? 'True' : 'False'
-    case 'trend':
-      return TREND_TEXT[q.answer]
-    case 'cause_effect':
-      return q.answers.map((i) => q.options[i]).join(' · ')
-    case 'matching':
-      return q.pairs.map((p) => `${p.left} → ${p.right}`).join(' · ')
-    case 'ordering':
-      return q.items.join(' → ')
-    case 'pick_region':
-      return diagrams[q.diagram].regions.find((r) => r.id === q.answer)?.label ?? q.answer
-  }
-}
-
-/** The question line shown in the review (trend and cause–effect questions add their setup). */
-function questionLine(q: Question): string {
-  if (q.type === 'trend') return `${q.prompt} If ${q.change}, what happens to ${q.target}?`
-  if (q.type === 'cause_effect') return `${q.prompt} ${q.scenario}`
-  return q.prompt
-}
-
 type Stage = { kind: 'setup' } | { kind: 'exam'; questions: Question[] } | { kind: 'done'; questions: Question[]; results: boolean[]; answered: boolean[] }
 
 const pct = (c: number, t: number) => Math.round((100 * c) / t)

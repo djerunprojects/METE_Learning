@@ -124,6 +124,10 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   appears on Tab. Quizzes and mock exams take keyboard shortcuts (`ui/quizKeys.ts`: 1–9 pick by visible position,
   Enter checks/continues, F flags in mock exams; hint shown only on fine-pointer devices). Pages and questions fade
   in (160ms) and answers pop slightly, only when the user allows motion.
+- Learning loop: on phones (≤700px) quiz feedback is a bottom sheet (fixed, slides up; page animations use fill-mode
+  `backwards` so no transform stays on `main` and breaks `position: fixed`). Results list missed questions ("To review",
+  `ui/answerText.ts`) with "Practice these again" (a review of just those, `reviewOnly` in `App.tsx`). Lesson cards
+  slide in the swipe direction; progress dots have 44px tap areas.
 - Errors: `src/ui/ErrorBoundary.tsx` wraps each page (keyed by route) and the whole app; failed downloads show a
   "Couldn't load" page with retry. Unreadable saved progress is kept under `mete-learning-progress-unreadable` and
   offered in Settings. `localStorage['mete-learning-test-crash'] = '1'` makes pages throw (for tests).

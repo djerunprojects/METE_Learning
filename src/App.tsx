@@ -76,6 +76,8 @@ interface ResultsState {
   nodeId: string | null
   /** Course id for exam practice. */
   examCourseId?: string
+  /** Questions answered wrong, for the recap. */
+  missed?: Question[]
   outcome: LessonOutcome
   levelBefore: number
   levelAfter: number
@@ -155,6 +157,8 @@ function App() {
   const [saveFailed, setSaveFailed] = useState(false)
   const [settings, setSettings] = useState<Settings>(loadSettings)
   const [searchOpen, setSearchOpen] = useState(false)
+  // "Practice these again" on results: the next review uses just these questions.
+  const [reviewOnly, setReviewOnly] = useState<string[] | null>(null)
   const [welcome, setWelcome] = useState(() => needsWelcome(initial.progress))
   const [toast, setToast] = useState<Achievement[]>(initial.fresh)
   useEffect(() => {
@@ -440,7 +444,13 @@ function App() {
                 const records: AnswerRecord[] = questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
                 const next = applyLesson(progress, node.id, outcome, answers, new Date(), records)
                 updateProgress(next)
-                showResults({ nodeId: node.id, outcome, levelBefore: levelInfo(progress.xp).level, levelAfter: levelInfo(next.xp).level })
+                showResults({
+                  nodeId: node.id,
+                  outcome,
+                  levelBefore: levelInfo(progress.xp).level,
+                  levelAfter: levelInfo(next.xp).level,
+                  missed: questions.filter((_, i) => !answers[i]),
+                })
               }}
             />
           )}
@@ -455,7 +465,7 @@ function App() {
             <QuizRun
               key={`review-${run}`}
               label="Review mistakes"
-              pick={() => buildReview(bank.questions, progress.mistakes)}
+              pick={() => buildReview(bank.questions, reviewOnly ?? progress.mistakes)}
               onQuit={backToOrigin}
               onFinish={(questions, answers) => {
                 const records: AnswerRecord[] = questions.map((q, i) => ({ questionId: q.id, nodeId: q.nodeId, correct: answers[i] }))
@@ -464,12 +474,14 @@ function App() {
                 const outcome = { ...lessonOutcome(correct, answers.length, 2), xp: correct * XP_PER_CORRECT }
                 const next = applyReview(progress, records, outcome.xp)
                 updateProgress(next)
+                setReviewOnly(null)
                 showResults({
                   nodeId: null,
                   outcome,
                   levelBefore: levelInfo(progress.xp).level,
                   levelAfter: levelInfo(next.xp).level,
                   remaining: next.mistakes.length,
+                  missed: questions.filter((_, i) => !answers[i]),
                 })
               }}
             />
@@ -499,6 +511,7 @@ function App() {
                 showResults({
                   nodeId: null,
                   examCourseId: course.id,
+                  missed: questions.filter((_, i) => !answers[i]),
                   outcome,
                   levelBefore: levelInfo(progress.xp).level,
                   levelAfter: levelInfo(next.xp).level,
@@ -557,6 +570,15 @@ function App() {
           levelUp={results.levelAfter > results.levelBefore ? results.levelAfter : null}
           onRetry={node ? () => practice(node.id) : examCourse ? () => exam(examCourse.id) : remaining > 0 ? review : undefined}
           onHome={backToOrigin}
+          missed={results.missed}
+          onPracticeMissed={
+            results.missed?.length
+              ? () => {
+                  setReviewOnly(results.missed!.map((q) => q.id))
+                  review()
+                }
+              : undefined
+          }
           homeLabel={
             origin.page === 'course'
               ? 'Back to course'

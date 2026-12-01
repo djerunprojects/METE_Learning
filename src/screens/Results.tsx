@@ -1,4 +1,7 @@
 import { MASTERY_THRESHOLD, PASS_THRESHOLD } from '../content'
+import type { Question } from '../content'
+import { answerText, questionLine } from '../ui/answerText'
+import { RichText } from '../ui/RichText'
 import { XP_PER_CORRECT } from '../game/scoring'
 import type { LessonOutcome } from '../game/scoring'
 import { Icon } from '../ui/Icon'
@@ -29,6 +32,8 @@ export function Results({
   onRetry,
   onHome,
   homeLabel,
+  missed = [],
+  onPracticeMissed,
 }: {
   title: string
   outcome: LessonOutcome
@@ -40,6 +45,10 @@ export function Results({
   onRetry?: () => void
   onHome: () => void
   homeLabel: string
+  /** Questions answered wrong in this session, for the recap. */
+  missed?: Question[]
+  /** Starts a review of just the missed questions. */
+  onPracticeMissed?: () => void
 }) {
   const h = headline(outcome)
   return (
@@ -85,6 +94,36 @@ export function Results({
           {homeLabel}
         </button>
       </div>
+
+      {missed.length > 0 && (
+        <section className="recap" aria-labelledby="recap-title">
+          <div className="recap-head">
+            <h2 className="section-title" id="recap-title">
+              To review ({missed.length})
+            </h2>
+            {onPracticeMissed && (
+              <button type="button" className="secondary" onClick={onPracticeMissed}>
+                <Icon name="redo" size={18} /> Practice these again
+              </button>
+            )}
+          </div>
+          <ol className="mock-review">
+            {missed.map((q) => (
+              <li key={q.id} className="mock-review-item is-wrong">
+                <p className="mock-review-q">
+                  <RichText text={questionLine(q)} />
+                </p>
+                <p>
+                  <strong>Answer:</strong> <RichText text={answerText(q)} />
+                </p>
+                <p className="home-muted">
+                  <RichText text={q.explanation} />
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </main>
   )
 }

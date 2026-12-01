@@ -25,6 +25,8 @@ export function LessonReader({
 }) {
   const total = lesson.cards.length + 1 // + key points
   const [index, setIndex] = useState(0)
+  // Which way the last move went, so the new card slides in from that side.
+  const [dir, setDir] = useState<'next' | 'prev' | null>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const isSummary = index === lesson.cards.length
   const card = lesson.cards[index]
@@ -32,6 +34,7 @@ export function LessonReader({
   const go = (i: number) => {
     const next = Math.max(0, Math.min(total - 1, i))
     if (next !== index) {
+      setDir(next > index ? 'next' : 'prev')
       setIndex(next)
       window.scrollTo(0, 0)
     }
@@ -39,8 +42,14 @@ export function LessonReader({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') setIndex((i) => Math.min(total - 1, i + 1))
-      if (e.key === 'ArrowLeft') setIndex((i) => Math.max(0, i - 1))
+      if (e.key === 'ArrowRight') {
+        setDir('next')
+        setIndex((i) => Math.min(total - 1, i + 1))
+      }
+      if (e.key === 'ArrowLeft') {
+        setDir('prev')
+        setIndex((i) => Math.max(0, i - 1))
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -82,7 +91,7 @@ export function LessonReader({
         </span>
       </header>
 
-      <main className="reader-body" key={index}>
+      <main className={`reader-body${dir ? ` slide-${dir}` : ''}`} key={index}>
         <p className="lesson-node">Lesson · {node.title}</p>
         {isSummary ? (
           <>
