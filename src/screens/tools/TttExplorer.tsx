@@ -3,6 +3,7 @@ import { A1, continuous, curveTime, isothermal, M50, M90, MS, PRESETS, RATE_ALL_
 import type { Outcome } from '../../game/ttt'
 import { Icon } from '../../ui/Icon'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 54, right: 16, top: 16, bottom: 46 }
 const L0 = -1
@@ -120,7 +121,7 @@ export function TttExplorer({ onBack, onOpenChapter, onUse }: { onBack: () => vo
       </div>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -237,7 +238,7 @@ export function TttExplorer({ onBack, onOpenChapter, onUse }: { onBack: () => vo
               </label>
             </div>
           )}
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel">
           <OutcomeCard outcome={outcome} />

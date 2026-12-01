@@ -3,6 +3,7 @@ import { CARBON_IN_AUSTENITE, caseDepth, concentration, diffusivity } from '../.
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 58, right: 16, top: 16, bottom: 46 }
 
@@ -66,7 +67,7 @@ export function DiffusionTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -179,7 +180,7 @@ export function DiffusionTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
               )}
             </div>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

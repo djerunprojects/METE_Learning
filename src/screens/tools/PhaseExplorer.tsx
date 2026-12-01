@@ -3,6 +3,7 @@ import { DIAGRAMS, phaseAt, phaseName, steelMicrostructure } from '../../game/ph
 import type { PhaseDiagram } from '../../game/phase'
 import { Icon } from '../../ui/Icon'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 54, right: 16, top: 16, bottom: 46 }
 
@@ -100,7 +101,7 @@ export function PhaseExplorer({
       </div>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg"
@@ -187,7 +188,7 @@ export function PhaseExplorer({
               />
             </label>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

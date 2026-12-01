@@ -24,12 +24,12 @@ export interface Achievement {
   earned: boolean
 }
 
-export const GROUPS: { id: BadgeGroup; title: string }[] = [
-  { id: 'learning', title: 'Learning' },
-  { id: 'practice', title: 'Practice' },
-  { id: 'streaks', title: 'Streaks' },
-  { id: 'library', title: 'Library' },
-  { id: 'tools', title: 'Tools' },
+export const GROUPS: { id: BadgeGroup; title: string; icon: string }[] = [
+  { id: 'learning', title: 'Learning', icon: 'tree' },
+  { id: 'practice', title: 'Practice', icon: 'play' },
+  { id: 'streaks', title: 'Streaks', icon: 'flame' },
+  { id: 'library', title: 'Library', icon: 'book' },
+  { id: 'tools', title: 'Tools', icon: 'tool' },
 ]
 
 const TIERS: Tier[] = ['bronze', 'silver', 'gold']

@@ -4,6 +4,7 @@ import type { OxideLine } from '../../game/ellingham'
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 64, right: 16, top: 16, bottom: 46 }
 const T_MIN = 0
@@ -52,7 +53,7 @@ export function EllinghamTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -165,7 +166,7 @@ export function EllinghamTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
               <input type="range" min={T_MIN} max={T_MAX} step={25} value={temp} onChange={(e) => setTemp(Number(e.target.value))} aria-valuetext={`${temp} degrees Celsius`} />
             </label>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

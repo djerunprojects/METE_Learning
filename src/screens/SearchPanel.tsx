@@ -31,6 +31,38 @@ const KINDS: { kind: ResultKind; title: string; icon: string }[] = [
   { kind: 'journal', title: 'Journals', icon: 'book' },
 ]
 
+/** Shown before typing: a few places people go most, one tap away. */
+const POPULAR: { title: string; icon: string; target: SearchTarget }[] = [
+  {
+    title: 'Phase diagram explorer',
+    icon: 'chart',
+    target: {
+      kind: 'library',
+      view: TOOLS.find((t) => t.id === 'phase')!.view,
+    },
+  },
+  {
+    title: 'TTT/CCT explorer',
+    icon: 'chart',
+    target: { kind: 'library', view: TOOLS.find((t) => t.id === 'ttt')!.view },
+  },
+  {
+    title: 'Materials encyclopedia',
+    icon: 'target',
+    target: { kind: 'library', view: { kind: 'materials' } },
+  },
+  {
+    title: 'Glossary',
+    icon: 'bookmark',
+    target: { kind: 'library', view: { kind: 'glossary' } },
+  },
+  {
+    title: 'Case studies',
+    icon: 'help',
+    target: { kind: 'library', view: { kind: 'cases' } },
+  },
+]
+
 const branchName = new Map(branches.map((b) => [b.id, b.name]))
 
 function buildIndex() {
@@ -53,7 +85,14 @@ function buildIndex() {
       text: c.summary,
       keywords: `${c.id} ${c.code.slice(5)}`,
     })),
-    ...TOOLS.map((t) => ({ kind: 'tool' as const, id: t.id, title: t.title, subtitle: 'Tool', text: t.description, keywords: t.keywords })),
+    ...TOOLS.map((t) => ({
+      kind: 'tool' as const,
+      id: t.id,
+      title: t.title,
+      subtitle: 'Tool',
+      text: t.description,
+      keywords: t.keywords,
+    })),
     ...libraryEntries.map((e) => ({
       kind: 'chapter' as const,
       id: e.id,
@@ -92,7 +131,13 @@ function buildIndex() {
       text: p.summary,
       keywords: `${p.authors} ${p.journal} ${p.area}`,
     })),
-    ...journals.map((j) => ({ kind: 'journal' as const, id: j.name, title: j.name, subtitle: `Journal · ${j.publisher}`, text: j.scope })),
+    ...journals.map((j) => ({
+      kind: 'journal' as const,
+      id: j.name,
+      title: j.name,
+      subtitle: `Journal · ${j.publisher}`,
+      text: j.scope,
+    })),
   ]
   return indexItems(items)
 }
@@ -114,7 +159,10 @@ function targetOf(r: SearchResult): SearchTarget {
       return { kind: 'library', view: TOOLS.find((t) => t.id === id)!.view }
     case 'term': {
       const g = glossaryEntries.find((e) => `${e.kind}:${e.term}` === id)
-      return { kind: 'library', view: g && g.chapters[0] ? { kind: 'chapter', id: g.chapters[0] } : { kind: 'glossary' } }
+      return {
+        kind: 'library',
+        view: g && g.chapters[0] ? { kind: 'chapter', id: g.chapters[0] } : { kind: 'glossary' },
+      }
     }
     default:
       return { kind: 'library', view: { kind: 'papers' } }
@@ -143,11 +191,7 @@ function Highlight({ text, words }: { text: string; words: string[] }) {
   if (!words.length) return <>{text}</>
   const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   const parts = text.split(new RegExp(`(${escaped.join('|')})`, 'gi'))
-  return (
-    <>
-      {parts.map((p, i) => (words.some((w) => w.toLowerCase() === p.toLowerCase()) ? <mark key={i}>{p}</mark> : <span key={i}>{p}</span>))}
-    </>
-  )
+  return <>{parts.map((p, i) => (words.some((w) => w.toLowerCase() === p.toLowerCase()) ? <mark key={i}>{p}</mark> : <span key={i}>{p}</span>))}</>
 }
 
 export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; onOpen: (t: SearchTarget) => void }) {
@@ -156,7 +200,16 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
   const [recent, setRecent] = useState(loadRecent)
   const inputRef = useRef<HTMLInputElement>(null)
   const results = useMemo(() => search(index, query), [index, query])
-  const words = query.trim().split(/\s+/).filter((w) => w.length > 1)
+  const [active, setActive] = useState(-1)
+  // The results in the order they are shown (grouped, at most 8 per group), for arrow-key navigation.
+  const shown = useMemo(() => KINDS.flatMap(({ kind }) => results.filter((r) => r.item.kind === kind).slice(0, 8)), [results])
+  useEffect(() => {
+    if (active >= 0) document.getElementById(`search-opt-${active}`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+  const words = query
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 1)
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -193,10 +246,23 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
             className="search-input"
             placeholder="Search skills, chapters, materials, papers…"
             aria-label="Search everything"
+            role="combobox"
+            aria-expanded={shown.length > 0}
+            aria-controls="search-results"
+            aria-activedescendant={active >= 0 ? `search-opt-${active}` : undefined}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setActive(-1)
+            }}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && results[0]) open(results[0])
+              if (e.key === 'ArrowDown' && shown.length) {
+                e.preventDefault()
+                setActive((a) => (a + 1) % shown.length)
+              } else if (e.key === 'ArrowUp' && shown.length) {
+                e.preventDefault()
+                setActive((a) => (a <= 0 ? shown.length - 1 : a - 1))
+              } else if (e.key === 'Enter' && shown.length) open(shown[Math.max(active, 0)])
             }}
           />
           <button type="button" className="icon-button" onClick={onClose} aria-label="Close search">
@@ -213,7 +279,14 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
                   <ul className="search-recent">
                     {recent.map((r) => (
                       <li key={r}>
-                        <button type="button" className="search-chip" onClick={() => setQuery(r)}>
+                        <button
+                          type="button"
+                          className="search-chip"
+                          onClick={() => {
+                            setQuery(r)
+                            setActive(-1)
+                          }}
+                        >
                           <Icon name="clock" size={16} /> {r}
                         </button>
                       </li>
@@ -221,11 +294,30 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
                   </ul>
                 </>
               )}
+              <h2 className="lesson-branch">Popular</h2>
+              <ul className="search-popular">
+                {POPULAR.map((p) => (
+                  <li key={p.title}>
+                    <button type="button" className="search-result search-popular-item" onClick={() => onOpen(p.target)}>
+                      <span className="search-result-title">
+                        <Icon name={p.icon} size={18} /> {p.title}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
               <h2 className="lesson-branch">Try</h2>
               <ul className="search-recent">
                 {['martensite', 'titanium', 'fatigue', 'Bragg', 'lever rule', 'polymer'].map((r) => (
                   <li key={r}>
-                    <button type="button" className="search-chip" onClick={() => setQuery(r)}>
+                    <button
+                      type="button"
+                      className="search-chip"
+                      onClick={() => {
+                        setQuery(r)
+                        setActive(-1)
+                      }}
+                    >
                       {r}
                     </button>
                   </li>
@@ -237,7 +329,7 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
               Nothing found for “{query.trim()}”. Try a shorter word or a different spelling.
             </p>
           ) : (
-            <div aria-live="polite">
+            <div aria-live="polite" id="search-results" role="listbox" aria-label="Results">
               <p className="sr-only" role="status">
                 {results.length} results
               </p>
@@ -249,22 +341,33 @@ export default function SearchPanel({ onClose, onOpen }: { onClose: () => void; 
                     <h2 className="search-group-title">
                       <Icon name={icon} size={16} /> {title} <span>{group.length}</span>
                     </h2>
-                    <ul>
-                      {group.slice(0, 8).map((r) => (
-                        <li key={`${kind}:${r.item.id}`}>
-                          <button type="button" className="search-result" onClick={() => open(r)}>
-                            <span className="search-result-title">
-                              <Highlight text={r.item.title.replace(/\*\*/g, '')} words={words} />
-                            </span>
-                            <span className="search-result-sub">{r.item.subtitle}</span>
-                            {r.snippet && (
-                              <span className="search-result-snippet">
-                                <Highlight text={r.snippet} words={words} />
+                    <ul role="listbox" aria-label={title}>
+                      {group.slice(0, 8).map((r) => {
+                        const i = shown.indexOf(r)
+                        return (
+                          <li key={`${kind}:${r.item.id}`} role="presentation">
+                            <button
+                              type="button"
+                              id={`search-opt-${i}`}
+                              role="option"
+                              aria-selected={i === active}
+                              className={`search-result${i === active ? ' is-active' : ''}`}
+                              onClick={() => open(r)}
+                              onMouseMove={() => setActive(i)}
+                            >
+                              <span className="search-result-title">
+                                <Highlight text={r.item.title.replace(/\*\*/g, '')} words={words} />
                               </span>
-                            )}
-                          </button>
-                        </li>
-                      ))}
+                              <span className="search-result-sub">{r.item.subtitle}</span>
+                              {r.snippet && (
+                                <span className="search-result-snippet">
+                                  <Highlight text={r.snippet} words={words} />
+                                </span>
+                              )}
+                            </button>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </section>
                 )

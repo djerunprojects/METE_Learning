@@ -6,6 +6,7 @@ import { Icon } from '../../ui/Icon'
 import { RichText } from '../../ui/RichText'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const byId = new Map(materials.map((m) => [m.id, m]))
 const pick = (ids: string[]) => ids.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []))
@@ -85,7 +86,7 @@ export function CompositeTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
       </div>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -138,7 +139,7 @@ export function CompositeTool({ onBack, onOpenChapter, onUse }: { onBack: () => 
               Across the fibers (inverse rule)
             </li>
           </ul>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

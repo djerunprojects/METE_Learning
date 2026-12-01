@@ -7,6 +7,7 @@ import { Icon } from '../../ui/Icon'
 import { RichText } from '../../ui/RichText'
 import { BackLink, MaterialPicker } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const byId = new Map(materials.map((m) => [m.id, m]))
 const DEFAULTS = ['steel-1020', 'al-6061', 'ti-6al-4v']
@@ -108,7 +109,7 @@ export function StressStrainTool({ onBack, onOpenMaterial, onUse }: { onBack: ()
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           {asTable ? (
             <div className="chart-table-wrap">
               <table className="chart-table">
@@ -216,7 +217,7 @@ export function StressStrainTool({ onBack, onOpenMaterial, onUse }: { onBack: ()
               Fracture
             </li>
           </ul>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel">
           {curves.map(({ m, c }, i) => (

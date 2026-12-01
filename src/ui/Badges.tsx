@@ -33,7 +33,9 @@ export function AchievementsSection({ list }: { list: Achievement[] }) {
         const items = list.filter((a) => a.group === g.id)
         return (
           <div key={g.id} className="ach-group">
-            <h3 className="lesson-branch">{g.title}</h3>
+            <h3 className="lesson-branch ach-group-title">
+              <Icon name={g.icon} size={16} /> {g.title}
+            </h3>
             <ul className="ach-grid">
               {items.map((a) => (
                 <li key={a.id} className={`ach-item${a.earned ? ' is-earned' : ' is-locked'}`}>

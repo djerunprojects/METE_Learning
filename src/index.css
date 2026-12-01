@@ -6980,3 +6980,105 @@ h1[tabindex='-1']:focus {
     transform: none;
   }
 }
+
+.ach-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-result.is-active {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.search-result mark {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 2px;
+}
+
+.search-popular {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.search-popular-item .search-result-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-toc {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .chapter-toc {
+    display: block;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-toc ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .chapter-toc button {
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    padding: 8px 12px;
+    border: 0;
+    border-left: 3px solid var(--border);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  .chapter-toc button.is-current {
+    border-left-color: var(--primary);
+    color: var(--text);
+    font-weight: 700;
+  }
+}
+
+@media (hover: hover) {
+  .chapter-toc button:hover {
+    color: var(--text);
+  }
+}
+
+.chapter-toc button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.chapter-section {
+  scroll-margin-top: 130px;
+}
+
+.chart-full-button {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .chart-full-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  .explorer-chart.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: auto;
+    padding: 12px var(--gutter) 24px;
+    background: var(--bg);
+  }
+}

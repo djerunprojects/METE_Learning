@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { readingMinutes, saveLastChapter } from '../ui/lastChapter'
 import { LESSON_NODES } from '../content'
 
 const hasLesson = new Set(LESSON_NODES)
@@ -300,6 +301,44 @@ function Chapter({
   const isRead = library.read.includes(entry.id)
   const isBookmarked = library.bookmarks.includes(entry.id)
   const chapter = entry.body
+  const minutes = readingMinutes([...chapter.overview, ...chapter.keyIdeas, ...chapter.terms.map((t) => `${t.term} ${t.definition}`)])
+  const toc = [
+    ['ch-overview', 'Overview'],
+    ['ch-ideas', 'Key ideas'],
+    ...(chapter.equations.length ? [['ch-equations', 'Key equations']] : []),
+    ...(chapter.diagram ? [['ch-diagram', Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram']] : []),
+    ['ch-terms', 'Key terms'],
+    ['ch-sources', 'Sources'],
+  ]
+  const [current, setCurrent] = useState('ch-overview')
+  useEffect(() => saveLastChapter(entry.id), [entry.id])
+  useEffect(() => {
+    // The contents list follows the section at the top of the screen.
+    if (typeof IntersectionObserver === 'undefined') return
+    const seen = new Map<string, boolean>()
+    const obs = new IntersectionObserver(
+      (list) => {
+        list.forEach((e) => seen.set(e.target.id, e.isIntersecting))
+        const first = toc.find(([id]) => seen.get(id))
+        if (first) setCurrent(first[0])
+      },
+      { rootMargin: '-120px 0px -50% 0px' },
+    )
+    toc.forEach(([id]) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    return () => obs.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entry.id])
+  const jump = (id: string) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+    setCurrent(id)
+  }
 
   return (
     <main className="library chapter">
@@ -309,7 +348,7 @@ function Chapter({
       <div className="chapter-head">
         <div>
           <p className="lesson-node">
-            {topic.name} · Chapter {index + 1}
+            {topic.name} · Chapter {index + 1} · {minutes} min read
             {isRead && (
               <span className="read-badge">
                 <Icon name="check" size={14} /> Read
@@ -332,23 +371,23 @@ function Chapter({
 
       <div className="chapter-layout">
         <article className="chapter-main">
-          <section className="chapter-section">
-            <h2>Overview</h2>
+          <section className="chapter-section" id="ch-overview">
+            <h2 tabIndex={-1}>Overview</h2>
             <div className="reader-text">
               <LessonText body={chapter.overview} />
             </div>
           </section>
 
-          <section className="chapter-section">
-            <h2>Key ideas</h2>
+          <section className="chapter-section" id="ch-ideas">
+            <h2 tabIndex={-1}>Key ideas</h2>
             <div className="reader-text">
               <LessonText body={chapter.keyIdeas.map((k) => `- ${k}`)} />
             </div>
           </section>
 
           {chapter.equations.length > 0 && (
-            <section className="chapter-section">
-              <h2>Key equations</h2>
+            <section className="chapter-section" id="ch-equations">
+              <h2 tabIndex={-1}>Key equations</h2>
               <p className="chapter-hint">Hover or tap a formula to see its symbols and units.</p>
               <div className="chapter-equations">
                 {chapter.equations.map((id) => (
@@ -359,16 +398,16 @@ function Chapter({
           )}
 
           {chapter.diagram && (
-            <section className="chapter-section">
-              <h2>{Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram'}</h2>
+            <section className="chapter-section" id="ch-diagram">
+              <h2 tabIndex={-1}>{Array.isArray(chapter.diagram) && chapter.diagram.length > 1 ? 'Diagrams' : 'Diagram'}</h2>
               {[chapter.diagram].flat().map((d) => (
                 <RegionDiagram key={d} diagram={d} selected={null} onSelect={() => {}} checked answer="" />
               ))}
             </section>
           )}
 
-          <section className="chapter-section">
-            <h2>Key terms</h2>
+          <section className="chapter-section" id="ch-terms">
+            <h2 tabIndex={-1}>Key terms</h2>
             <dl className="term-list">
               {chapter.terms.map((t) => (
                 <div key={t.term} className="term">
@@ -383,8 +422,8 @@ function Chapter({
             </dl>
           </section>
 
-          <section className="chapter-section chapter-sources">
-            <h2>Sources</h2>
+          <section className="chapter-section chapter-sources" id="ch-sources">
+            <h2 tabIndex={-1}>Sources</h2>
             <ul>
               {chapter.sources.map((s) => (
                 <li key={s}>{s}</li>
@@ -408,6 +447,18 @@ function Chapter({
           </button>
         </article>
         <aside className="chapter-aside" aria-label="Related">
+          <nav className="chapter-toc" aria-label="On this page">
+            <p className="lesson-branch">On this page</p>
+            <ul>
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <button type="button" className={current === id ? 'is-current' : ''} aria-current={current === id ? 'location' : undefined} onClick={() => jump(id)}>
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
           {entry.nodeId && hasLesson.has(entry.nodeId) && (
             <p className="chapter-related">
               Related skill in the tree: <strong>{entry.title}</strong>.{' '}

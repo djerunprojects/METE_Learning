@@ -3,6 +3,7 @@ import { crackAfter, crackLife, CRACK_MATERIALS, crackMaterialById } from '../..
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 56, right: 16, top: 16, bottom: 46 }
 
@@ -63,7 +64,7 @@ export function FatigueTool({ onBack, onOpenChapter, onUse }: { onBack: () => vo
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -170,7 +171,7 @@ export function FatigueTool({ onBack, onOpenChapter, onUse }: { onBack: () => vo
               />
             </label>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

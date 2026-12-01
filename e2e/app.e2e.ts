@@ -119,7 +119,7 @@ test.describe('METE Learning', () => {
     await page.goto('/')
     await closeToast(page)
     await page.getByRole('button', { name: 'Search everything' }).click()
-    await page.getByRole('searchbox', { name: 'Search everything' }).fill('titanium')
+    await page.getByRole('combobox', { name: 'Search everything' }).fill('titanium')
     const materialsGroup = page.locator('.search-group').filter({ has: page.locator('.search-group-title', { hasText: /^\s*Materials\s*\d+$/ }) })
     await materialsGroup.locator('.search-result').first().click()
     await expect(page).toHaveURL(/#\/library\/material\//)

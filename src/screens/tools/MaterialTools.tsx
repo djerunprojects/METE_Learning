@@ -1,3 +1,4 @@
+import { ChartFrame } from './ChartFrame'
 import { useEffect, useState } from "react";
 import {
   FAMILY_NAMES,
@@ -756,7 +757,7 @@ export function ChartTool({
       )}
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           {asTable ? (
             <div className="chart-table-wrap">
               <table className="chart-table">
@@ -916,7 +917,7 @@ export function ChartTool({
               </li>
             ))}
           </ul>
-        </div>
+        </ChartFrame>
 
         <div className="chart-side">
           {sel ? (

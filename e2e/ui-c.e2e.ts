@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test'
+import { fresh, openTab } from './helpers'
+
+test.describe('Reading, tools and details', () => {
+  test('search shows popular pages before typing and supports arrow keys', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/home')
+    await page.getByRole('button', { name: 'Search everything' }).click()
+    const panel = page.getByRole('dialog', { name: 'Search' })
+    await expect(panel.getByRole('button', { name: 'Phase diagram explorer' })).toBeVisible()
+    await panel.getByRole('combobox').fill('martensite')
+    await expect(panel.locator('.search-result').first()).toBeVisible()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await expect(panel.locator('#search-opt-1')).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('ArrowUp')
+    await expect(panel.locator('#search-opt-0')).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('Enter')
+    await expect(panel).toBeHidden()
+  })
+
+  test('chapters show reading time and a contents list on wide screens, and Home offers to continue', async ({ page, isMobile }) => {
+    await fresh(page)
+    await page.goto('/#/library/chapter/fe-c-diagram')
+    await expect(page.locator('.chapter .lesson-node')).toContainText('min read')
+    const toc = page.getByRole('navigation', { name: 'On this page' })
+    if (isMobile) {
+      await expect(toc).toBeHidden()
+    } else {
+      await toc.getByRole('button', { name: 'Key terms' }).click()
+      await expect(toc.getByRole('button', { name: 'Key terms' })).toHaveAttribute('aria-current', 'location')
+    }
+    await openTab(page, 'Home')
+    const card = page.locator('.home-pick', { hasText: 'Continue reading' })
+    await expect(card).toBeVisible()
+    await card.click()
+    await expect(page).toHaveURL(/chapter\/fe-c-diagram/)
+  })
+
+  test('on phones, tool charts open full screen', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone layout')
+    await fresh(page)
+    await page.goto('/#/tools/phase/fe-c')
+    await page.getByRole('button', { name: 'Full screen' }).click()
+    const frame = page.locator('.explorer-chart.is-full')
+    await expect(frame).toBeVisible()
+    const box = (await frame.boundingBox())!
+    expect(Math.round(box.width)).toBe(390)
+    expect(Math.round(box.height)).toBe(844)
+    await page.keyboard.press('Escape')
+    await expect(frame).toHaveCount(0)
+  })
+
+  test('badge groups have icons', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/skills')
+    await expect(page.locator('.ach-group-title svg')).toHaveCount(5)
+  })
+})

@@ -3,6 +3,7 @@ import { coolingRate, depthTo, hardness, MAX_DISTANCE, STEELS, steelById } from 
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 56, right: 16, top: 16, bottom: 46 }
 const H_MIN = 15
@@ -38,7 +39,7 @@ export function JominyTool({ onBack, onOpenChapter, onUse }: { onBack: () => voi
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -121,7 +122,7 @@ export function JominyTool({ onBack, onOpenChapter, onUse }: { onBack: () => voi
               <input type="range" min={25} max={60} step={1} value={target} onChange={(e) => setTarget(Number(e.target.value))} />
             </label>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

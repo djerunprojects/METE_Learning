@@ -4,6 +4,7 @@ import type { CellId, Vec3 } from '../../game/crystal'
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PLANE_PRESETS: Vec3[] = [
   [1, 0, 0],
@@ -136,7 +137,7 @@ export function UnitCellTool({ onBack, onOpenChapter, onUse }: { onBack: () => v
       </div>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box cell-box" ref={boxRef}>
             <svg
               className="phase-svg cell-svg"
@@ -266,7 +267,7 @@ export function UnitCellTool({ onBack, onOpenChapter, onUse }: { onBack: () => v
               </li>
             )}
           </ul>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel">
           <section className="compare-card">

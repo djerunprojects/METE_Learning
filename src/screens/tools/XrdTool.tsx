@@ -4,6 +4,7 @@ import type { CubicLattice } from '../../game/xrd'
 import { Icon } from '../../ui/Icon'
 import { BackLink } from './MaterialTools'
 import { useWidth } from './useWidth'
+import { ChartFrame } from './ChartFrame'
 
 const PAD = { left: 48, right: 16, top: 28, bottom: 46 }
 const X_MIN = 10
@@ -44,7 +45,7 @@ export function XrdTool({ onBack, onOpenChapter, onUse }: { onBack: () => void; 
       </p>
 
       <div className="explorer-layout">
-        <div className="explorer-chart">
+        <ChartFrame>
           <div className="chart-box" ref={boxRef}>
             <svg
               className="phase-svg ttt-svg"
@@ -134,7 +135,7 @@ export function XrdTool({ onBack, onOpenChapter, onUse }: { onBack: () => void; 
               ))}
             </div>
           </div>
-        </div>
+        </ChartFrame>
 
         <aside className="explorer-panel" aria-live="polite">
           <section className="compare-card">

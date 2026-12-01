@@ -36,6 +36,7 @@ const PATHS: Record<string, ReactNode> = {
       <path d="m20 20-3.5-3.5" />
     </>
   ),
+  maximize: <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />,
   download: <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />,
   upload: <path d="M12 15V3M7 8l5-5 5 5M4 21h16" />,
   trash: <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6" />,

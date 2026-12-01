@@ -128,6 +128,11 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   `backwards` so no transform stays on `main` and breaks `position: fixed`). Results list missed questions ("To review",
   `ui/answerText.ts`) with "Practice these again" (a review of just those, `reviewOnly` in `App.tsx`). Lesson cards
   slide in the swipe direction; progress dots have 44px tap areas.
+- Reading and details: Library chapters show a reading time and, on wide screens (≥1100px), a sticky "On this page"
+  contents list that follows the scroll; the last opened chapter (`ui/lastChapter.ts`, per device) shows as "Continue
+  reading" in Home's picks until it is marked read. Tool charts sit in `screens/tools/ChartFrame.tsx` (Full screen
+  button on phones, Escape closes). Badge groups have icons (`GROUPS` in `achievements.ts`). Search shows recent
+  searches and Popular pages before typing; results are a combobox with arrow-key navigation (`aria-activedescendant`).
 - Errors: `src/ui/ErrorBoundary.tsx` wraps each page (keyed by route) and the whole app; failed downloads show a
   "Couldn't load" page with retry. Unreadable saved progress is kept under `mete-learning-progress-unreadable` and
   offered in Settings. `localStorage['mete-learning-test-crash'] = '1'` makes pages throw (for tests).

@@ -8,6 +8,7 @@ import type { Progress } from '../game/progress'
 import { pickForDay } from '../game/home'
 import { Icon } from '../ui/Icon'
 import { RichText } from '../ui/RichText'
+import { loadLastChapter } from '../ui/lastChapter'
 import type { LibraryView } from './LibraryScreen'
 
 /**
@@ -24,6 +25,7 @@ export default function HomeExtras({
   onLibrary: (view: LibraryView) => void
 }) {
   const [day] = useState(() => dayKey(new Date()))
+  const [lastId] = useState(loadLastChapter)
   const read = new Set(progress.library.read)
 
   if (part === 'stats') {
@@ -55,12 +57,27 @@ export default function HomeExtras({
     )
   }
 
-  const chapter = pickForDay(libraryEntries, day, 'chapter', (e) => read.has(e.id))
+  const chapter = pickForDay(libraryEntries, day, 'chapter', (e) => read.has(e.id) || e.id === lastId)
   const material = pickForDay(materials, day, 'material')
   const paper = pickForDay(papers, day, 'paper')
   const study = pickForDay(caseStudies, day, 'case', (c) => progress.cases.includes(c.id))
 
+  // A chapter opened but not finished comes first, as "Continue reading".
+  const last = lastId && !read.has(lastId) ? libraryEntries.find((e) => e.id === lastId) : undefined
+  const resume = last
+    ? [
+        {
+          kicker: 'Continue reading',
+          title: last.title,
+          text: last.summary,
+          icon: 'bookmark',
+          action: 'Continue',
+          open: () => onLibrary({ kind: 'chapter', id: last.id }),
+        },
+      ]
+    : []
   const picks = [
+    ...resume,
     {
       kicker: `Chapter · ${topicById.get(chapter.topicId)?.name ?? ''}`,
       title: chapter.title,
