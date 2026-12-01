@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PhotoFigure } from '../ui/PhotoFigure'
 import type { Question } from '../content'
 import { grade } from '../game/lesson'
 import type { Response } from '../game/lesson'
@@ -86,6 +87,7 @@ export function Lesson({
         </h1>
         {q.formula && <Formula id={q.formula} />}
         {q.chart && <RegionDiagram diagram={q.chart} selected={null} onSelect={() => {}} checked={false} answer="" chart />}
+        {q.photo && <PhotoFigure id={q.photo} />}
         <QuestionView question={q} response={response} onChange={answer} checked={checked} />
 
         {!checked && !submitsOnTap && (

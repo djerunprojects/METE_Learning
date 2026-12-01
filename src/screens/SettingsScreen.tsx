@@ -1,3 +1,4 @@
+import { photoList } from '../content/photos'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CORRUPT_KEY, DAILY_GOALS, hasUnreadableSave } from '../game/progress'
@@ -490,6 +491,21 @@ export function SettingsScreen({
               </div>
             ))}
           </dl>
+          <h3>Image credits</h3>
+          <ul className="image-credits">
+            {photoList.map((p) => (
+              <li key={p.id}>
+                {p.shows}: {p.author},{' '}
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  {p.source}
+                </a>
+                ,{' '}
+                <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">
+                  {p.license}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

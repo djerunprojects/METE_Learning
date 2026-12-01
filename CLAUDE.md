@@ -156,8 +156,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   "Spot the defect" questions are pick-region questions on the sketch diagrams (casting, weld, fatigue surface, micrograph).
 - Images: when a question or lesson needs a micrograph or photo, use a real image from a reliable web source (e.g.
   Wikimedia Commons, NIST, DoITPoMS, government or university sites), only with a free licence (public domain,
-  CC0, CC BY, CC BY-SA) or explicit permission. Never use drawn sketches in place of real micrographs. Show a credit
+  CC0, CC BY, CC BY-SA; CC BY-NC(-SA) is fine while the app stays free) or explicit permission. Never use drawn sketches in place of real micrographs. Show a credit
   under each image (author, source, licence, link) and keep a list of all credits. Pick images whose source page
   names the material and structure, and list them for the user to check before shipping.
+  Photos are registered in `content/photos.ts` (file in `public/micrographs/`, webp ≤ 640px, alt text that does not
+  give the answer, author, source, licence); questions use `forNode(id).im(...)` and show `ui/PhotoFigure.tsx`
+  with the credit; Settings → About lists all image credits; `photos.test.ts` checks files and credits.
+  Wikimedia rate-limits this cloud session; DoITPoMS (www.doitpoms.ac.uk/miclib) works.
 - Content language: English. Style: clean and friendly, accurate to the source material.
 - Run `npm test` after content changes (integrity checks in `src/content/content.test.ts`).

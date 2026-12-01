@@ -33,6 +33,7 @@ import { deepThermoKinetics } from './deep-thermo-kinetics'
 import { deepMechanical } from './deep-mechanical'
 import { deepMetallurgy } from './deep-metallurgy'
 import { curveQuestions } from './curves'
+import { microQuestions } from './micro'
 import { deepProcessingCeramics } from './deep-processing-ceramics'
 import { deepPolymersComposites } from './deep-polymers-composites'
 import { deepCorrosionFunctional } from './deep-corrosion-functional'
@@ -79,6 +80,7 @@ export const questions: Question[] = [
   ...deepMechanical,
   ...deepMetallurgy,
   ...curveQuestions,
+  ...microQuestions,
   ...deepProcessingCeramics,
   ...deepPolymersComposites,
   ...deepCorrosionFunctional,

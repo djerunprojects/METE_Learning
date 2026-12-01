@@ -1,3 +1,4 @@
+import type { PhotoId } from './photos'
 // Content data formats for the METE skill tree.
 // All lesson content lives in plain data files so it can be edited without touching UI code.
 
@@ -60,6 +61,8 @@ interface QuestionBase {
   explanation: string
   /** Optional read-only chart shown above the answers, for "read the chart" questions. */
   chart?: DiagramId
+  /** Optional real micrograph or photo shown above the answers (an id from `photos.ts`). */
+  photo?: PhotoId
 }
 
 /** Single correct option. */

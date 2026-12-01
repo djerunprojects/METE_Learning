@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { PhotoFigure } from '../ui/PhotoFigure'
 import { nodes } from '../content'
 import type { Question } from '../content'
 import type { Course } from '../content/courses'
@@ -172,6 +173,7 @@ function ExamRun({
             </h1>
             {q.formula && <Formula id={q.formula} />}
             {q.chart && <RegionDiagram diagram={q.chart} selected={null} onSelect={() => {}} checked={false} answer="" chart />}
+            {q.photo && <PhotoFigure id={q.photo} />}
             <QuestionView question={q} response={responses[i]} onChange={(r) => setResponses((cur) => cur.map((x, j) => (j === i ? r : x)))} checked={false} />
           </div>
         ))}

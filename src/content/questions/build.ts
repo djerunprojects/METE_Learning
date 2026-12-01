@@ -1,3 +1,4 @@
+import type { PhotoId } from '../photos'
 import type { DiagramId, Question, TrendDirection } from '../types'
 
 // Compact helpers for writing many questions for one skill node.
@@ -37,6 +38,10 @@ export function forNode(nodeId: string) {
     /** Read the chart: multiple choice with a chart shown above the options. */
     ch: (id: string, prompt: string, chart: DiagramId, options: string[], answer: number, explanation: string): Question => ({
       id, nodeId, type: 'multiple_choice', prompt, chart, options, answer, explanation,
+    }),
+    /** Read the photo: multiple choice with a real micrograph (from `photos.ts`) shown above the options. */
+    im: (id: string, prompt: string, photo: PhotoId, options: string[], answer: number, explanation: string): Question => ({
+      id, nodeId, type: 'multiple_choice', prompt, photo, options, answer, explanation,
     }),
   }
 }

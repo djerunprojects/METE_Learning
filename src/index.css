@@ -7082,3 +7082,39 @@ h1[tabindex='-1']:focus {
     background: var(--bg);
   }
 }
+
+.photo-figure {
+  margin: 0 0 16px;
+  max-width: 560px;
+}
+
+.photo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.photo-figure figcaption {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.photo-figure figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.settings-about .image-credits a {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+
+.image-credits li + li {
+  margin-top: 8px;
+}
