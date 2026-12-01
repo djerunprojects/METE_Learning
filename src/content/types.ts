@@ -136,6 +136,7 @@ export interface DiagramDef {
 }
 
 export type DiagramId =
+  | 'curve_families'
   | 'stress_strain_ductile'
   | 'binary_eutectic'
   | 'fe_c_steel'

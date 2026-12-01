@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { DiagramId } from '../content'
 import { moreDiagramArt } from './diagramArtMore'
+import { curveDiagramArt } from './diagramArtCurves'
 import { sketchDiagramArt } from './diagramArtSketch'
 
 // SVG drawings for pick_region diagrams. Region ids must match `src/content/diagrams.ts`.
@@ -554,4 +555,5 @@ export const diagramArt: Record<DiagramId, DiagramArt> = {
   s_n: sn,
   ...moreDiagramArt,
   ...sketchDiagramArt,
+  ...curveDiagramArt,
 }

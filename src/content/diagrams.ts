@@ -238,5 +238,10 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'upper_shelf', label: 'Upper shelf: ductile fracture' },
     ],
   },
+  curve_families: {
+    id: 'curve_families',
+    title: 'Four tensile stress–strain curves, A to D (schematic, same axes)',
+    regions: [{ id: 'field', label: 'Whole chart' }],
+  },
 }
 
