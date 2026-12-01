@@ -90,7 +90,7 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   removals; tested), `sync/engine.ts` (`createSyncEngine`: sign-in state, debounced upload after changes, sync on
   start/online/foreground, Firestore transaction per round, `replace` after restore/reset; meta under
   `mete-learning-sync`), `sync/firebase.ts` (lazy: Google popup sign-in, `firebase/firestore/lite`, doc `users/{uid}`),
-  `sync/config.ts` (web config; `null` = sync hidden), `firestore.rules`, setup steps in `docs/firebase-setup.md`.
+  `sync/config.ts` (web config for Firebase project `mete-learning`; `null` would hide sync), `firestore.rules`, setup steps in `docs/firebase-setup.md`.
   Settings shows "Sync across devices" only when available. Screen tests use a fake cloud
   (`localStorage['mete-learning-test-sync'] = '1'`, `sync/testBackend.ts`).
 - `settings.ts` (theme and text size, saved separately under `mete-learning-settings`), `achievements.ts` (badges

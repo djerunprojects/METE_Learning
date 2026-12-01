@@ -20,11 +20,11 @@ async function withTestCloud(page: Page, cloud: object) {
 const read = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), key)
 
 test.describe('Sync across devices', () => {
-  test('is hidden when sync is not set up', async ({ page }) => {
+  test('is offered in Settings, signed out by default', async ({ page }) => {
     await fresh(page)
     await page.goto('/#/settings')
-    await expect(page.getByRole('heading', { name: 'Install the app' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Sync across devices' })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Sync across devices' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
   })
 
   test('sign in merges the account copy, uploads changes and signs out keeping progress', async ({ page }) => {

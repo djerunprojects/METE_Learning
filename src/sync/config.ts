@@ -12,4 +12,11 @@ export interface FirebaseWebConfig {
   measurementId?: string
 }
 
-export const firebaseConfig: FirebaseWebConfig | null = null
+export const firebaseConfig: FirebaseWebConfig | null = {
+  apiKey: 'AIzaSyCDI8e4sNL-P5VtXZWcKacMc7UfrHeEo90',
+  authDomain: 'mete-learning.firebaseapp.com',
+  projectId: 'mete-learning',
+  storageBucket: 'mete-learning.firebasestorage.app',
+  messagingSenderId: '600837902318',
+  appId: '1:600837902318:web:2313110c9587677e0388ff',
+}
