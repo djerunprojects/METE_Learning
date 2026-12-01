@@ -62,6 +62,8 @@ export function routeTitle(route: Route): string | null | undefined {
           return branches.find((b) => b.id === v.topicId)?.name ?? 'Library'
         case 'materials':
           return 'Materials encyclopedia'
+        case 'gallery':
+          return 'Micrograph gallery'
         case 'glossary':
           return 'Glossary'
         case 'papers':

@@ -163,5 +163,6 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   give the answer, author, source, licence); questions use `forNode(id).im(...)` and show `ui/PhotoFigure.tsx`
   with the credit; Settings → About lists all image credits; `photos.test.ts` checks files and credits.
   Wikimedia rate-limits this cloud session; DoITPoMS (www.doitpoms.ac.uk/miclib) works.
+  The Library has a Micrograph gallery (`#/library/gallery`, `screens/GalleryPage.tsx`) listing every photo, labelled and credited.
 - Content language: English. Style: clean and friendly, accurate to the source material.
 - Run `npm test` after content changes (integrity checks in `src/content/content.test.ts`).

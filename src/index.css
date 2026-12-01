@@ -7118,3 +7118,45 @@ h1[tabindex='-1']:focus {
 .image-credits li + li {
   margin-top: 8px;
 }
+
+.gallery-grid {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.gallery-item {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--surface-2);
+}
+
+.gallery-item figcaption {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  overflow-wrap: anywhere;
+}
+
+.gallery-item figcaption span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.gallery-item figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}

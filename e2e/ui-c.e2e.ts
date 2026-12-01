@@ -56,4 +56,13 @@ test.describe('Reading, tools and details', () => {
     await page.goto('/#/skills')
     await expect(page.locator('.ach-group-title svg')).toHaveCount(5)
   })
+  test('the micrograph gallery shows credited real images', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/library/gallery')
+    await expect(page.getByRole('heading', { level: 1, name: 'Micrograph gallery' })).toBeVisible()
+    const first = page.locator('.gallery-item img').first()
+    await expect(first).toBeVisible()
+    expect(await first.evaluate((i: HTMLImageElement) => i.decode().then(() => i.naturalWidth))).toBeGreaterThan(0)
+    await expect(page.locator('.gallery-item figcaption').first()).toContainText('CC BY-NC-SA')
+  })
 })

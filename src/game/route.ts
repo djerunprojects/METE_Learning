@@ -71,6 +71,7 @@ export function parseHash(hash: string): Route {
     if (parts.length === 2) {
       if (b === 'materials') return lib({ kind: 'materials' })
       if (b === 'glossary') return lib({ kind: 'glossary' })
+      if (b === 'gallery') return lib({ kind: 'gallery' })
       // Old addresses (before Case studies got its own tab); toHash gives the new ones.
       if (b === 'cases') return lib({ kind: 'cases' })
       if (b === 'papers') return lib({ kind: 'papers' })
@@ -128,6 +129,8 @@ export function libraryHash(v: LibraryView): string {
       return `#/library/material/${v.id}${v.from ? `?from=${v.from}` : ''}`
     case 'glossary':
       return '#/library/glossary'
+    case 'gallery':
+      return '#/library/gallery'
     case 'cases':
       return '#/cases'
     case 'case':

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import GalleryPage from './GalleryPage'
 import { readingMinutes, saveLastChapter } from '../ui/lastChapter'
 import { LESSON_NODES } from '../content'
 
@@ -45,6 +46,7 @@ export type LibraryView =
   /** `from`: where to go back to (a chapter, when opened from its related materials). */
   | { kind: 'material'; id: string; from?: string }
   | { kind: 'glossary' }
+  | { kind: 'gallery' }
   | { kind: 'cases' }
   | { kind: 'papers' }
   | { kind: 'case'; id: string }
@@ -202,6 +204,13 @@ function Topics({ library, onView }: { library: LibraryState; onView: (v: Librar
           <button type="button" className="topic-card encyclopedia-card papers-card" onClick={() => onView({ kind: 'papers' })}>
             <span className="topic-name">Papers & journals</span>
             <span className="topic-desc">{papers.length} landmark papers with summaries and DOI links, and the major journals of the field.</span>
+            <span className="topic-count">
+              Open <Icon name="arrow-right" size={16} />
+            </span>
+          </button>
+          <button type="button" className="topic-card encyclopedia-card" onClick={() => onView({ kind: 'gallery' })}>
+            <span className="topic-name">Micrograph gallery</span>
+            <span className="topic-desc">Real micrographs of steels, cast irons, fractures, polymers and composites, labelled and credited.</span>
             <span className="topic-count">
               Open <Icon name="arrow-right" size={16} />
             </span>
@@ -611,6 +620,7 @@ export default function LibraryScreen({
     )
   }
   if (view.kind === 'papers') return <PapersPage onBack={() => onView({ kind: 'topics' })} onOpenChapter={(id) => onView({ kind: 'chapter', id })} />
+  if (view.kind === 'gallery') return <GalleryPage onBack={() => onView({ kind: 'topics' })} />
   if (view.kind === 'glossary') return <GlossaryPage onBack={() => onView({ kind: 'topics' })} onOpenChapter={(id) => onView({ kind: 'chapter', id })} />
   if (view.kind === 'chapter') {
     const entry = entryById.get(view.id)
