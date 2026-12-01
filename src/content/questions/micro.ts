@@ -10,6 +10,9 @@ const tt = forNode('ttt-cct')
 const mt = forNode('martensitic-transformations')
 const fg = forNode('fractography')
 const fl = forNode('fracture-toughness')
+const sc = forNode('solidification-casting')
+const fc = forNode('fe-c-diagram')
+const IRONS = ['Grey cast iron', 'White cast iron', 'Ductile cast iron', 'Malleable cast iron']
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -42,4 +45,18 @@ export const microQuestions: Question[] = [
   fl.im('mi-11', 'A steel part shows this surface after breaking in service. What is a likely cause to check?', 'intergranular_doitpoms_146',
     ['Grain boundaries weakened by segregation', 'Too much plastic stretching before failure', 'The load was applied far too slowly', 'The part was made far too tough'], 0,
     'Intergranular fracture in steel points to weak boundaries: temper embrittlement (P, Sb, Sn segregation), hydrogen embrittlement, or grain-boundary films or precipitates.'),
+  sc.im('mi-12', 'Which cast iron is this?', 'grey_doitpoms_381', IRONS, 0,
+    'Dark, curved **graphite flakes** spread through the metal mark **grey cast iron**. The flake tips act like small cracks, so grey iron is weak in tension but damps vibration and machines well.'),
+  sc.im('mi-13', 'Which cast iron is this?', 'white_doitpoms_365', IRONS, 1,
+    'There is no graphite: dark pearlite dendrites sit in a light, continuous network of cementite (ledeburite). That is **white cast iron**, very hard and wear-resistant but brittle.'),
+  sc.im('mi-14', 'Which cast iron is this?', 'ductile_doitpoms_780', IRONS, 2,
+    'Round, separate **graphite nodules** in a ferrite matrix mark **ductile (nodular) iron**. Mg or Ce added to the melt makes graphite grow as spheres, which do not act as cracks.'),
+  sc.im('mi-15', 'Which cast iron is this?', 'malleable_doitpoms_795', IRONS, 3,
+    'Ragged, clustered graphite rosettes (**temper carbon**) in ferrite mark **malleable iron**, made by a long anneal of white iron that breaks its cementite down into graphite.'),
+  fc.im('mi-16', 'Why is this cast iron much tougher than grey iron with the same carbon content?', 'ductile_doitpoms_780',
+    ['Round graphite does not act like sharp cracks', 'It contains no graphite at all, only ferrite', 'Its graphite flakes are longer and thinner', 'It is cooled fast so it forms martensite'], 0,
+    'Graphite is weak, so its shape controls toughness. Flakes have sharp tips that concentrate stress; nodules do not, so ductile iron can stretch 10–20% before breaking.'),
+  fc.im('mi-17', 'What is this cast iron most often used for?', 'white_doitpoms_365',
+    ['Wear parts such as mill liners and rolls', 'Engine blocks that need easy machining', 'Thin parts that must bend without breaking', 'Pipes that need high toughness when cold'], 0,
+    'White iron is hard and brittle because of its cementite, so it suits abrasion-resistant parts (grinding balls, mill liners, rolls) and is also the starting point for malleable iron.'),
 ]
