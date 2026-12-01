@@ -37,7 +37,7 @@ export const discPlusC: Question[] = [
   ], 'Commodity polymers are matched to applications by transparency, stiffness, toughness and cost.'),
   pst.mc('pst-017', 'What are spherulites?', [
     'Spherical clusters of crystalline lamellae',
-    'Gas bubbles trapped in the molten plastic',
+    'Gas bubbles trapped in the molten plastic during molding',
     'Metal particles added as a filler',
     'Fully amorphous regions between crystals',
   ], 0, 'Spherulites grow out from nuclei as folded-chain lamellae radiate outward, with amorphous material between them.'),

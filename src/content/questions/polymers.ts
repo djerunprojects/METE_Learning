@@ -130,7 +130,7 @@ const structure: Question[] = [
       'Adds sulfur crosslinks, so the rubber springs back instead of flowing',
       'Breaks the long chains into short ones that are easier to mold',
       'Makes the rubber crystalline so that it stays hard when stretched',
-      'Removes the sulfur already in natural rubber, which stops it aging',
+      'Removes the sulfur already present in natural rubber, which stops it aging over time',
     ],
     answer: 0,
     explanation:
@@ -290,7 +290,7 @@ const visco: Question[] = [
     prompt: 'What is creep in polymers?',
     options: [
       'Strain that keeps growing with time under a constant load',
-      'The instant elastic stretch when a load is first applied',
+      'The instant elastic stretch when a load is first applied to it',
       'The polymer slowly melting under a steady load',
       'The shrinkage of a molded part as it cools in the mold',
     ],

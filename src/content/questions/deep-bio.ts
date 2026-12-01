@@ -115,7 +115,7 @@ export const deepBio: Question[] = [
   bk.tr('dp-bk-07', 'A ceramic femoral head is manufactured.', 'internal flaws and porosity are reduced', 'the risk of fracture in service', 'decreases',
     'Brittle ceramic strength is controlled by the largest flaw; modern heads are hot isostatically pressed and proof tested.'),
   bk.mc('dp-bk-08', 'Why is hydroxyapatite chosen to mimic bone mineral?',
-    ['Bone mineral is a calcium phosphate close to it', 'It is a polymer that bone cells recognize', 'It contains iron, as bone mineral does', 'It is the hardest ceramic, so it lasts longest'], 0,
+    ['Bone mineral is a calcium phosphate close to it', 'It is a polymer that bone cells recognize', 'It contains iron, as bone mineral does', 'It is the hardest ceramic known, so it lasts the longest'], 0,
     'About two-thirds of bone by weight is a carbonated hydroxyapatite, so synthetic HA is recognized by bone cells.'),
   bk.tf('dp-bk-09', 'Plasma-sprayed hydroxyapatite coatings can partly dissolve over time, so their crystallinity is controlled.', true,
     'Amorphous phases from spraying dissolve faster; more crystalline coatings last longer while still promoting bone attachment.'),

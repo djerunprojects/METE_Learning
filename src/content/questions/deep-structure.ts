@@ -66,7 +66,7 @@ export const deepStructure: Question[] = [
   bond.tr('dp-bond-04', 'Compare materials by bonding energy.', 'the bonding energy between atoms increases', 'the elastic modulus', 'increases',
     'A deeper, sharper energy well usually has a steeper force–distance slope at r₀, so the material is stiffer.'),
   bond.mc('dp-bond-05', 'Why are ceramics with mixed ionic–covalent bonds usually brittle?',
-    ['Directional bonds and like-charge repulsion resist slip', 'Their bonds are weaker than metallic bonds', 'They contain free electrons that weaken the lattice', 'They have no crystal structure, so they cannot deform'], 0,
+    ['Directional bonds and like-charge repulsion resist slip', 'Their bonds are weaker than metallic bonds', 'They contain free electrons that weaken the lattice', 'They have no crystal structure at all, so they cannot deform plastically'], 0,
     'Covalent bonds are directional, and in ionic crystals slip would push like charges next to each other; both make dislocation motion hard, so cracks win instead.'),
   bond.ce('dp-bond-06', 'A material has strong, directional covalent bonds in all three dimensions (like diamond).', 'Select every property you would expect.',
     ['Very high hardness', 'High melting temperature', 'Good ductility', 'Low thermal expansion'], [0, 1, 3],

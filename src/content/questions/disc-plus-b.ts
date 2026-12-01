@@ -145,7 +145,7 @@ export const discPlusB: Question[] = [
   // ---- Powder Metallurgy ----
   pm.mc('pm-011', 'What is metal injection molding?', [
     'Powder and binder are injection molded, debound and sintered',
-    'Molten metal is injected into a steel die at high pressure',
+    'Molten metal is injected into a steel die at high pressure and cooled quickly',
     'Powder is pressed into shape without any heating',
     'Small parts are machined from bar on automatic lathes',
   ], 0, 'It combines the shape freedom of plastic injection molding with metal properties, for parts like watch cases and surgical tools.'),
@@ -367,7 +367,7 @@ export const discPlusB: Question[] = [
     'Attack and erosion are worst at the slag–metal interface',
     'It is the coldest part of the ladle',
     'Slag never touches that part of the lining',
-    'It is decorative, marking the fill level for operators',
+    'It is decorative, marking the safe fill level for the ladle operators',
   ], 0, 'Zoned linings put the best refractories where wear is worst, balancing cost and life.'),
   rf.tr('rf-015', 'Refractory bricks are designed for thermal shock resistance.', 'controlled microcracks are introduced into the brick', 'its thermal shock resistance', 'increases',
     'Microcracks can open and close to absorb thermal strains and stop larger cracks from running, at some cost in strength.'),

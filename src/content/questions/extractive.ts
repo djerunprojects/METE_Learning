@@ -29,7 +29,7 @@ const mineral: Question[] = [
       'Crushing and grinding ore to free the mineral grains',
       'Mixing ground ore with water to make a slurry',
       'Heating ore in air to drive off sulfur and water',
-      'Dissolving the valuable minerals in acid or cyanide',
+      'Dissolving the valuable minerals in acid or cyanide solution',
     ],
     answer: 0,
     explanation:
@@ -68,7 +68,7 @@ const mineral: Question[] = [
       'Adsorb on the target mineral and make it water-repellent',
       'Make every particle sink so the water stays clear',
       'Dissolve the gangue minerals so only the ore remains',
-      'Collect the froth mechanically from the top of the cell',
+      'Collect the froth mechanically from the top of the flotation cell',
     ],
     answer: 0,
     explanation:
@@ -119,7 +119,7 @@ const mineral: Question[] = [
       'The worthless minerals in an ore',
       'The valuable mineral',
       'The final refined metal',
-      'The slag on top of molten metal',
+      'The slag that floats on top of molten metal',
     ],
     answer: 0,
     explanation:
@@ -331,7 +331,7 @@ const hydro: Question[] = [
     prompt: 'What is electrowinning?',
     options: [
       'Plating metal from solution onto a cathode, using an inert anode',
-      'Dissolving an impure anode and plating it onto a pure cathode',
+      'Dissolving an impure anode and plating it onto a pure cathode sheet',
       'Melting metal with an electric arc and casting it',
       'Removing oxygen from an oxide by heating it with carbon',
     ],
@@ -346,7 +346,7 @@ const hydro: Question[] = [
     prompt: 'How does electrorefining of copper work?',
     options: [
       'Impure anodes dissolve, pure copper plates out, precious metals form slime',
-      'Copper ore is dissolved and plated directly onto the cathode in one step',
+      'Copper ore is dissolved and plated directly onto the cathode in a single combined step',
       'Copper is boiled off and condensed as pure metal on cold plates',
       'Copper is reduced with carbon in an electric furnace, then cast',
     ],
@@ -436,7 +436,7 @@ const ironSteel: Question[] = [
     prompt: 'What is the role of limestone charged into a blast furnace?',
     options: [
       'It is a flux: it forms slag with the gangue',
-      'It is the main fuel that heats the furnace',
+      'It is the main fuel that heats the furnace from inside',
       'It reduces the iron oxide to metallic iron',
       'It adds carbon to the iron as it melts',
     ],

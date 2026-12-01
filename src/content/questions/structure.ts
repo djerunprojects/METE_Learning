@@ -409,7 +409,7 @@ const microstructure: Question[] = [
     prompt: 'Why do grain boundaries strengthen a metal at room temperature?',
     options: [
       'They block dislocations, since slip planes change direction across them',
-      'They let dislocations escape to the surface, reducing internal stress',
+      'They let dislocations escape to the surface, reducing the internal stress in grains',
       'They are free of defects, so the grains between them are stronger',
       'They raise the elastic modulus, so the metal deforms less under load',
     ],

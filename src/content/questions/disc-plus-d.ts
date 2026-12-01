@@ -204,7 +204,7 @@ export const discPlusD: Question[] = [
   ], 'Conductors, semiconductors, insulators and dielectrics together make up any electronic device.'),
   ep.mc('ep-017', 'What is piezoelectricity?', [
     'A voltage from stress, and strain from a voltage',
-    'Conducting electricity only at low temperature',
+    'Conducting electricity only at very low temperature, like a superconductor',
     'Becoming magnetic when heated',
     'Giving off light when struck',
   ], 0, 'Piezoelectric ceramics are used in sensors, ultrasound transducers, lighters and precise actuators.'),
@@ -264,7 +264,7 @@ export const discPlusD: Question[] = [
   // ---- Magnetic Materials ----
   mag.mc('mag-011', 'What is magnetic saturation?', [
     'All domains aligned, so magnetization cannot grow',
-    'The point where a magnet loses all its magnetism',
+    'The point where a magnet loses all of its stored magnetism',
     'The Curie temperature of the material',
     'The coercive field needed to demagnetize it',
   ], 0, 'Saturation magnetization depends on the material’s atoms and structure, not on processing.'),

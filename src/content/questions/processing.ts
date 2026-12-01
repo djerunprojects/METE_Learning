@@ -42,7 +42,7 @@ const casting: Question[] = [
     options: [
       'The cold wall undercools the liquid and offers many nucleation sites',
       'The center of the casting cools first and pushes grains outward',
-      'Grains grow fastest at the wall because the liquid there is hottest',
+      'Grains grow fastest at the wall because the liquid touching it stays the hottest',
       'The mold wall adds carbon, which refines the grains next to it',
     ],
     answer: 0,
@@ -319,7 +319,7 @@ const welding: Question[] = [
     prompt: 'Why are thick, high-carbon or alloy steels often preheated before welding?',
     options: [
       'It slows cooling, limiting martensite and letting hydrogen escape',
-      'It melts the base metal before welding so the joint fuses better',
+      'It melts a thin layer of base metal before welding so the joint fuses better',
       'It makes the weld cool faster, giving a finer grain size',
       'It removes the heat-affected zone completely',
     ],
@@ -413,7 +413,7 @@ const welding: Question[] = [
     prompt: 'What does the fusion zone of a weld resemble metallurgically?',
     options: [
       'A small casting, with columnar grains growing inward',
-      'A forged bar, with grains flowing along the joint',
+      'A forged bar, with grains flowing smoothly along the joint line',
       'A sintered powder compact with fine porosity',
       'Unaffected base metal, since it cools so quickly',
     ],
@@ -673,7 +673,7 @@ const additive: Question[] = [
       'Complex shapes like internal channels, with no dedicated tooling',
       'The lowest cost for millions of simple identical parts',
       'Parts that need no heat treatment or finishing afterwards',
-      'Properties that are always better than those of wrought metal',
+      'Properties that are always better than those of forged or rolled wrought metal',
     ],
     answer: 0,
     explanation:

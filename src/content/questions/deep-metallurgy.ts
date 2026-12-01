@@ -100,7 +100,7 @@ export const deepMetallurgy: Question[] = [
     ['Strength retained at high temperature', 'Good oxidation resistance', 'Resistance to creep', 'Low density compared with aluminum'], [0, 1, 2],
     'Superalloys keep strength and resist oxidation and creep near 1000 °C; they are dense (about 8 g/cm³), not light.'),
   nf.mc('dp-nf-06', 'What limits the use of magnesium alloys outdoors?',
-    ['They corrode readily, especially in salt or near other metals', 'They are too stiff to absorb impacts in outdoor structures', 'They cannot be cast, so complex outdoor parts are impossible', 'They are too dense to save weight compared with steel'], 0,
+    ['They corrode readily, especially in salt or near other metals', 'They are too stiff to absorb impacts in outdoor structures', 'They cannot be cast at all, so complex outdoor parts are impossible', 'They are too dense to save weight compared with steel'], 0,
     'Magnesium is very active; it corrodes in salt spray and galvanically next to steel, so it needs coatings and careful design.'),
   nf.tr('dp-nf-07', 'A copper alloy is used for electrical wiring.', 'the copper purity increases', 'the electrical conductivity', 'increases',
     'Impurities and solutes scatter electrons; high-purity, oxygen-free copper gives the best conductivity.'),
@@ -123,7 +123,7 @@ export const deepMetallurgy: Question[] = [
   nf.tf('dp-nf-14', 'Non-heat-treatable aluminum alloys (1xxx, 3xxx, 5xxx) are strengthened mainly by solid solution and cold work.', true,
     'They cannot be precipitation hardened, so their strength comes from dissolved magnesium or manganese and strain hardening (H tempers).'),
   nf.mc('dp-nf-15', 'Why is cobalt–chromium used for some implants and gas turbine parts?',
-    ['Wear, corrosion and high-temperature resistance together', 'It is very light, so turbine parts spin up quickly', 'It is the cheapest alloy that can be cast into implants', 'It is soft and easy to machine into complex shapes'], 0,
+    ['Wear, corrosion and high-temperature resistance together', 'It is very light, so turbine parts spin up quickly', 'It is the cheapest alloy that can be cast into implant shapes', 'It is soft and easy to machine into complex shapes'], 0,
     'Co–Cr alloys resist wear and corrosion and keep strength when hot, which suits hip joints and turbine vanes.'),
 
   // ---------------------------------------------------------------- Precipitation hardening
@@ -235,7 +235,7 @@ export const deepMetallurgy: Question[] = [
     ['Cyanide forms a soluble gold complex in the presence of oxygen', 'The solution must be kept alkaline to avoid toxic hydrogen cyanide gas', 'Strict controls are needed for tailings and spills', 'Cyanide dissolves gold best in strong acid'], [0, 1, 2],
     'Gold dissolves as Au(CN)₂⁻ in oxygenated alkaline cyanide; acid would release deadly hydrogen cyanide gas, so pH is kept high and wastes are treated.'),
   hy.mc('dp-hy-06', 'Why is solvent extraction used between leaching and electrowinning?',
-    ['It purifies and concentrates the metal into a clean solution', 'It grinds the leached ore finer so more metal dissolves', 'It removes water from the ore before electrowinning starts', 'It produces the sulfuric acid needed for the next leach'], 0,
+    ['It purifies and concentrates the metal into a clean solution', 'It grinds the leached ore finer so more metal dissolves', 'It removes water from the leached ore before the electrowinning step starts', 'It produces the sulfuric acid needed for the next leach'], 0,
     'An organic extractant picks up copper selectively from dilute, impure leach solution, then releases it into a strong, clean electrolyte.'),
   hy.or('dp-hy-07', 'Order the steps of the Bayer and Hall–Héroult route to aluminum.',
     ['Dissolve bauxite in hot caustic soda', 'Filter off red mud', 'Precipitate aluminum hydroxide', 'Calcine to alumina', 'Electrolyze alumina in molten cryolite'],

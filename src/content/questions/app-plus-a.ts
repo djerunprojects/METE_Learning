@@ -106,7 +106,7 @@ export const appPlusA: Question[] = [
     'Thick brittle coatings build up more stress and can crack or peel. Coatings are usually tens of micrometers thick.'),
   bcr.mc('bcr-012', 'Why is alumina-toughened zirconia (or zirconia-toughened alumina) used for modern ceramic hip heads?', [
     'Alumina\'s stability and hardness plus zirconia\'s toughness',
-    'It is softer than pure alumina, so it wears the cup less',
+    'It is softer than pure alumina, so it wears the polyethylene cup much less',
     'It is a metal coated with a thin ceramic layer',
     'It slowly dissolves, leaving room for new bone',
   ], 0, 'Composite ceramics reduce fracture risk and resist the low-temperature degradation of pure zirconia.'),
@@ -238,7 +238,7 @@ export const appPlusA: Question[] = [
     'Corrosion along the flattened grain boundaries of rolled plate produces voluminous products that push layers apart.'),
   lw.mc('lw-014', 'Why is titanium used for jet engine fan blades and compressor discs?', [
     'High specific strength and fatigue resistance',
-    'It is the cheapest metal for rotating parts',
+    'It is the cheapest metal for large rotating parts',
     'It is the lightest structural metal',
     'It melts easily, which makes casting simple',
   ], 0, 'Titanium alloys combine strength, low density and resistance to fatigue and corrosion in the cooler engine sections.'),
@@ -273,7 +273,7 @@ export const appPlusA: Question[] = [
   sa.mc('sa-012', 'Why are nickel superalloy turbine blades made by investment casting?', [
     'Complex shapes with cooling passages, plus directional solidification',
     'It is the cheapest way to make any metal part in large numbers',
-    'It avoids melting the alloy, so the composition stays perfectly even',
+    'It avoids melting the alloy at all, so the composition stays perfectly even throughout',
     'It makes the blades porous on purpose, so they weigh less',
   ], 0, 'Ceramic cores form the internal cooling channels, and the mold can be withdrawn slowly to grow columnar or single crystals.'),
   sa.tf('sa-013', 'Topologically close-packed phases are brittle, unwanted phases that can form in superalloys with too many refractory elements.', true,
@@ -294,7 +294,7 @@ export const appPlusA: Question[] = [
   ], 'Superalloys combine many design features to survive extreme conditions.'),
   sa.mc('sa-017', 'Why are turbine discs often made by powder metallurgy?', [
     'A fine, uniform structure without casting segregation',
-    'Powder costs less than cast ingot of the same alloy',
+    'Powder costs much less than cast ingot of the same superalloy composition',
     'Discs carry almost no load, so any process works',
     'It avoids the need for any heat treatment',
   ], 0, 'Highly alloyed disc alloys segregate badly when cast in large ingots; powder routes avoid this.'),

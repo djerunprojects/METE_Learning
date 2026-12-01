@@ -43,7 +43,7 @@ const ashby: Question[] = [
     options: [
       'Properties span many decades, and index lines become straight',
       'Log scales make every material family look the same size',
-      'Linear scales would show negative values for most properties',
+      'Linear scales would show negative values for most of the material properties',
       'Log scales make the cheapest materials appear at the top',
     ],
     answer: 0,

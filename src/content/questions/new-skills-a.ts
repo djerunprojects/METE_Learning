@@ -244,7 +244,7 @@ export const newSkillsA: Question[] = [
     ['Their atomic radii differ by more than ideal', 'Their electrons interact differently', 'The size mismatch raises lattice strain energy', 'They have different crystal structures'], [0, 1, 2],
     'Ag atoms are about 13% larger than Cu; with other factors this limits solubility, giving the Ag–Cu eutectic. Both are FCC.'),
   ss.mc('ssm-17', 'What is the regular solution model used for?',
-    ['How mixing energy depends on interactions and composition', 'Measuring the density of alloys from their compositions', 'Calculating the creep rate of alloys at high temperature', 'Designing the layup of fiber composites for stiffness'], 0,
+    ['How mixing energy depends on interactions and composition', 'Measuring the density of alloys from their compositions', 'Calculating the creep rate of alloys held at high temperature', 'Designing the layup of fiber composites for stiffness'], 0,
     'It adds an interaction term to ideal mixing, explaining miscibility gaps and sloping solvus lines.'),
   ss.tr('ssm-18', 'An interstitial solute is added to a BCC metal.', 'the size of the interstitial atom increases', 'the lattice distortion it causes', 'increases',
     'Larger interstitials push host atoms farther apart, distorting the lattice more and raising strength.'),

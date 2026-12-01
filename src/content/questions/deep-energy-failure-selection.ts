@@ -177,7 +177,7 @@ export const deepEnergyFailureSelection: Question[] = [
   nu.tf('dp-nu-14', 'Silicon carbide composites are studied for fuel cladding because they keep strength at very high temperature and resist steam.', true,
     'SiC/SiC cladding could survive accident temperatures that destroy zirconium alloys, though making leak-tight tubes is challenging.'),
   nu.mc('dp-nu-15', 'Why does radiation cause swelling in some metals?',
-    ['Vacancies cluster into voids, adding volume', 'Neutrons add mass to every atom', 'The metal partly melts under irradiation', 'The metal absorbs oxygen from the coolant'], 0,
+    ['Vacancies cluster into voids, adding volume', 'Neutrons add mass to every atom', 'The metal partly melts under irradiation', 'The metal absorbs oxygen from the coolant and expands'], 0,
     'Dislocations absorb interstitials slightly faster than vacancies, leaving extra vacancies to form voids.'),
 
   // ---------------------------------------------------------------- Fractography
@@ -249,7 +249,7 @@ export const deepEnergyFailureSelection: Question[] = [
 
   // ---------------------------------------------------------------- Failure case studies
   fs.mc('dp-fs-01', 'What role did O-ring material behavior play in the Challenger disaster?',
-    ['The rubber lost resilience in the cold', 'The steel motor case melted', 'The fuel was contaminated with water', 'The heat shield tiles fell off'], 0,
+    ['The rubber lost resilience in the cold', 'The steel motor case melted', 'The fuel was contaminated with water at the pad', 'The heat shield tiles fell off'], 0,
     'Below their effective glass transition region, the O-rings could not spring back fast enough to seal, letting hot gas escape.'),
   fs.tr('dp-fs-02', 'A structure is designed and maintained.', 'regular inspection for cracks becomes more frequent and better targeted', 'the chance of a sudden catastrophic failure', 'decreases',
     'Finding cracks before they reach critical size is the core idea of damage tolerance and inspection programs.'),
@@ -272,7 +272,7 @@ export const deepEnergyFailureSelection: Question[] = [
     ['Organizations need clear routes to report and act on safety concerns', 'Normalizing unusual findings is dangerous', 'Technical knowledge alone does not prevent failures', 'Warnings are usually false and can be ignored'], [0, 1, 2],
     'Many disasters had known warning signs; culture and decision-making matter as much as metallurgy.'),
   fs.mc('dp-fs-10', 'What did the Point Pleasant (Silver) Bridge collapse lead to in the United States?',
-    ['National bridge inspection standards', 'A ban on building new steel bridges', 'A return to wooden bridges', 'No changes to bridge practice'], 0,
+    ['National bridge inspection standards', 'A ban on building any new steel bridges', 'A return to wooden bridges', 'No changes to bridge practice'], 0,
     'The 1967 collapse prompted regular, mandatory bridge inspections.'),
   fs.mt('dp-fs-11', 'Match each failure to the design approach it encouraged.', [
     ['Comet airliners', 'Full-scale fatigue testing of airframes'], ['Liberty ships', 'Specifying toughness for welded steels'], ['Aloha 737', 'Aging-aircraft inspection programs'], ['Silver Bridge', 'Redundancy and regular bridge inspection'],

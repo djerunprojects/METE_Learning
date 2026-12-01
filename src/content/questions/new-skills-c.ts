@@ -252,7 +252,7 @@ export const newSkillsC: Question[] = [
     ['Forging followed by machining', 'Casting ductile iron for lower-stressed engines', 'Heat treatment and surface hardening of journals', 'Injection molding of steel powder for a full-size crankshaft'], [0, 1, 2],
     'Crankshafts are forged or cast and then machined and surface hardened; metal injection molding suits only small parts.'),
   ps.mc('prs-21', 'Why can a cheap material end up making an expensive part?',
-    ['Processing, scrap and finishing can cost more than the material', 'Cheap materials are always expensive once they are delivered', 'Material cost is the only cost that matters in a part', 'Processing is free, so the material sets the whole price'], 0,
+    ['Processing, scrap and finishing can cost more than the material', 'Cheap materials always turn out expensive once they are shipped and delivered', 'Material cost is the only cost that matters in a part', 'Processing is free, so the material sets the whole price'], 0,
     'Total cost includes tooling, machine time, scrap and finishing, not just raw material.'),
   ps.tf('prs-22', 'Joining and surface treatment are also processes to be selected, not just shaping.', true,
     'Welding, bonding, coating and heat treatment each have their own selection criteria.'),

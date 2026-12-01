@@ -104,7 +104,7 @@ const structures: Question[] = [
       'Strength depends on the largest flaw, which differs from piece to piece',
       'Ceramics creep during testing, so the measured load drifts each time',
       'Small changes in loading rate change the strength by a factor of ten',
-      'Each specimen has a different grain orientation, so its modulus varies',
+      'Each specimen has a different grain orientation, so its elastic modulus varies',
     ],
     answer: 0,
     explanation:
@@ -185,7 +185,7 @@ const sintering: Question[] = [
       'Necks form → open pore channels shrink → closed pores disappear',
       'Particles melt → liquid fills the gaps → the part solidifies',
       'Pores grow → grains coarsen → the part cracks and densifies',
-      'Binder burns out → powder recrystallizes → grains grow freely',
+      'Binder burns out → powder recrystallizes → grains grow freely in all directions',
     ],
     answer: 0,
     explanation:
@@ -310,7 +310,7 @@ const glass: Question[] = [
     prompt: 'What does adding Na₂O to silica glass do, as in soda-lime glass?',
     options: [
       'It breaks Si–O–Si bridges, lowering viscosity and working temperature',
-      'It joins silica tetrahedra into longer chains, raising the viscosity',
+      'It joins the silica tetrahedra into longer chains, raising the viscosity of the melt',
       'It makes the glass crystallize into quartz as it cools',
       'It raises the melting point, so the glass can be used hotter',
     ],
@@ -415,7 +415,7 @@ const refractories: Question[] = [
     prompt: 'What makes a material a refractory?',
     options: [
       'It stays strong and stable when hot and resists molten metal and slag',
-      'It conducts electricity, so it can heat the furnace from the inside',
+      'It conducts electricity well, so it can heat the furnace lining from the inside',
       'It melts at a low temperature and seals the gaps in a furnace lining',
       'It is transparent, so operators can watch the melt through it',
     ],

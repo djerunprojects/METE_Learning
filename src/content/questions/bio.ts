@@ -259,7 +259,7 @@ const metallic: Question[] = [
     prompt: 'Why are many patients tested or monitored when an implant contains nickel?',
     options: [
       'Nickel is a common metal allergen if ions are released',
-      'Nickel is radioactive and must be tracked over time',
+      'Nickel is radioactive and must be tracked over time in the patient',
       'Nickel makes implants invisible on X-ray images',
       'Nickel dissolves bone directly around the implant',
     ],
@@ -479,7 +479,7 @@ const biodegradable: Question[] = [
     prompt: 'What happens when a magnesium alloy implant degrades in the body?',
     options: [
       'It corrodes, releasing Mg²⁺ ions and hydrogen gas',
-      'It slowly turns into titanium oxide in the bone',
+      'It slowly turns into titanium oxide where it touches the bone',
       'It melts gradually at body temperature',
       'It becomes stronger as it absorbs calcium',
     ],
@@ -494,7 +494,7 @@ const biodegradable: Question[] = [
     prompt: 'Why is magnesium attractive for bone implants besides being degradable?',
     options: [
       'Its modulus is closer to bone, reducing stress shielding',
-      'It is the stiffest metal, so it never bends under load',
+      'It is the stiffest metal available, so it never bends under body loads',
       'It never corrodes, so it stays strong until removed',
       'It is heavier than steel, which helps bone grow denser',
     ],
@@ -634,7 +634,7 @@ const scaffolds: Question[] = [
       'To help cells recognize and attach to it',
       'To make the scaffold waterproof',
       'To stop the scaffold from degrading',
-      'To make the scaffold visible on X-rays',
+      'To make the scaffold visible on X-ray images',
     ],
     answer: 0,
     explanation:

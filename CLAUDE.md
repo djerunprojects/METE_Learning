@@ -124,6 +124,10 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
   reasoning, never arithmetic. Every question needs an explanation.
+- Multiple-choice options must not give the answer away: wrong options are plausible misconceptions of similar length,
+  and the correct one is often not the longest. A test fails if a correct answer is more than 1.5× the longest wrong
+  one (when over 25 characters) or if the correct answer is the longest option in more than 40% of questions. Put
+  detail in the explanation, not in the correct option.
 - Content is based on standard textbooks (Callister & Rethwisch, Askeland, Porter & Easterling, Dieter, Cullity);
   each question file names its sources. Every skill with content needs at least 10 questions.
   Every skill has at least 35 questions (checked by the tests). The `deep-*.ts` files hold the second wave of questions

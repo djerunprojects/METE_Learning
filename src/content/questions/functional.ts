@@ -251,7 +251,7 @@ const semis: Question[] = [
     options: [
       'Semiconductors gain carriers when heated; metals only gain scattering',
       'Metals lose electrons when heated, so fewer carriers remain',
-      'Heating shrinks the atoms of a semiconductor, freeing its electrons',
+      'Heating shrinks the atoms of a semiconductor, freeing their outer electrons to conduct',
       'Both behave the same; the difference is only due to impurities',
     ],
     answer: 0,
@@ -362,7 +362,7 @@ const magnetic: Question[] = [
     prompt: 'How does a ferromagnet become magnetized when a field is applied?',
     options: [
       'Aligned domains grow by wall motion, then magnetization rotates',
-      'New iron atoms are drawn in from the surroundings by the field',
+      'New iron atoms are drawn in from the surroundings by the applied field',
       'Electrons leave the material, leaving positive ions aligned',
       'The crystal structure changes from BCC to FCC in the field',
     ],
@@ -446,7 +446,7 @@ const opticalThermal: Question[] = [
     options: [
       'Its band gap exceeds visible photon energies and nothing scatters light',
       'It contains free electrons that pass visible light along',
-      'Its small band gap lets visible photons through without absorbing them',
+      'Its small band gap lets all visible photons pass straight through without being absorbed',
       'Its many tiny crystals line up so that light passes between them',
     ],
     answer: 0,

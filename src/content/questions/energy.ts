@@ -14,7 +14,7 @@ const battery: Question[] = [
     options: [
       'Li⁺ ions move between two host electrodes while electrons go round the circuit',
       'Lithium metal slowly burns inside the cell, releasing energy as electricity',
-      'Electrons are stored in the electrolyte and released when a load is connected',
+      'Electrons are stored in the electrolyte and released again when a load is connected',
       'The electrodes melt and resolidify on each charge, storing latent heat',
     ],
     answer: 0,
@@ -57,7 +57,7 @@ const battery: Question[] = [
     prompt: 'Why is LFP considered safer than layered oxide cathodes?',
     options: [
       'Its strong P–O bonds keep it from releasing oxygen when hot',
-      'It has the highest voltage of any common cathode material',
+      'It has the highest voltage of any common cathode material used in cells',
       'It contains no lithium, so nothing in it can catch fire',
       'It is a liquid, so it absorbs heat as the cell warms up',
     ],
@@ -299,7 +299,7 @@ const pv: Question[] = [
       'They have too little energy to lift an electron across the gap',
       'They are always reflected by the anti-reflection coating',
       'They produce so much current that the cell overheats',
-      'They damage the p–n junction, so the cell switches them off',
+      'They damage the p–n junction, so the cell\'s protection circuit switches them off',
     ],
     answer: 0,
     explanation:
@@ -442,7 +442,7 @@ const nuclear: Question[] = [
     prompt: 'Why have copper and phosphorus impurities been limited in modern reactor vessel steels?',
     options: [
       'They make irradiation embrittlement worse',
-      'They make the steel radioactive forever',
+      'They make the steel radioactive forever after',
       'They improve toughness too much',
       'They are too expensive',
     ],

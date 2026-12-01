@@ -57,7 +57,7 @@ export const corePlusA: Question[] = [
     'The more strongly one atom pulls electrons, the more fully it takes them from the other, so the bond becomes more ionic and less covalent.'),
   ab.mc('ab-014', 'What is hydrogen bonding responsible for?', [
     'Water\'s high boiling point for its size',
-    'The electrical conductivity of metals',
+    'The electrical conductivity of copper and silver',
     'The hardness of diamond',
     'The magnetism of iron',
   ], 0, 'Hydrogen bonds are the strongest secondary bonds. They hold water molecules together much more than van der Waals forces alone would.'),
@@ -93,7 +93,7 @@ export const corePlusA: Question[] = [
   // ---- Crystal Structures ----
   cs.mc('cs-014', 'What is a unit cell?', [
     'The smallest repeating unit with the full symmetry',
-    'A single atom of the element, with its neighbors',
+    'A single atom of the element, together with its nearest neighbors',
     'One grain in a polycrystalline sample',
     'The largest single crystal found in a sample',
   ], 0, 'Stacking identical unit cells in three dimensions builds the whole crystal, so describing the cell describes the structure.'),

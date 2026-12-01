@@ -85,7 +85,7 @@ export const corePlusB: Question[] = [
     'Their particles are potent nucleation sites with a low contact angle',
     'They raise the melting point of the melt by several degrees',
     'They dissolve instantly and lower the interface energy everywhere',
-    'They stop nucleation in the liquid so only a few large grains grow',
+    'They stop nucleation in the liquid, so only a few large grains can grow from the walls',
   ], 0, 'A potent nucleant has a crystal structure and interface energy that let the solid form on it with almost no barrier.'),
   ng.tr('ng-017', 'A transformation follows the Avrami equation.', 'the rate constant k decreases (for example, at a temperature where diffusion is slow)', 'the time to reach 50% transformation', 'increases',
     'A smaller k stretches the S-curve to longer times.', 'avrami'),
@@ -123,7 +123,7 @@ export const corePlusB: Question[] = [
   tt.mc('tt-017', 'What is retained austenite?', [
     'Austenite left when M_f is below room temperature',
     'Austenite held at 1000 °C before quenching',
-    'A type of fine pearlite that forms near the nose',
+    'A type of fine pearlite that forms near the nose of the curve',
     'Martensite that has softened during tempering',
   ], 0, 'Retained austenite can later transform in service, changing dimensions. Sub-zero treatment or tempering reduces it.'),
   tt.mc('tt-018', 'How is spheroidite produced, and what is it like?', [
@@ -186,7 +186,7 @@ export const corePlusB: Question[] = [
   // ---- Plasticity & Hardness ----
   ph.mc('ph-011', 'What does percent reduction in area measure?', [
     'Ductility, from how much the cross-section shrank',
-    'The elastic modulus, from the slope of the curve',
+    'The elastic modulus, from the slope of the stress–strain curve',
     'Hardness, from the size of an indentation',
     'Density, from the change in volume of the bar',
   ], 0, 'It compares the fracture area with the original area. Very ductile metals can reach 70% or more.'),
@@ -327,7 +327,7 @@ export const corePlusB: Question[] = [
   mc.mc('mc-016', 'How is grain size commonly measured from a micrograph?', [
     'Counting grains or the boundaries crossed by test lines',
     'Weighing the sample and dividing by its volume',
-    'Measuring hardness and converting it with Hall–Petch',
+    'Measuring hardness and converting it to grain size with the Hall–Petch relation',
     'Using X-ray fluorescence to count the grains',
   ], 0, 'Standard methods turn such counts into an average grain diameter or an ASTM grain size number.'),
   mc.mt('mc-017', 'Match each technique to its approximate best resolution.', [

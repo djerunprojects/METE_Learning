@@ -207,7 +207,7 @@ const plasticity: Question[] = [
     prompt: 'What is ductility?',
     options: [
       'How much plastic deformation it takes before fracture',
-      'The stress at which plastic deformation first begins',
+      'The stress at which plastic deformation first begins in tension',
       'The energy it stores elastically before it yields',
       'How strongly it resists scratching and indentation',
     ],
@@ -234,7 +234,7 @@ const plasticity: Question[] = [
     options: [
       'Energy absorbed while deforming elastically',
       'Total energy absorbed up to fracture',
-      'The maximum stress reached before necking',
+      'The maximum stress reached before necking starts',
       'The ability to stop a growing crack',
     ],
     answer: 0,
@@ -389,7 +389,7 @@ const fatigueCreep: Question[] = [
     prompt: 'Fatigue failure happens under:',
     options: [
       'Repeated stresses, often well below yield',
-      'A single load above the tensile strength',
+      'A single load above the tensile strength of the part',
       'A constant load held at high temperature',
       'Chemical attack, with no load at all',
     ],

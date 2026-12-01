@@ -60,7 +60,7 @@ const diffusion: Question[] = [
     options: [
       'Carbon moves between interstitial sites, so it needs no vacancy to jump',
       'Carbon atoms are heavier, so they gain more momentum when they jump',
-      'Carbon dissolves on vacancy sites, which are far more common than iron',
+      'Carbon sits on vacancy sites, which are far more common than interstitial ones',
       'Iron atoms are locked in place by metallic bonds and cannot diffuse',
     ],
     answer: 0,
@@ -338,7 +338,7 @@ const ttt: Question[] = [
     prompt: 'Why does the transformation curve of a TTT diagram have a "nose" at intermediate temperature?',
     options: [
       'Small driving force near 727 °C, slow diffusion when cold: fastest in between',
-      'Austenite melts at the nose temperature, so transformation is fastest there',
+      'Austenite melts at the nose temperature, so transformation is fastest right there',
       'Martensite starts forming at the nose, which speeds up the transformation',
       'The nose marks the carbon content at which austenite is least stable',
     ],

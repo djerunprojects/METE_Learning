@@ -31,7 +31,7 @@ export const deepCorrosionFunctional: Question[] = [
     ['The steel near the fitting corrodes faster', 'The copper is protected', 'A small steel area next to a large copper area is the worst case', 'The copper corrodes instead of the steel'], [0, 1, 2],
     'Steel is more active than copper, so it becomes the anode; a small anode area concentrates the attack.'),
   ec.mc('dp-ec-06', 'What does a Pourbaix diagram show?',
-    ['Stable species of a metal at each potential and pH', 'The melting points of a metal\'s different oxides', 'How the corrosion rate changes over time in water', 'The strength of a metal after soaking in water'], 0,
+    ['Stable species of a metal at each potential and pH', 'The melting points of a metal\'s different oxides', 'How the corrosion rate changes over time in still water', 'The strength of a metal after soaking in water'], 0,
     'Pourbaix diagrams map immunity, corrosion and passivity regions; they show what is thermodynamically possible, not how fast it happens.'),
   ec.pr('dp-ec-07', 'Tap the region where iron dissolves as ferrous ions.', 'pourbaix_fe', 'corrosion_fe2',
     'In neutral to acidic water at moderate potentials, iron oxidizes to soluble Fe²⁺ ions and corrodes.'),
@@ -84,7 +84,7 @@ export const deepCorrosionFunctional: Question[] = [
   fo.tf('dp-fo2-14', 'Corrosion fatigue can cause cracks at stresses well below the normal fatigue limit.', true,
     'The environment attacks the crack tip and slip steps, so even steels lose their fatigue limit in corrosive conditions.'),
   fo.mc('dp-fo2-15', 'Why does atmospheric corrosion of steel depend so much on the time the surface stays wet?',
-    ['Corrosion needs an electrolyte film, present only when wet', 'Dry steel actually corrodes faster than wet steel', 'Moisture strengthens the protective rust on the surface', 'Wet steel is cathodically protected by the water'], 0,
+    ['Corrosion needs an electrolyte film, present only when wet', 'Dry steel actually corrodes faster than wet steel', 'Moisture strengthens the protective rust layer on the surface of the steel', 'Wet steel is cathodically protected by the water'], 0,
     'Corrosion happens mainly during “time of wetness”; salty or polluted deposits keep surfaces wet longer.'),
 
   // ---------------------------------------------------------------- High-temperature oxidation
@@ -115,7 +115,7 @@ export const deepCorrosionFunctional: Question[] = [
     ['Raise the aluminum content to form alumina', 'Add a small amount of yttrium or hafnium', 'Apply an aluminide or MCrAlY coating', 'Remove all chromium and aluminum'], [0, 1, 2],
     'Alumina formers, reactive elements and protective coatings all slow oxidation at very high temperatures.'),
   ox.mc('dp-ox-11', 'Why do oxide scales often crack when a part cools?',
-    ['Oxide and metal shrink by different amounts', 'The oxide turns liquid as it cools', 'The metal expands as it cools down', 'Cooling pulls oxygen back out of the scale'], 0,
+    ['Oxide and metal shrink by different amounts', 'The oxide turns liquid as it cools', 'The metal expands as it cools down', 'Cooling pulls oxygen back out of the scale into the air'], 0,
     'Most metals contract more than their oxides; the scale is squeezed into compression and may buckle or spall.'),
   ox.tr('dp-ox-12', 'Nickel oxidizes in air.', 'the oxygen partial pressure in the gas decreases (but oxidation still happens)', 'the oxidation rate', 'decreases',
     'For many oxides the defect concentration, and so the diffusion rate through the scale, depends on oxygen pressure.'),
@@ -163,7 +163,7 @@ export const deepCorrosionFunctional: Question[] = [
 
   // ---------------------------------------------------------------- Electrical properties
   el.mc('dp-el-01', 'Why does electrical resistivity of a metal rise with temperature?',
-    ['Atoms vibrate more and scatter electrons more often', 'Electrons disappear when hot', 'The metal becomes an insulator', 'Free electrons slow down because the metal expands'], 0,
+    ['Atoms vibrate more and scatter electrons more often', 'Electrons disappear when hot', 'The metal becomes an insulator', 'Free electrons slow down because the metal expands as it warms'], 0,
     'Thermal vibrations (phonons) scatter conduction electrons; more vibration means a shorter mean free path and higher resistivity.'),
   el.tr('dp-el-02', 'A copper conductor is designed.', 'the cross-sectional area of the wire doubles (same length)', 'its electrical resistance', 'decreases',
     'Resistance is resistivity × length / area, so doubling the area halves the resistance.'),
@@ -181,7 +181,7 @@ export const deepCorrosionFunctional: Question[] = [
   el.tr('dp-el-07', 'A capacitor dielectric is chosen.', 'the dielectric constant of the material increases (same geometry)', 'the capacitance', 'increases',
     'Capacitance is proportional to the dielectric constant, which is why barium titanate allows tiny, high-capacity capacitors.'),
   el.mc('dp-el-08', 'Why do superconductors have no electrical resistance below their critical temperature?',
-    ['Electron pairs move through the lattice without scattering', 'They contain no electrons below that temperature', 'They are kept at room temperature, where scattering stops', 'They are always ceramics, which have no resistance'], 0,
+    ['Electron pairs move through the lattice without scattering', 'They contain no electrons below that temperature', 'They are kept at room temperature, where electron scattering stops', 'They are always ceramics, which have no resistance'], 0,
     'In the superconducting state, paired electrons condense into one quantum state that flows without loss, as used in MRI magnets.'),
   el.tf('dp-el-09', 'Ferroelectric materials keep an electric polarization after the field is removed, like ferromagnets keep magnetization.', true,
     'Barium titanate and related ceramics have switchable polarization, used in memories, capacitors and actuators.'),

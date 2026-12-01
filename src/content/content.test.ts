@@ -172,6 +172,23 @@ describe('coverage', () => {
     expect(short).toEqual([])
   })
 
+  it('does not give the answer away by its length (multiple choice)', () => {
+    const mcs = questions.filter((q) => q.type === 'multiple_choice')
+    const tooLong: string[] = []
+    let strictlyLongest = 0
+    for (const q of mcs) {
+      const lengths = q.options.map((o) => o.length)
+      const correct = lengths[q.answer]
+      const longestWrong = Math.max(...lengths.filter((_, i) => i !== q.answer))
+      // A long correct answer next to short wrong ones is a giveaway (short answers such as "ΔG < 0" are fine).
+      if (correct > 25 && correct > 1.5 * longestWrong) tooLong.push(q.id)
+      if (correct > longestWrong) strictlyLongest++
+    }
+    expect(tooLong).toEqual([])
+    // By chance the correct answer would be the longest option about a quarter to a third of the time.
+    expect(strictlyLongest / mcs.length).toBeLessThanOrEqual(0.4)
+  })
+
   it('gives every skill at least 35 questions', () => {
     const counts = new Map<string, number>()
     for (const q of questions) counts.set(q.nodeId, (counts.get(q.nodeId) ?? 0) + 1)

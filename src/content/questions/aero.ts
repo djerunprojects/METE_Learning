@@ -143,7 +143,7 @@ const superalloys: Question[] = [
     options: [
       'FCC γ matrix with coherent γ′ precipitates',
       'Ferrite and cementite in fine layers',
-      'Austenite and martensite after quenching',
+      'Austenite and martensite formed after quenching',
       'α and β phases, as in titanium alloys',
     ],
     answer: 0,
@@ -658,7 +658,7 @@ const tps: Question[] = [
       'Carbon burns in oxygen at high temperature',
       'Carbon melts at about 500 °C',
       'The coating makes the parts lighter',
-      'Carbon is attacked by the vacuum of space',
+      'Carbon is attacked by the vacuum of space during the mission',
     ],
     answer: 0,
     explanation:

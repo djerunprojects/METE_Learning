@@ -202,7 +202,7 @@ const phaseDiagrams: Question[] = [
     prompt: 'What is the liquidus line?',
     options: [
       'The boundary above which the alloy is completely liquid',
-      'The boundary below which the alloy is completely solid',
+      'The boundary below which the alloy is completely solid on cooling',
       'The solubility limit of one solid in another',
       'The line where the eutectic reaction happens',
     ],

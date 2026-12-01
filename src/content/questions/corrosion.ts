@@ -37,7 +37,7 @@ const electrochem: Question[] = [
     prompt: 'Which four elements are needed for a corrosion cell to work?',
     options: [
       'Anode, cathode, electrolyte and an electrical path between them',
-      'Heat, light, oxygen and pressure acting on the metal together',
+      'Heat, light, oxygen and pressure, all acting on the metal surface together',
       'Two different metals, salt and a temperature difference',
       'A metal surface, moisture, oxygen and a source of stress',
     ],
@@ -111,7 +111,7 @@ const electrochem: Question[] = [
       'Its reduction is the main cathode reaction, so supply sets the rate',
       'It makes neutral water acidic, which attacks the steel directly',
       'It forms a perfect barrier film on steel, so it stops corrosion',
-      'It has little effect; dissolved salts control the corrosion rate',
+      'It has little effect; the dissolved salts alone control the corrosion rate in water',
     ],
     answer: 0,
     explanation:
@@ -155,7 +155,7 @@ const forms: Question[] = [
       'Chromium carbides form at grain boundaries and deplete nearby chromium',
       'Welding adds copper to the grain boundaries, which then corrode',
       'The heat makes the weld zone magnetic, which attracts corrosion',
-      'The grain boundaries become more noble than the grains around them',
+      'The grain boundaries become more noble than the grains around them, so they attract attack',
     ],
     answer: 0,
     explanation:
@@ -378,7 +378,7 @@ const oxidation: Question[] = [
     prompt: 'What is hot corrosion in gas turbines?',
     options: [
       'Molten salt deposits dissolve the protective oxide',
-      'Rainwater corroding the cold parts of the engine',
+      'Rainwater slowly corroding the cold parts of the engine on the ground',
       'Normal slow oxidation of the blades in hot air',
       'Fatigue cracks growing from oxidized surfaces',
     ],

@@ -212,7 +212,7 @@ export const newSkillsB: Question[] = [
     ['It is fast', 'It is nondestructive', 'It identifies alloy grades from composition', 'It measures carbon in steel accurately'], [0, 1, 2],
     'Handheld XRF reads many alloying elements in seconds, but it cannot measure light elements like carbon well.'),
   sp.mc('spc-06', 'Why is EDS poor at measuring carbon in steel?',
-    ['Light elements give weak, low-energy X-rays', 'Carbon is not a chemical element', 'Steel contains no carbon to detect', 'EDS only detects heavy elements by design'], 0,
+    ['Light elements give weak, low-energy X-rays', 'Carbon is not a chemical element', 'Steel contains no carbon to detect', 'EDS only detects heavy elements, by the way it is designed'], 0,
     'Low-energy carbon X-rays are absorbed in the sample and detector window, and contamination adds carbon; OES or combustion analysis is used instead.'),
   sp.tf('spc-07', 'XPS can tell metallic chromium from chromium oxide because chemical bonding shifts the photoelectron energy.', true,
     'These chemical shifts reveal oxidation states, which is why XPS is used to study passive films.'),

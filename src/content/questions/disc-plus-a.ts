@@ -259,7 +259,7 @@ export const discPlusA: Question[] = [
     'They boil at smelting temperatures and are condensed',
     'They are gases at room temperature',
     'They cannot be reduced in any other way',
-    'They dissolve in the slag, which is then distilled',
+    'They dissolve in the slag, which is then distilled to recover the metals',
   ], 0, 'Zinc boils at about 907 °C, so in carbothermic reduction it leaves as vapor and is condensed, separating it from the residue.'),
   py.ce('py-020', 'Select every correct statement.', 'A copper smelter wants to cut its environmental impact.', [
     'Capture SO₂ and convert it to sulfuric acid',
@@ -325,7 +325,7 @@ export const discPlusA: Question[] = [
     'Composition, temperature and cleanliness are fine-tuned',
     'Iron ore is reduced to iron in the ladle',
     'Coke is produced from coal in the ladle',
-    'The steel is rolled into sheet straight from the ladle',
+    'The steel is rolled into sheet straight from the ladle while hot',
   ], 0, 'Alloying additions, deoxidation, desulfurization, degassing and inclusion removal all happen in the ladle.'),
   is.mt('is-015', 'Match each impurity or gas to the problem it causes in steel.', [
     ['Sulfur', 'Hot shortness (cracking during hot working)'],

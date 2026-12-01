@@ -333,7 +333,7 @@ const fiberComposites: Question[] = [
       'Fibers pre-impregnated with partly cured resin, stored cold',
       'Dry fabric that is wetted with resin only in the mold',
       'A fully cured composite sheet that is cut into parts',
-      'A preformed metal sheet used as a mold for composite layup',
+      'A preformed metal sheet used as the mold for a composite layup',
     ],
     answer: 0,
     explanation:

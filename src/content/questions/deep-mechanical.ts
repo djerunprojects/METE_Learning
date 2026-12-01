@@ -101,7 +101,7 @@ export const deepMechanical: Question[] = [
     ['Low temperature below the steel’s transition temperature', 'Welds with stress concentrations', 'A steel with a high transition temperature', 'Too much nickel in the steel'], [0, 1, 2],
     'The Liberty ship failures combined cold water, notch-sensitive welded corners and steels whose ductile-to-brittle transition was above the service temperature. Nickel lowers the transition temperature.'),
   fr.mc('dp-fr-05', 'What does “leak before break” mean in pressure vessel design?',
-    ['A crack leaks through the wall before it can cause sudden fracture', 'The vessel always leaks a little before it is put into service', 'Cracks never grow in pressure vessels, so leaks are the only risk', 'The vessel is designed to break first and then leak afterwards'], 0,
+    ['A crack leaks through the wall before it can cause sudden fracture', 'The vessel always leaks a little before it is put into service', 'Cracks never grow in pressure vessels, so small leaks are the only real risk', 'The vessel is designed to break first and then leak afterwards'], 0,
     'If the critical crack length is longer than the wall thickness, a growing crack causes a detectable leak first, giving warning before catastrophic failure.'),
   fr.tf('dp-fr-06', 'Toughened zirconia and fiber composites raise toughness by mechanisms that work behind or around the crack tip, such as transformation and fiber bridging.', true,
     'Ceramics cannot blunt cracks by slip, so they rely on extrinsic mechanisms: transforming particles, bridging fibers and crack deflection.'),

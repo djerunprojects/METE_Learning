@@ -49,7 +49,7 @@ const strengthening: Question[] = [
     prompt: 'Why do solute atoms strengthen a metal?',
     options: [
       'Their strain fields interact with dislocations and pin them',
-      'They make the lattice amorphous, so slip planes disappear',
+      'They make the lattice amorphous, so slip planes disappear from the crystal',
       'They create new grain boundaries inside each grain',
       'They fill vacancies, so dislocations have nowhere to move',
     ],
@@ -408,7 +408,7 @@ const precipitation: Question[] = [
       'To keep the solute in a supersaturated solid solution',
       'To form martensite, as in quenched steel',
       'To grow large precipitates quickly while cooling',
-      'To relieve the stresses left by solution treatment',
+      'To relieve the stresses left in the part by the solution treatment',
     ],
     answer: 0,
     explanation:
@@ -497,7 +497,7 @@ const precipitation: Question[] = [
     prompt: 'Some 2xxx aluminum rivets are stored in a freezer until they are used. Why?',
     options: [
       'Cold storage stops natural aging, so they stay soft enough to install',
-      'Cold makes aluminum permanently stronger, so the rivets hold better',
+      'Cold makes aluminum permanently stronger, so the rivets hold the joint much better',
       'Freezing stops corrosion of the rivets while they are in storage',
       'Freezing removes the oxide layer, so the rivets bond to the sheet',
     ],

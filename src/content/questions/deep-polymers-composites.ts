@@ -97,7 +97,7 @@ export const deepPolymersComposites: Question[] = [
 
   // ---------------------------------------------------------------- Viscoelasticity
   ve.mc('dp-ve-01', 'Why does a plastic bracket slowly sag over months under a constant load?',
-    ['Chains slowly slide and rearrange under stress', 'The polymer absorbs moisture and gets heavier', 'The bracket rusts slowly from the inside', 'Its crystal structure changes from FCC to BCC'], 0,
+    ['Chains slowly slide and rearrange under stress', 'The polymer absorbs moisture from the air and gets heavier', 'The bracket rusts slowly from the inside', 'Its crystal structure changes from FCC to BCC'], 0,
     'Polymers creep at room temperature because their chains can rearrange over time; designs use creep moduli for long-term loads.'),
   ve.tr('dp-ve-02', 'A polymer is tested in dynamic loading.', 'the loading frequency increases', 'the measured stiffness', 'increases',
     'At high frequency chains have less time to relax, so the polymer responds more elastically and appears stiffer.'),
@@ -153,7 +153,7 @@ export const deepPolymersComposites: Question[] = [
   pp.tr('dp-pp-07', 'A polymer melt flows through a die.', 'the melt temperature rises', 'its viscosity', 'decreases',
     'Hotter melts flow more easily, but too much heat degrades the polymer, so a processing window is used.'),
   pp.mc('dp-pp-08', 'What is die swell?',
-    ['The extrudate swells as the melt recovers elastic strain', 'The die gets bigger as it wears, so the profile grows', 'The part absorbs water after molding and swells', 'The part shrinks as it cools in the open air'], 0,
+    ['The extrudate swells as the melt recovers elastic strain', 'The die gets bigger as it wears, so the extruded profile grows with time', 'The part absorbs water after molding and swells', 'The part shrinks as it cools in the open air'], 0,
     'Polymer melts are viscoelastic; stretched chains recoil after the die, so the product is larger than the die opening.'),
   pp.tf('dp-pp-09', 'Fiber orientation in molded short-fiber composites follows the flow, so properties differ between flow and cross-flow directions.', true,
     'Fibers align with the melt flow, making the part stiffer along flow; mold design controls the pattern.'),
@@ -161,7 +161,7 @@ export const deepPolymersComposites: Question[] = [
     ['Complex shapes in one step', 'Lower weight', 'Low cost per part at high volume', 'Higher stiffness than steel'], [0, 1, 2],
     'Molding integrates features cheaply and saves weight, but plastics are far less stiff than steel, so ribs and thicker sections are used.'),
   pp.mc('dp-pp-11', 'Why are ribs used instead of thick walls in molded plastic parts?',
-    ['Stiffness without thick, slow-cooling sections', 'They make parts heavier, which adds stiffness', 'They are required by molding standards', 'They reduce stiffness so parts snap together'], 0,
+    ['Stiffness without thick, slow-cooling sections', 'They make parts heavier, which adds stiffness to thin walls', 'They are required by molding standards', 'They reduce stiffness so parts snap together'], 0,
     'Thin, uniform walls cool evenly; ribs give bending stiffness without the defects and cycle time of thick walls.'),
   pp.tr('dp-pp-12', 'Recycled plastic is reprocessed several times.', 'the number of reprocessing cycles increases', 'the average molecular weight', 'decreases',
     'Heat and shear break chains each time, lowering molecular weight and properties, so recycled material is often blended with virgin resin.'),
@@ -173,7 +173,7 @@ export const deepPolymersComposites: Question[] = [
 
   // ---------------------------------------------------------------- Matrix & reinforcement
   mr.mc('dp-mr-01', 'Why are sizing agents applied to glass and carbon fibers?',
-    ['To protect the fibers and help them bond to the matrix', 'To color the fibers so their direction can be checked', 'To make the fibers conduct heat away from the resin', 'To dissolve the fiber surface so resin can soak in'], 0,
+    ['To protect the fibers and help them bond to the matrix', 'To color the fibers so their direction can be checked during layup', 'To make the fibers conduct heat away from the resin', 'To dissolve the fiber surface so resin can soak in'], 0,
     'Sizing protects fibers from abrasion and contains coupling agents (such as silanes for glass) that bond to the resin.'),
   mr.tr('dp-mr-02', 'A particle-reinforced composite is made.', 'the particle volume fraction increases', 'the composite stiffness', 'increases',
     'More stiff particles carry more load, raising the modulus, though usually lowering toughness and ductility.'),
@@ -240,7 +240,7 @@ export const deepPolymersComposites: Question[] = [
     ['Use stiffer fibers', 'Raise the fiber fraction', 'Align fibers with the main load', 'Add more matrix'], [0, 1, 2],
     'Stiffer, more numerous and well-aligned fibers give more stiffness per weight; extra matrix dilutes it.'),
   rm.mc('dp-rm-11', 'What does the Halpin–Tsai equation improve on?',
-    ['Better estimates of transverse and short-fiber properties', 'It predicts the melting points of composites', 'It replaces Hooke\'s law for anisotropic materials', 'It calculates the density of a composite from its parts'], 0,
+    ['Better estimates of transverse and short-fiber properties', 'It predicts the melting points of composites', 'It replaces Hooke\'s law for anisotropic materials', 'It calculates the density of a composite from the densities of its parts'], 0,
     'Halpin–Tsai uses an empirical shape factor to interpolate between iso-strain and iso-stress bounds for real geometries.'),
   rm.tr('dp-rm-12', 'Two composites have the same fibers and fiber fraction.', 'the matrix is changed from epoxy to a stiffer matrix', 'the modulus across the fibers', 'increases',
     'The transverse modulus is controlled by the matrix, so a stiffer matrix raises it noticeably.'),

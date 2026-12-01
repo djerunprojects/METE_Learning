@@ -138,7 +138,7 @@ const rootCause: Question[] = [
     options: [
       'Gather background and document the part before destructive tests',
       'Cut the part into sections right away to look inside it',
-      'Clean the fracture surface aggressively to remove all deposits',
+      'Clean the fracture surface aggressively to remove all deposits and rust',
       'Order a replacement part so the machine can run again quickly',
     ],
     answer: 0,
@@ -246,7 +246,7 @@ const rootCause: Question[] = [
     prompt: 'What makes a good corrective action after a failure analysis?',
     options: [
       'One that removes the root cause for all similar parts',
-      'Replacing the broken part with an identical new one',
+      'Replacing the broken part with an identical new one from the same supplier',
       'Retraining the operator who was on duty at the time',
       'Doing nothing further as long as nobody was injured',
     ],
@@ -297,7 +297,7 @@ const cases: Question[] = [
       'Many small fatigue cracks at corroded lap joints linked up',
       'A bomb exploded in the forward cargo hold',
       'A bird strike punctured the cockpit windows',
-      'Ice on the wings made the aircraft stall and break apart',
+      'Ice built up on the wings, which made the aircraft stall and break apart',
     ],
     answer: 0,
     explanation:
