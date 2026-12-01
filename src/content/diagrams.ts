@@ -238,25 +238,5 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'upper_shelf', label: 'Upper shelf: ductile fracture' },
     ],
   },
-  micro_pearlite: {
-    id: 'micro_pearlite',
-    title: 'Sketch: micrograph of a heat-treated steel',
-    regions: [{ id: 'field', label: 'Whole field of view' }],
-  },
-  micro_spheroidite: {
-    id: 'micro_spheroidite',
-    title: 'Sketch: micrograph of a heat-treated steel',
-    regions: [{ id: 'field', label: 'Whole field of view' }],
-  },
-  micro_martensite: {
-    id: 'micro_martensite',
-    title: 'Sketch: micrograph of a heat-treated steel',
-    regions: [{ id: 'field', label: 'Whole field of view' }],
-  },
-  micro_bainite: {
-    id: 'micro_bainite',
-    title: 'Sketch: micrograph of a heat-treated steel',
-    regions: [{ id: 'field', label: 'Whole field of view' }],
-  },
 }
 

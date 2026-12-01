@@ -136,10 +136,6 @@ export interface DiagramDef {
 }
 
 export type DiagramId =
-  | 'micro_pearlite'
-  | 'micro_spheroidite'
-  | 'micro_martensite'
-  | 'micro_bainite'
   | 'stress_strain_ductile'
   | 'binary_eutectic'
   | 'fe_c_steel'
