@@ -13,6 +13,8 @@ const fl = forNode('fracture-toughness')
 const sc = forNode('solidification-casting')
 const fc = forNode('fe-c-diagram')
 const IRONS = ['Grey cast iron', 'White cast iron', 'Ductile cast iron', 'Malleable cast iron']
+const rx = forNode('recovery-recrystallization')
+const mg = forNode('microstructure-grains')
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -59,4 +61,16 @@ export const microQuestions: Question[] = [
   fc.im('mi-17', 'What is this cast iron most often used for?', 'white_doitpoms_365',
     ['Wear parts such as mill liners and rolls', 'Engine blocks that need easy machining', 'Thin parts that must bend without breaking', 'Pipes that need high toughness when cold'], 0,
     'White iron is hard and brittle because of its cementite, so it suits abrasion-resistant parts (grinding balls, mill liners, rolls) and is also the starting point for malleable iron.'),
+  rx.im('mi-18', 'This brass was cold rolled and then annealed. What are the straight-sided bands inside many grains?', 'twins_doitpoms_427',
+    ['Annealing twins', 'Slip bands from rolling', 'Cracks along cleavage planes', 'Second-phase plates'], 0,
+    'Straight, parallel-sided bands crossing a grain are **annealing twins**. They form as grains recrystallize and grow in FCC metals with low stacking-fault energy, such as brass and copper.'),
+  mg.im('mi-19', 'What does the shape of these grains tell you about the metal?', 'twins_doitpoms_427',
+    ['It is recrystallized: equiaxed, strain-free grains', 'It is heavily cold worked: grains are stretched', 'It is as cast: grains grew as dendrites', 'It is two-phase: the bands are a new phase'], 0,
+    'Grains of similar size in all directions (**equiaxed**) with straight boundaries are typical of a recrystallized metal. Cold-worked grains are elongated in the rolling direction.'),
+  mg.im('mi-20', 'This copper–nickel alloy was cast. What are the tree-like shapes?', 'dendrites_doitpoms_10',
+    ['Dendrites with coring', 'Annealing twins', 'Recrystallized grains', 'Graphite flakes'], 0,
+    'The branched, tree-like shapes are **dendrites** grown from the melt. The light-dark contrast is **coring**: the first solid to form is richer in nickel than the last.'),
+  sc.im('mi-21', 'How can the uneven composition seen in this casting be removed?', 'dendrites_doitpoms_10',
+    ['A homogenizing anneal at high temperature', 'Quenching it from the melt even faster', 'Cold rolling it at room temperature', 'Cooling it more slowly from the anneal'], 0,
+    'Coring comes from too little time for diffusion during solidification. A long **homogenizing** anneal just below the solidus lets Cu and Ni diffuse and even out.'),
 ]

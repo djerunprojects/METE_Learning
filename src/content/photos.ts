@@ -130,6 +130,28 @@ export const photos = {
     license: CC_NC_SA,
     licenseUrl: CC_NC_SA_URL,
   },
+  twins_doitpoms_427: {
+    id: 'twins_doitpoms_427',
+    file: 'micrographs/grains-twins.webp',
+    alt: 'Light micrograph of an etched, annealed copper alloy (scale bar 400 µm).',
+    shows: 'Cu–30Zn brass, recrystallised: equiaxed alpha grains with annealing twins',
+    author: 'Dr R F Cochrane',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=427',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  dendrites_doitpoms_10: {
+    id: 'dendrites_doitpoms_10',
+    file: 'micrographs/grains-dendrites.webp',
+    alt: 'Light micrograph of an etched, as-cast copper alloy (scale bar 400 µm).',
+    shows: 'Cu–30Ni, as cast: cored dendrites',
+    author: 'Prof T W Clyne',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=10',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof photos
