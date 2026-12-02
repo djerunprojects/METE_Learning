@@ -19,6 +19,10 @@ const DOITPOMS = 'DoITPoMS Micrograph Library, University of Cambridge'
 const CC_NC_SA = 'CC BY-NC-SA 4.0'
 const CC_NC_SA_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 
+const NASA_KSC = 'NASA KSC Corrosion: Forms of Corrosion'
+const PD_NASA = 'Public domain (NASA)'
+const PD_NASA_URL = 'https://www.nasa.gov/nasa-brand-center/images-and-media/'
+
 export const photos = {
   pearlite_doitpoms_14: {
     id: 'pearlite_doitpoms_14',
@@ -206,6 +210,61 @@ export const photos = {
     url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=628',
     license: CC_NC_SA,
     licenseUrl: CC_NC_SA_URL,
+  },
+  galvanic_ksc: {
+    id: 'galvanic_ksc',
+    file: 'micrographs/corrosion-galvanic.webp',
+    alt: 'Photo of a stainless steel screw fastened into an aluminum part after outdoor exposure.',
+    shows: 'Galvanic corrosion of aluminum around a stainless steel screw after six months at the KSC atmospheric test site',
+    author: 'NASA Kennedy Space Center Corrosion Technology Laboratory',
+    source: NASA_KSC,
+    url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
+    license: PD_NASA,
+    licenseUrl: PD_NASA_URL,
+  },
+  pit_ksc: {
+    id: 'pit_ksc',
+    file: 'micrographs/corrosion-pit.webp',
+    alt: 'Cross-section through the wall of a stainless steel tube.',
+    shows: 'A typical corrosion pit in stainless steel tubing',
+    author: 'NASA Kennedy Space Center Corrosion Technology Laboratory',
+    source: NASA_KSC,
+    url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
+    license: PD_NASA,
+    licenseUrl: PD_NASA_URL,
+  },
+  dezinc_ksc: {
+    id: 'dezinc_ksc',
+    file: 'micrographs/corrosion-dezincification.webp',
+    alt: 'Micrograph of a cross-section through the surface of a brass part.',
+    shows: 'Dezincified brass: a porous copper plug at the surface',
+    author: 'NASA Kennedy Space Center Corrosion Technology Laboratory',
+    source: NASA_KSC,
+    url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
+    license: PD_NASA,
+    licenseUrl: PD_NASA_URL,
+  },
+  uniform_ksc: {
+    id: 'uniform_ksc',
+    file: 'micrographs/corrosion-uniform.webp',
+    alt: 'Photo of a corroded steel structure with holes through the plate.',
+    shows: 'Uniform (general) corrosion of steel',
+    author: 'NASA Kennedy Space Center Corrosion Technology Laboratory',
+    source: NASA_KSC,
+    url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
+    license: PD_NASA,
+    licenseUrl: PD_NASA_URL,
+  },
+  exfoliation_ksc: {
+    id: 'exfoliation_ksc',
+    file: 'micrographs/corrosion-exfoliation.webp',
+    alt: 'Photo of a corroded steel channel on a coating test panel.',
+    shows: 'Exfoliation corrosion of carbon steel on a coating exposure panel',
+    author: 'NASA Kennedy Space Center Corrosion Technology Laboratory',
+    source: NASA_KSC,
+    url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
+    license: PD_NASA,
+    licenseUrl: PD_NASA_URL,
   },
 } satisfies Record<string, Photo>
 

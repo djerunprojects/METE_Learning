@@ -13,8 +13,8 @@ export default function GalleryPage({ onBack }: { onBack: () => void }) {
       </button>
       <h1>Micrograph gallery</h1>
       <p className="skills-intro">
-        Real micrographs used in the practice questions, labelled with what each one shows. Images from the DoITPoMS Micrograph Library, University
-        of Cambridge.
+        Real micrographs used in the practice questions, labelled with what each one shows. Images from the DoITPoMS Micrograph Library
+        (University of Cambridge) and NASA Kennedy Space Center.
       </p>
       <ul className="gallery-grid">
         {photoList.map((p) => (
@@ -23,12 +23,11 @@ export default function GalleryPage({ onBack }: { onBack: () => void }) {
               <img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.alt} loading="lazy" decoding="async" />
               <figcaption>
                 <strong>{p.shows}</strong>
-                <span>
-                  {p.author},{' '}
+                <span className="gallery-credit">
+                  <span>{p.author}</span>
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
                     {p.source}
                   </a>
-                  ,{' '}
                   <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">
                     {p.license}
                   </a>

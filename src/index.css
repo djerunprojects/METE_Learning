@@ -7090,7 +7090,8 @@ h1[tabindex='-1']:focus {
 
 .photo-figure img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -7181,4 +7182,11 @@ h1[tabindex='-1']:focus {
 
 .region-label.is-static {
   cursor: default;
+}
+
+.gallery-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
 }

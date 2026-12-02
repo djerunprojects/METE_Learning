@@ -2,7 +2,8 @@ import type { Question } from '../types'
 import { forNode } from './build'
 
 // "Which microstructure is this?" questions on real micrographs (DoITPoMS Micrograph Library, University of
-// Cambridge, CC BY-NC-SA 4.0; credits in `photos.ts`). Sources for the explanations: Callister & Rethwisch
+// Cambridge, CC BY-NC-SA 4.0) and NASA Kennedy Space Center (public domain); credits in `photos.ts`). Corrosion
+// explanations: Fontana, Corrosion Engineering; Callister & Rethwisch (ch. 17). Sources for the explanations: Callister & Rethwisch
 // (ch. 10–11); Krauss, Steels: Processing, Structure, and Performance; Bhadeshia, Bainite in Steels.
 
 const ht = forNode('heat-treatment-steels')
@@ -20,6 +21,8 @@ const ps = forNode('polymer-structure')
 const fcx = forNode('fiber-composites')
 const sn = forNode('sintering')
 const TREAT = ['Slow furnace cooling (annealing)', 'Water quenching', 'Austempering (isothermal hold)', 'Long anneal of white iron']
+const fo = forNode('forms-of-corrosion')
+const FORMS = ['Uniform corrosion', 'Pitting', 'Galvanic corrosion', 'Dezincification']
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -110,4 +113,18 @@ export const microQuestions: Question[] = [
     'Bainite forms during an **isothermal hold** between the pearlite and martensite ranges (austempering), here at 250 °C.'),
   ht.im('mi-33', 'Which treatment most likely produced this cast iron?', 'malleable_doitpoms_795', TREAT, 3,
     'Temper-carbon rosettes form when cementite in **white iron** breaks down into graphite during a long anneal, which makes malleable iron.'),
+  fo.im('mi-34', 'A stainless steel screw held this aluminum part outdoors for six months. Which form of corrosion is this?', 'galvanic_ksc', FORMS, 2,
+    'Two different metals in electrical contact with a wet electrolyte form a cell. The more active **aluminum** becomes the anode and corrodes next to the more noble stainless screw: **galvanic corrosion**.'),
+  fo.im('mi-35', 'This stainless steel tube split in service. Which form of corrosion does its wall show?', 'pit_ksc', FORMS, 1,
+    'A deep, narrow cavity in an otherwise intact wall is a **pit**. Chlorides break the passive film at one spot, and the acidic, chloride-rich solution inside the pit keeps it growing.'),
+  fo.im('mi-36', 'This brass fitting came from a water system. What happened at its surface?', 'dezinc_ksc', FORMS, 3,
+    'Zinc was selectively dissolved, leaving a weak, porous **copper plug**: **dezincification**, a form of dealloying. Inhibited brasses (with As, Sb or P) resist it.'),
+  fo.im('mi-37', 'Which form of corrosion has thinned this steel structure fairly evenly until holes appeared?', 'uniform_ksc', FORMS, 0,
+    '**Uniform (general) corrosion** removes metal over the whole exposed surface at a similar rate. It is the largest loss by tonnage, but it is predictable and handled by corrosion allowances, coatings and cathodic protection.'),
+  fo.im('mi-38', 'How can the attack shown on this aluminum part be prevented?', 'galvanic_ksc',
+    ['Insulate the metals or use a matched fastener', 'Use a larger stainless screw', 'Paint only the stainless screw', 'Add more salt water to wash it'], 0,
+    'Break the galvanic cell: insulating washers or sleeves, a fastener of a similar metal, or coating the **cathode** (or both). A small anode next to a large cathode is the worst case.'),
+  fo.im('mi-39', 'Why is this kind of attack more dangerous than uniform corrosion of the same total metal loss?', 'pit_ksc',
+    ['It can perforate a wall while little metal is lost', 'It always makes the metal much harder', 'It only happens to gold and platinum', 'It turns the metal into a ceramic'], 0,
+    'Pits concentrate the attack in tiny spots, so a wall can be **perforated** or cracked with little weight loss, and pits are hard to detect. Molybdenum (as in 316) improves pitting resistance.'),
 ]
