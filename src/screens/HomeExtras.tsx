@@ -11,7 +11,7 @@ import type { LibraryView } from './LibraryScreen'
 
 /**
  * Home page parts that need the Library data (loaded separately):
- * `stats` adds chapters read and cases finished to the progress row; `picks` shows today's picks (a chapter and a case study, plus Continue reading).
+ * `stats` adds chapters read and cases finished to the progress row; `picks` shows today's article (or the chapter to continue reading).
  */
 export default function HomeExtras({
   part,
@@ -56,7 +56,6 @@ export default function HomeExtras({
   }
 
   const chapter = pickForDay(libraryEntries, day, 'chapter', (e) => read.has(e.id) || e.id === lastId)
-  const study = pickForDay(caseStudies, day, 'case', (c) => progress.cases.includes(c.id))
 
   // A chapter opened but not finished comes first, as "Continue reading".
   const last = lastId && !read.has(lastId) ? libraryEntries.find((e) => e.id === lastId) : undefined
@@ -72,30 +71,24 @@ export default function HomeExtras({
         },
       ]
     : []
-  const picks = [
-    ...resume,
-    {
-      kicker: `Chapter · ${topicById.get(chapter.topicId)?.name ?? ''}`,
-      title: chapter.title,
-      text: chapter.summary,
-      icon: 'book',
-      action: 'Read',
-      open: () => onLibrary({ kind: 'chapter', id: chapter.id }),
-    },
-    {
-      kicker: `Case study · ${study.kind === 'failure' ? 'Failure investigation' : 'Material selection'}`,
-      title: study.title,
-      text: study.summary,
-      icon: 'help',
-      action: progress.cases.includes(study.id) ? 'Play again' : 'Solve (+30 XP)',
-      open: () => onLibrary({ kind: 'case', id: study.id }),
-    },
-  ]
+  // One article a day; a chapter started but not finished takes its place.
+  const picks = resume.length
+    ? resume
+    : [
+        {
+          kicker: `Chapter · ${topicById.get(chapter.topicId)?.name ?? ''}`,
+          title: chapter.title,
+          text: chapter.summary,
+          icon: 'book',
+          action: 'Read',
+          open: () => onLibrary({ kind: 'chapter', id: chapter.id }),
+        },
+      ]
 
   return (
     <section className="home-section" aria-labelledby="home-picks">
       <h2 className="section-title" id="home-picks">
-        Today's picks
+        Today's article
       </h2>
       <ul className="home-picks">
         {picks.map((p) => (

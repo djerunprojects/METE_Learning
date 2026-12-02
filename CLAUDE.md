@@ -148,7 +148,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Screens: Home (default tab), Skill tree, My skills, Library. Home is minimal: a summary card (level ring, XP, streak,
   daily goal ring), the Continue card (with a weakest-skill link), then for returning learners only (`isNewLearner` in
   `game/home.ts`: fewer than 3 lessons and no case study) a badge line on the day a badge is earned, My courses chips,
-  a "skills learned" line linking to My skills, and two daily picks plus Continue reading (lazy `HomeExtras.tsx`); the fun
+  a "skills learned" line linking to My skills, and Today's article: one Library chapter a day, or the chapter to
+  continue reading (lazy `HomeExtras.tsx`); the fun
   fact is always last. New learners see a note that more appears as they learn. The layer progress grid lives on
   My skills (`screens/ProgressOverview.tsx`); the daily goal is changed in Settings.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
