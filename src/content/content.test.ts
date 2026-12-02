@@ -310,9 +310,9 @@ describe('library', () => {
 })
 
 describe('materials encyclopedia', () => {
-  it('has unique ids and 200 materials', () => {
+  it('has unique ids and 210 materials', () => {
     expect(new Set(materials.map((m) => m.id)).size).toBe(materials.length)
-    expect(materials.length).toBe(200)
+    expect(materials.length).toBe(210)
   })
 
   it('has valid families and positive property values', () => {
@@ -361,8 +361,8 @@ describe('library links and glossary', () => {
 describe('case studies', () => {
   const entryIds = new Set(libraryEntries.map((e) => e.id))
 
-  it('has 22 cases with unique ids and 5–8 steps each', () => {
-    expect(caseStudies.length).toBe(22)
+  it('has 24 cases with unique ids and 5–8 steps each', () => {
+    expect(caseStudies.length).toBe(24)
     expect(new Set(caseStudies.map((c) => c.id)).size).toBe(caseStudies.length)
     for (const c of caseStudies) {
       expect(c.steps.length, c.id).toBeGreaterThanOrEqual(5)

@@ -52,11 +52,11 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     Read and bookmarked chapters are saved in progress (`progress.library`).
     `library/links.ts` links chapters to encyclopedia materials (shown both ways); `library/glossaryPage.ts`
     builds the A–Z Glossary from `glossary.ts` acronyms and chapter key terms.
-    `library/cases-*.ts`: 22 interactive case studies (steps may show a `diagram` or a real `photo`) (evidence → one correct option per step → conclusion);
+    `library/cases-*.ts`: 24 interactive case studies (steps may show a `diagram` or a real `photo`) (evidence → one correct option per step → conclusion);
     finishing a case the first time gives 30 XP (`applyCase`, `progress.cases`).
     `library/papers.ts`: 100 landmark papers (bibliographic data verified against Crossref; check any new DOI the
     same way before adding it) and `library/journals.ts`: major journals. Papers show on their chapters too.
-    `library/materials*.ts` is the materials encyclopedia (200 materials: typical properties, 1–5 ratings for usage,
+    `library/materials*.ts` is the materials encyclopedia (210 materials: typical properties, 1–5 ratings for usage,
     cost and difficulty, uses, why chosen, and an "In the body" note for biomedical materials).
     The Library screen is lazy-loaded, so library content is not part of the main bundle.
   - `courses.ts`: course paths: the 20 must courses and 27 technical electives of the METU METE undergraduate

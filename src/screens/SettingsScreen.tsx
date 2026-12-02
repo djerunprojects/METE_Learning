@@ -9,10 +9,19 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '2.0'
+export const APP_VERSION = '2.1'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '2.1',
+    items: [
+      'Biomaterials grows to 9 skills: Joint Replacement & Wear, Cardiovascular Devices, Dental Materials, and Biomedical Polymers & Hydrogels.',
+      'New tool: Bone and implant stiffness, showing stress shielding.',
+      'Real Ti-6Al-4V micrographs, two new case studies (the loosening hip, the fractured leg stent) and 10 more biomaterials in the encyclopedia.',
+      'A calmer Home for new learners, and a research article in Today’s picks.',
+    ],
+  },
   {
     version: '2.0',
     items: [
