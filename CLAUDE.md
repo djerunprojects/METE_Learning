@@ -145,8 +145,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Tests: `npm test` (Vitest, logic and content) and `npm run e2e` (Playwright screen tests in `e2e/*.e2e.ts`, desktop
   and phone, against the production build). The deploy workflow runs lint, both test suites and the build; any failure
   stops the deploy. Add an e2e test for new screens.
-- Screens: Home (default tab: continue card, daily goal, My courses, fun fact, progress, today's picks, quick links; the parts that
-  need Library data are in the lazy `HomeExtras.tsx`), Skill tree, My skills, Library.
+- Screens: Home (default tab), Skill tree, My skills, Library. Home is minimal: a summary card (level ring, XP, streak,
+  daily goal ring), the Continue card (with a weakest-skill link), then for returning learners only (`isNewLearner` in
+  `game/home.ts`: fewer than 3 lessons and no case study) a badge line on the day a badge is earned, My courses chips,
+  a "skills learned" line linking to My skills, and two daily picks plus Continue reading (lazy `HomeExtras.tsx`); the fun
+  fact is always last. New learners see a note that more appears as they learn. The layer progress grid lives on
+  My skills (`screens/ProgressOverview.tsx`); the daily goal is changed in Settings.
 - Questions are calculation-free: formulas may be shown, but questions ask about trends and
   reasoning, never arithmetic. Every question needs an explanation.
 - Multiple-choice options must not give the answer away: wrong options are plausible misconceptions of similar length,

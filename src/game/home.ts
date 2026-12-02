@@ -83,3 +83,11 @@ export function nextFactIndex(count: number, last: number | null, rng: () => num
   if (i === last) i = (i + 1 + Math.floor(rng() * (count - 1))) % count
   return i
 }
+
+/** Lessons a learner finishes before Home shows more than the next step, the goal and a fact. */
+export const NEW_LEARNER_LESSONS = 3
+
+/** New learners see a calm Home (no progress, picks, badges or courses yet). */
+export function isNewLearner(p: Progress): boolean {
+  return p.stats.lessons < NEW_LEARNER_LESSONS && p.cases.length === 0
+}

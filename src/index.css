@@ -7404,3 +7404,140 @@ h1[tabindex='-1']:focus {
     box-shadow: 0 0 0 10px transparent;
   }
 }
+
+/* ---- Minimal Home: one summary card, one main action, a few extras once the learner has started. ---- */
+
+.home > h1 {
+  margin-bottom: 16px;
+}
+
+.home > * {
+  max-width: 760px;
+}
+
+.home-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.home-summary-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.home-summary-text strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.home-summary-text span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.home-summary-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-summary-streak.is-on svg {
+  color: var(--accent);
+}
+
+.home-summary-goal {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.home-summary-goal .goal-ring {
+  width: 64px;
+  height: 64px;
+}
+
+.home-continue {
+  margin-bottom: 16px;
+}
+
+.home-weakest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.home-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-chip span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.home-chip:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .home-chip:hover {
+    border-color: var(--primary);
+  }
+}
+
+.home-progress-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0 0 8px;
+}
+
+.home-more-note {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.home .home-fact {
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .home-summary {
+    gap: 12px;
+    padding: 12px;
+  }
+  .home-summary .level-ring {
+    width: 56px;
+    height: 56px;
+  }
+}

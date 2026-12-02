@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { branches } from '../content'
-import { dailyRandom, layerProgress, nextFactIndex, nextStep, pickForDay, weakestSkill } from './home'
+import { dailyRandom, isNewLearner, layerProgress, nextFactIndex, nextStep, pickForDay, weakestSkill } from './home'
 import { applyCase, applyLesson, emptyProgress, parseProgress, sessionsToday, setDailyGoal } from './progress'
 import { lessonOutcome } from './scoring'
 
@@ -80,5 +80,15 @@ describe('progress: daily goal', () => {
     expect(q.dailyGoal).toBe(5)
     expect(q.daily).toEqual(p.daily)
     expect(parseProgress(JSON.stringify({ ...p, dailyGoal: 7 })).dailyGoal).toBe(3)
+  })
+})
+
+describe('new learner', () => {
+  it('is new until 3 lessons are done or a case study is finished', () => {
+    const p = emptyProgress()
+    expect(isNewLearner(p)).toBe(true)
+    expect(isNewLearner({ ...p, stats: { ...p.stats, lessons: 2 } })).toBe(true)
+    expect(isNewLearner({ ...p, stats: { ...p.stats, lessons: 3 } })).toBe(false)
+    expect(isNewLearner({ ...p, cases: ['pump-shaft'] })).toBe(false)
   })
 })

@@ -638,7 +638,7 @@ function App() {
           </Suspense>
         )
       case 'skills':
-        return <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} />
+        return <SkillsScreen progress={progress} onPractice={start} onRead={read} onReview={review} onLibrary={openLibrary} />
       case 'settings':
         return (
           <SettingsScreen
@@ -707,10 +707,8 @@ function App() {
             progress={progress}
             onStart={start}
             onReview={review}
-            onSetGoal={(g) => updateProgress(setDailyGoal(progress, g))}
             onTab={goTab}
             onLibrary={openLibrary}
-            onCourses={openCourses}
             onCourse={openCourse}
           />
         )

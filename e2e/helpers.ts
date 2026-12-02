@@ -4,6 +4,9 @@ import type { Locator, Page } from '@playwright/test'
 export const PROGRESS_KEY = 'mete-learning-progress'
 
 /** Starts with a clean browser, or with the given saved progress. */
+/** Progress of a learner past the first few lessons (Home shows everything). */
+export const RETURNING = { version: 1, xp: 120, ranks: { 'classes-of-materials': 1 }, stats: { lessons: 3, perfect: 0, reviewsCleared: 0, goalDays: 0, bestStreak: 1, tools: [] } }
+
 export async function fresh(page: Page, progress?: object) {
   await page.addInitScript(
     ([key, value]) => {

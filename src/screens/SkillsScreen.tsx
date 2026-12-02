@@ -1,3 +1,5 @@
+import { ProgressOverview } from './ProgressOverview'
+import type { LibraryView } from './LibraryScreen'
 import { achievements } from '../game/achievements'
 import { AchievementsSection } from '../ui/Badges'
 import { useState } from 'react'
@@ -60,11 +62,13 @@ export function SkillsScreen({
   onPractice,
   onRead,
   onReview,
+  onLibrary,
 }: {
   progress: Progress
   onPractice: (nodeId: string) => void
   onRead: (nodeId: string) => void
   onReview: () => void
+  onLibrary: (view: LibraryView) => void
 }) {
   const [sort, setSort] = useState<Sort>(initialSort)
 
@@ -125,6 +129,8 @@ export function SkillsScreen({
       </p>
 
       <ReviewCard count={progress.mistakes.length} onReview={onReview} />
+
+      <ProgressOverview progress={progress} onLibrary={onLibrary} />
 
       <section aria-labelledby="branch-overview">
         <h2 id="branch-overview" className="section-title">

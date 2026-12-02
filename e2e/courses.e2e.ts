@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { PROGRESS_KEY, answerOne, closeToast, fresh, openTab, playQuiz } from './helpers'
+import { PROGRESS_KEY, RETURNING, answerOne, closeToast, fresh, openTab, playQuiz } from './helpers'
 
 test.describe('Course paths', () => {
   test('switch from the tree, add a course to My courses and see it on Home', async ({ page }) => {
-    await fresh(page)
+    await fresh(page, RETURNING)
     await page.goto('/#/tree')
     await closeToast(page)
     await page.getByRole('navigation', { name: 'Skill tree views' }).getByRole('button', { name: 'Course paths' }).click()
@@ -18,7 +18,7 @@ test.describe('Course paths', () => {
     const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), PROGRESS_KEY)
     expect(saved.courses).toEqual(['mete303'])
     await openTab(page, 'Home')
-    await expect(page.locator('.home-course')).toContainText('METE 303')
+    await expect(page.locator('.home-chip')).toContainText('METE 303')
   })
 
   test('a skill that is locked in the tree can be started from a course page', async ({ page }) => {

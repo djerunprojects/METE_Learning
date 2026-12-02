@@ -9,7 +9,9 @@ test.describe('METE Learning', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Good (morning|afternoon|evening)/)
     await expect(page.locator('.home-fact-text')).not.toBeEmpty()
-    await expect(page.locator('.home-picks')).toBeVisible()
+    // New learners see a calm Home: no picks yet, and a note that more will appear.
+    await expect(page.locator('.home-picks')).toHaveCount(0)
+    await expect(page.locator('.home-more-note')).toBeVisible()
     await expect(page.locator('.site-footer')).toContainText('Mustafa Egemen Şahin')
     expect(errors).toEqual([])
   })

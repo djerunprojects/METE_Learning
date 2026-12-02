@@ -3,13 +3,12 @@ import type { CSSProperties } from 'react'
 import { branches, nodes } from '../content'
 import { facts } from '../content/facts'
 import { courseById } from '../content/courses'
-import { courseProgress, nextCourseSkill } from '../game/courses'
-import { layerProgress, nextFactIndex, nextStep, weakestSkill } from '../game/home'
+import { courseProgress } from '../game/courses'
+import { isNewLearner, nextFactIndex, nextStep, weakestSkill } from '../game/home'
 import { levelInfo } from '../game/levels'
-import { band } from '../game/proficiency'
-import { currentStreak, DAILY_GOALS, dayKey, sessionsToday } from '../game/progress'
+import { currentStreak, dayKey, sessionsToday } from '../game/progress'
 import { firstTimeToday } from '../ui/motion'
-import type { DailyGoal, Progress } from '../game/progress'
+import type { Progress } from '../game/progress'
 import type { Tab } from '../ui/PlayerBar'
 import { Icon } from '../ui/Icon'
 import { achievements } from '../game/achievements'
@@ -17,17 +16,12 @@ import { Badge } from '../ui/Badges'
 import { RichText } from '../ui/RichText'
 import type { LibraryView } from './LibraryScreen'
 
-// Today's picks and Library stats need the Library data, which is loaded separately.
+// Today's picks need the Library data, which is loaded separately.
 const HomeExtras = lazy(() => import('./HomeExtras'))
 
 const FACT_KEY = 'mete-learning-last-fact'
+const BADGE_KEY = 'mete-learning-badge-shown'
 
-const LAYERS: { layer: string; title: string }[] = [
-  { layer: 'root', title: 'Foundations' },
-  { layer: 'core', title: 'Core' },
-  { layer: 'discipline', title: 'Disciplines' },
-  { layer: 'application', title: 'Applications' },
-]
 
 function greeting(now: Date): string {
   const h = now.getHours()
@@ -92,23 +86,33 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
   )
 }
 
+/** True on the first day a newly earned badge is the latest one (so the badge line shows only briefly). */
+function badgeIsRecent(id: string | undefined, day: string): boolean {
+  if (!id) return false
+  try {
+    const raw = localStorage.getItem(BADGE_KEY)
+    const seen = raw ? (JSON.parse(raw) as { id: string; day: string }) : null
+    if (seen?.id === id) return seen.day === day
+    localStorage.setItem(BADGE_KEY, JSON.stringify({ id, day }))
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function HomeScreen({
   progress,
   onStart,
   onReview,
-  onSetGoal,
   onTab,
   onLibrary,
-  onCourses,
   onCourse,
 }: {
   progress: Progress
   onStart: (nodeId: string) => void
   onReview: () => void
-  onSetGoal: (goal: DailyGoal) => void
   onTab: (tab: Tab) => void
   onLibrary: (view: LibraryView) => void
-  onCourses: () => void
   onCourse: (id: string) => void
 }) {
   const [now] = useState(() => new Date())
@@ -116,161 +120,127 @@ export function HomeScreen({
   const streak = currentStreak(progress, now)
   const step = nextStep(progress)
   const weakest = weakestSkill(progress)
-  const layers = layerProgress(progress, branches)
   const today = sessionsToday(progress, now)
   const goalMet = today >= progress.dailyGoal
   const mistakes = progress.mistakes.length
   const [fact, nextFact] = useFact()
+  const fresh = isNewLearner(progress)
   const badges = achievements(progress)
-  const earnedCount = badges.filter((b) => b.earned).length
   const latestId = [...progress.badgesSeen].reverse().find((id) => badges.some((b) => b.id === id && b.earned))
   const latest = badges.find((b) => b.id === latestId)
+  const [showBadge] = useState(() => badgeIsRecent(latestId, dayKey(now)))
   const myCourses = progress.courses.flatMap((id) => courseById.get(id) ?? [])
+  const learned = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 1).length
+  const mastered = nodes.filter((n) => (progress.ranks[n.id] ?? 0) >= 2).length
 
   return (
-    <main className="home">
-      <header className="home-head">
-        <h1>{greeting(now)}</h1>
-        <div className="home-hero">
-          <LevelRing level={lvl.level} frac={lvl.current / lvl.needed} />
-          <div className="home-hero-text">
-            <strong>{progress.xp} XP</strong>
-            <span>
-              {lvl.needed - lvl.current} XP to level {lvl.level + 1}
-            </span>
-          </div>
-          <div className={`home-hero-streak${streak > 0 ? ' is-on' : ''}`}>
-            <Icon name="flame" size={22} />
-            <span>
-              <strong>{streak}</strong> day{streak === 1 ? '' : 's'}
-              <small>streak</small>
-            </span>
-          </div>
+    <main className={`home${fresh ? ' is-new' : ''}`}>
+      <h1>{greeting(now)}</h1>
+
+      <section className={`home-card home-summary${goalMet ? ' is-met' : ''}`} aria-label="Your level, streak and daily goal">
+        <LevelRing level={lvl.level} frac={lvl.current / lvl.needed} />
+        <div className="home-summary-text">
+          <strong>{progress.xp} XP</strong>
+          <span>
+            {lvl.needed - lvl.current} to level {lvl.level + 1}
+          </span>
+          <span className={`home-summary-streak${streak > 0 ? ' is-on' : ''}`}>
+            <Icon name="flame" size={16} /> {streak} day{streak === 1 ? '' : 's'} streak
+          </span>
         </div>
-        <button type="button" className="home-badge-line" onClick={() => onTab('skills')}>
-          {latest ? (
-            <>
+        <div className="home-summary-goal">
+          <GoalRing done={today} goal={progress.dailyGoal} />
+          <span>{goalMet ? 'Goal reached' : 'Today'}</span>
+        </div>
+      </section>
+
+      <section className="home-card home-continue" aria-labelledby="home-continue">
+        <p className="lesson-branch">{fresh && step.kind === 'practice' && step.reason === 'start' ? 'Start here' : 'Continue learning'}</p>
+        {step.kind === 'practice' ? (
+          <>
+            <h2 id="home-continue">
+              <RichText text={step.node.title} />
+            </h2>
+            <p className="home-muted">
+              {step.reason === 'start' ? 'A short lesson, then a few questions.' : 'Learned. Practice to master it.'}{' '}
+              <span className="home-branch">{branches.find((b) => b.id === step.node.branch)?.name}</span>
+            </p>
+            <div className="home-actions">
+              <button type="button" className="primary" onClick={() => onStart(step.node.id)}>
+                <Icon name="play" size={18} /> {step.reason === 'start' ? 'Start' : 'Practice'}
+              </button>
+              {mistakes > 0 && (
+                <button type="button" className="secondary" onClick={onReview}>
+                  <Icon name="redo" size={18} /> Review {mistakes} mistake{mistakes === 1 ? '' : 's'}
+                </button>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 id="home-continue">Every skill mastered</h2>
+            <p className="home-muted">Keep your knowledge fresh with reviews, case studies and the Library.</p>
+          </>
+        )}
+        {!fresh && weakest && weakest.node.id !== (step.kind === 'practice' ? step.node.id : '') && (
+          <button type="button" className="link-button home-weakest" onClick={() => onStart(weakest.node.id)}>
+            <span>
+              Or practice your weakest skill: <RichText text={weakest.node.title} /> ({Math.round(weakest.value * 100)}%)
+            </span>
+            <Icon name="arrow-right" size={16} />
+          </button>
+        )}
+      </section>
+
+      {!fresh && (
+        <>
+          {latest && showBadge && (
+            <button type="button" className="home-badge-line" onClick={() => onTab('skills')}>
               <Badge a={latest} size={32} />
               <span>
-                Latest badge: <strong>{latest.title}</strong> · {earnedCount}/{badges.length} earned
+                New badge: <strong>{latest.title}</strong>
               </span>
-            </>
-          ) : (
-            <>
-              <Icon name="medal" size={22} />
-              <span>
-                {badges.length} badges to earn: learn your first skill to get <strong>First steps</strong>
-              </span>
-            </>
-          )}
-          <Icon name="arrow-right" size={16} />
-        </button>
-      </header>
-
-      <div className="home-top">
-        <section className="home-card home-continue" aria-labelledby="home-continue">
-          <p className="lesson-branch">Continue learning</p>
-          {step.kind === 'practice' ? (
-            <>
-              <h2 id="home-continue">
-                <RichText text={step.node.title} />
-              </h2>
-              <p className="home-muted">
-                {step.reason === 'start' ? 'Ready to learn: start with a short lesson, then practice.' : 'Learned. Practice to master it.'}{' '}
-                <span className="home-branch">{branches.find((b) => b.id === step.node.branch)?.name}</span>
-              </p>
-              <div className="home-actions">
-                <button type="button" className="primary" onClick={() => onStart(step.node.id)}>
-                  <Icon name="play" size={18} /> {step.reason === 'start' ? 'Start' : 'Practice'}
-                </button>
-                {mistakes > 0 && (
-                  <button type="button" className="secondary" onClick={onReview}>
-                    <Icon name="redo" size={18} /> Review {mistakes} mistake{mistakes === 1 ? '' : 's'}
-                  </button>
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              <h2 id="home-continue">Every skill mastered</h2>
-              <p className="home-muted">Keep your knowledge fresh with reviews, case studies and the Library.</p>
-            </>
-          )}
-        </section>
-
-        <section className={`home-card home-goal${goalMet ? ' is-met' : ''}`} aria-labelledby="home-goal">
-          <p className="lesson-branch">Daily goal</p>
-          <div className="home-goal-body">
-            <GoalRing done={today} goal={progress.dailyGoal} />
-            <div>
-              <h2 id="home-goal">{goalMet ? 'Goal reached!' : `${progress.dailyGoal - today} to go today`}</h2>
-              <p className="home-muted">Lessons, reviews and first-time case studies count.</p>
-            </div>
-          </div>
-          <div className="segmented" role="radiogroup" aria-label="Sessions per day">
-            {DAILY_GOALS.map((g) => (
-              <button
-                key={g}
-                type="button"
-                role="radio"
-                aria-checked={progress.dailyGoal === g}
-                className={progress.dailyGoal === g ? 'is-active' : ''}
-                onClick={() => onSetGoal(g)}
-              >
-                {g} a day
-              </button>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {myCourses.length > 0 && (
-        <section className="home-section" aria-labelledby="home-courses">
-          <div className="skills-toolbar">
-            <h2 className="section-title" id="home-courses">
-              My courses
-            </h2>
-            <button type="button" className="link-button" onClick={onCourses}>
-              All course paths <Icon name="arrow-right" size={16} />
+              <Icon name="arrow-right" size={16} />
             </button>
-          </div>
-          <ul className="course-grid">
-            {myCourses.map((c) => {
-              const cp = courseProgress(c, progress.ranks)
-              const next = nextCourseSkill(c, progress.ranks)
-              const nextTitle = next ? nodes.find((n) => n.id === next.nodeId)?.title : undefined
-              return (
-                <li key={c.id} className="home-card home-course">
-                  <p className="lesson-branch">{c.code}</p>
-                  <h3>
-                    <button type="button" className="link-button home-course-name" onClick={() => onCourse(c.id)}>
-                      {c.name}
-                    </button>
-                  </h3>
-                  <span className="home-bar" aria-hidden="true">
-                    <span style={{ width: `${(cp.learned / cp.total) * 100}%` }} />
-                  </span>
-                  <span className="course-count">
-                    {cp.learned}/{cp.total} skills learned · {cp.mastered} mastered
-                  </span>
-                  {next && nextTitle ? (
-                    <button type="button" className="primary" onClick={() => onStart(next.nodeId)}>
-                      <Icon name="play" size={18} />
-                      <span>
-                        {next.reason === 'start' ? 'Start' : 'Practice'}: <RichText text={nextTitle} />
-                      </span>
-                    </button>
-                  ) : (
-                    <button type="button" className="secondary" onClick={() => onCourse(c.id)}>
-                      <Icon name="star" size={18} />
-                      <span>All mastered: open course</span>
-                    </button>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        </section>
+          )}
+
+          {myCourses.length > 0 && (
+            <section className="home-section" aria-labelledby="home-courses">
+              <h2 className="section-title" id="home-courses">
+                My courses
+              </h2>
+              <ul className="home-chips">
+                {myCourses.map((c) => {
+                  const cp = courseProgress(c, progress.ranks)
+                  return (
+                    <li key={c.id}>
+                      <button type="button" className="home-chip" onClick={() => onCourse(c.id)}>
+                        <strong>{c.code}</strong>
+                        <span>
+                          {cp.learned}/{cp.total}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
+
+          <button type="button" className="link-button home-progress-line" onClick={() => onTab('skills')}>
+            <span>
+              <strong>
+                {learned}/{nodes.length}
+              </strong>{' '}
+              skills learned · {mastered} mastered
+            </span>
+            <Icon name="arrow-right" size={16} />
+          </button>
+
+          <Suspense fallback={null}>
+            <HomeExtras part="picks" progress={progress} onLibrary={onLibrary} />
+          </Suspense>
+        </>
       )}
 
       <section className="home-card home-fact" aria-labelledby="home-fact">
@@ -287,7 +257,7 @@ export function HomeScreen({
           <div className="home-fact-actions">
             {fact.chapter && (
               <button type="button" className="link-button" onClick={() => onLibrary({ kind: 'chapter', id: fact.chapter! })}>
-                Read more in the Library <Icon name="arrow-right" size={16} />
+                Read more <Icon name="arrow-right" size={16} />
               </button>
             )}
             <button type="button" className="link-button" onClick={nextFact}>
@@ -297,82 +267,7 @@ export function HomeScreen({
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="home-progress">
-        <h2 className="section-title" id="home-progress">
-          Your progress
-        </h2>
-        <div className="home-stats">
-          {LAYERS.map(({ layer, title }) => {
-            const l = layers[layer]
-            return (
-              <div key={layer} className="home-stat">
-                <span className="home-stat-label">{title}</span>
-                <span className="home-stat-value">
-                  {l.learned}/{l.total}
-                  <small>learned · {l.mastered} mastered</small>
-                </span>
-                <span className="home-bar" aria-hidden="true">
-                  <span style={{ width: `${(l.learned / l.total) * 100}%` }} />
-                </span>
-              </div>
-            )
-          })}
-          <div className="home-stat">
-            <span className="home-stat-label">Weakest skill</span>
-            {weakest ? (
-              <>
-                <span className="home-stat-value is-small">
-                  <RichText text={weakest.node.title} />
-                </span>
-                <button type="button" className="link-button" onClick={() => onStart(weakest.node.id)}>
-                  Practice · {Math.round(weakest.value * 100)}% <span className={`home-dot is-${band(weakest.value)}`} aria-hidden="true" />
-                </button>
-              </>
-            ) : (
-              <span className="home-muted">Answer a few more questions to see it.</span>
-            )}
-          </div>
-          <Suspense fallback={null}>
-            <HomeExtras part="stats" progress={progress} onLibrary={onLibrary} />
-          </Suspense>
-        </div>
-      </section>
-
-      <Suspense fallback={null}>
-        <HomeExtras part="picks" progress={progress} onLibrary={onLibrary} />
-      </Suspense>
-
-      <section className="home-section" aria-labelledby="home-links">
-        <h2 className="section-title" id="home-links">
-          Go to
-        </h2>
-        <div className="home-links">
-          <button type="button" className="link-button home-link" onClick={() => onTab('tree')}>
-            <Icon name="tree" size={16} /> Skill tree
-          </button>
-          <button type="button" className="link-button home-link" onClick={onCourses}>
-            <Icon name="layers" size={16} /> Course paths
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onTab('skills')}>
-            <Icon name="award" size={16} /> My skills
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'topics' })}>
-            <Icon name="book" size={16} /> Library
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'materials' })}>
-            <Icon name="target" size={16} /> Encyclopedia
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'tools' })}>
-            <Icon name="tool" size={16} /> Tools
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'cases' })}>
-            <Icon name="help" size={16} /> Case studies
-          </button>
-          <button type="button" className="link-button home-link" onClick={() => onLibrary({ kind: 'glossary' })}>
-            <Icon name="bookmark" size={16} /> Glossary
-          </button>
-        </div>
-      </section>
+      {fresh && <p className="home-muted home-more-note">More appears here as you learn: your progress, courses, badges and daily picks.</p>}
     </main>
   )
 }

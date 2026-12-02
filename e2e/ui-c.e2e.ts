@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { fresh, openTab } from './helpers'
+import { fresh, openTab, RETURNING } from './helpers'
 
 test.describe('Reading, tools and details', () => {
   test('search shows popular pages before typing and supports arrow keys', async ({ page }) => {
@@ -20,7 +20,7 @@ test.describe('Reading, tools and details', () => {
   })
 
   test('chapters show reading time and a contents list on wide screens, and Home offers to continue', async ({ page, isMobile }) => {
-    await fresh(page)
+    await fresh(page, RETURNING)
     await page.goto('/#/library/chapter/fe-c-diagram')
     await expect(page.locator('.chapter .lesson-node')).toContainText('min read')
     const toc = page.getByRole('navigation', { name: 'On this page' })
@@ -102,5 +102,18 @@ test.describe('Reading, tools and details', () => {
     await page.goto('/#/library')
     await expect(page.locator('.topic-grid > *').first()).toBeVisible()
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  })
+  test('Home stays minimal for new learners and fills in later', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/home')
+    await expect(page.locator('.home-continue')).toContainText('Start here')
+    await expect(page.locator('.home-progress-line')).toHaveCount(0)
+    await expect(page.locator('.home-summary')).toBeVisible()
+
+    await page.evaluate((p) => localStorage.setItem('mete-learning-progress', JSON.stringify(p)), RETURNING)
+    await page.reload()
+    await expect(page.locator('.home-progress-line')).toContainText('skills learned')
+    await expect(page.locator('.home-picks')).toBeVisible()
+    await expect(page.locator('.home-more-note')).toHaveCount(0)
   })
 })
