@@ -111,4 +111,13 @@ export const TOOLS: { id: ToolId; title: string; description: string; keywords: 
     view: { kind: 'fatigue' },
     chapter: 'fatigue-creep',
   },
+  {
+    id: 'bone',
+    title: 'Bone and implant stiffness',
+    description: 'Compare implant materials with bone and see how stiffness mismatch causes stress shielding.',
+    keywords: 'biomaterials implant bone stress shielding modulus titanium cocr peek magnesium hip stem',
+    icon: 'layers',
+    view: { kind: 'bone' },
+    chapter: 'metallic-implants',
+  },
 ]

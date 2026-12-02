@@ -24,6 +24,8 @@ const TREAT = ['Slow furnace cooling (annealing)', 'Water quenching', 'Austemper
 const fo = forNode('forms-of-corrosion')
 const fcr = forNode('fatigue-creep')
 const FORMS = ['Uniform corrosion', 'Pitting', 'Galvanic corrosion', 'Dezincification']
+const mi = forNode('metallic-implants')
+const TI = ['Equiaxed α + β', 'Basket-weave α', 'Duplex (bimodal)', 'Martensite plates']
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -157,4 +159,13 @@ export const microQuestions: Question[] = [
   fo.im('mi-49', 'Which form of corrosion has made this steel channel swell into layers?', 'exfoliation_ksc',
     ['Exfoliation', 'Pitting', 'Galvanic corrosion', 'Dezincification'], 0,
     '**Exfoliation** is intergranular attack along elongated, rolled grains. The bulky corrosion products wedge the layers apart, so the metal swells and peels like pages of a book.'),
+  mi.im('mi-50', 'This Ti-6Al-4V was heated above the β transus (1050 °C) and air cooled. Which microstructure is it?', 'ti64_widman_ucm', TI, 1,
+    'Cooling from the β field makes α grow as plates in several fixed orientations inside each old β grain, giving a criss-cross **basket-weave (Widmanstätten)** pattern.'),
+  mi.im('mi-51', 'This Ti-6Al-4V was annealed at 955 °C, in the α + β field, and furnace cooled. Which microstructure is it?', 'ti64_equiaxed_ucm', TI, 0,
+    'Annealing below the β transus coarsens rounded **equiaxed α** grains with small angular β between them, the usual mill-annealed condition of implant-grade Ti-6Al-4V.'),
+  mi.im('mi-52', 'This Ti-6Al-4V was held briefly at 970 °C and air cooled. Which microstructure is it?', 'ti64_duplex_ucm', TI, 2,
+    'Rounded **primary α** grains plus regions of fine lamellar α + β make a **duplex (bimodal)** structure: it combines the fatigue strength of equiaxed α with the toughness of lamellae.'),
+  mi.im('mi-53', 'Implant makers usually prefer this fine, equiaxed structure for hip stems. Why?', 'ti64_equiaxed_ucm',
+    ['Better fatigue crack initiation resistance', 'It is much stiffer than the other forms', 'It is the only form that resists corrosion', 'It makes the alloy fully β at body heat'], 0,
+    'Hip stems see millions of load cycles. Fine **equiaxed α** resists fatigue crack initiation best; lamellar structures resist crack growth and are tougher, so duplex is a compromise.'),
 ]

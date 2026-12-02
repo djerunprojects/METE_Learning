@@ -120,4 +120,12 @@ test.describe('Reading, tools and details', () => {
     await expect(page.locator('.home-picks')).toBeVisible()
     await expect(page.locator('.home-more-note')).toHaveCount(0)
   })
+  test('bone and implant stiffness tool rates stress shielding', async ({ page }) => {
+    await fresh(page)
+    await page.goto('/#/tools/bone-implant')
+    await expect(page.getByRole('heading', { level: 1, name: 'Bone and implant stiffness' })).toBeVisible()
+    await expect(page.locator('.risk')).toHaveText('High')
+    await page.getByRole('combobox', { name: 'Implant material' }).selectOption('cf-peek')
+    await expect(page.locator('.risk')).toHaveText('Low')
+  })
 })

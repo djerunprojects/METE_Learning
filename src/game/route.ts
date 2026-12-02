@@ -31,7 +31,7 @@ const PHASE_IDS = ['cu-ni', 'pb-sn', 'fe-c']
 /** The main tab a route belongs to (for the tab bar and "Back to …" labels). */
 export type TabId = 'home' | 'tree' | 'skills' | 'library' | 'tools' | 'cases' | 'settings'
 
-const TOOL_VIEWS = new Set(['tools', 'compare', 'chart', 'phase', 'ttt', 'stress', 'cell', 'diffusion', 'composite', 'ellingham', 'jominy', 'xrd', 'fatigue'])
+const TOOL_VIEWS = new Set(['tools', 'compare', 'chart', 'phase', 'ttt', 'stress', 'cell', 'diffusion', 'composite', 'ellingham', 'jominy', 'xrd', 'fatigue', 'bone'])
 const CASE_VIEWS = new Set(['cases', 'case'])
 
 export function tabOf(r: Route): TabId | null {
@@ -108,6 +108,7 @@ export function parseHash(hash: string): Route {
     if (parts.length === 2 && b === 'jominy') return lib({ kind: 'jominy' })
     if (parts.length === 2 && b === 'xrd') return lib({ kind: 'xrd' })
     if (parts.length === 2 && b === 'fatigue-crack') return lib({ kind: 'fatigue' })
+    if (parts.length === 2 && b === 'bone-implant') return lib({ kind: 'bone' })
     if (b === 'phase' && parts.length === 2) return lib({ kind: 'phase' })
     if (b === 'phase' && parts.length === 3 && c && PHASE_IDS.includes(c)) return lib({ kind: 'phase', diagram: c })
     return notFound
@@ -163,6 +164,8 @@ export function libraryHash(v: LibraryView): string {
       return '#/tools/xrd'
     case 'fatigue':
       return '#/tools/fatigue-crack'
+    case 'bone':
+      return '#/tools/bone-implant'
   }
 }
 

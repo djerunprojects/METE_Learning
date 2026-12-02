@@ -113,7 +113,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   and Miller indices (`crystal.ts`), Diffusion and carburizing (`diffusion.ts`, Fick's second law with erf), Composite
   designer (`composite.ts`, rule of mixtures), Ellingham diagram (`ellingham.ts`, lines from ΔHf° and S° at 298 K),
   Jominy hardenability (`jominy.ts`, teaching curves), XRD pattern simulator (`xrd.ts`, cubic extinction rules and
-  Bragg's law) and fatigue crack growth (`fatigue.ts`, Paris law). Tool ids are `TOOL_IDS` in `progress.ts` (the Full toolkit badge needs all). Charts measure their width (`useWidth`) so SVG text
+  Bragg's law), fatigue crack growth (`fatigue.ts`, Paris law) and bone and implant stiffness (`implant.ts`, stress shielding
+  by load share; `#/tools/bone-implant`). Tool ids are `TOOL_IDS` in `progress.ts` (the Full toolkit badge needs all). Charts measure their width (`useWidth`) so SVG text
   stays at real size (at least 12px).
 - Routing (`src/game/route.ts`): every screen has a hash address (`#/home`, `#/library/chapter/<id>`,
   `#/tools/phase/fe-c`, `#/practice/<skill>`, …); `parseHash`/`toHash` round-trip (tested). Back/Forward work;

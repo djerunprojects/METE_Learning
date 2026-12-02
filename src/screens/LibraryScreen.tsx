@@ -32,6 +32,7 @@ import { StressStrainTool } from './tools/StressStrainTool'
 import { UnitCellTool } from './tools/UnitCellTool'
 import { DiffusionTool } from './tools/DiffusionTool'
 import { CompositeTool } from './tools/CompositeTool'
+import { BoneTool } from './tools/BoneTool'
 import { EllinghamTool } from './tools/EllinghamTool'
 import { FatigueTool } from './tools/FatigueTool'
 import { JominyTool } from './tools/JominyTool'
@@ -63,6 +64,7 @@ export type LibraryView =
   | { kind: 'jominy' }
   | { kind: 'xrd' }
   | { kind: 'fatigue' }
+  | { kind: 'bone' }
 
 type LibraryState = Progress['library']
 type Toggle = (list: keyof LibraryState, id: string) => void
@@ -588,6 +590,7 @@ export default function LibraryScreen({
   if (view.kind === 'ellingham') return <EllinghamTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ellingham')} />
   if (view.kind === 'jominy') return <JominyTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('jominy')} />
   if (view.kind === 'xrd') return <XrdTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('xrd')} />
+  if (view.kind === 'bone') return <BoneTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('bone')} />
   if (view.kind === 'fatigue') return <FatigueTool onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('fatigue')} />
   if (view.kind === 'ttt') return <TttExplorer onBack={toTools} onOpenChapter={openChapter} onUse={() => onUseTool('ttt')} />
   if (view.kind === 'cases') return <CaseList done={casesDone} onOpen={(id) => onView({ kind: 'case', id })} />

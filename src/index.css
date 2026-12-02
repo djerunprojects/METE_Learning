@@ -7548,3 +7548,49 @@ h1[tabindex='-1']:focus {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---- Bone and implant stiffness tool ---- */
+
+.stiff-band {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.stiff-label {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.stiff-label.is-selected,
+.stiff-label.is-bone {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.stiff-bar {
+  fill: var(--border);
+}
+
+.stiff-bar.is-bone,
+.stiff-bar.is-bone-other {
+  fill: var(--accent);
+}
+
+.stiff-bar.is-bone-other {
+  opacity: 0.5;
+}
+
+.stiff-bar.is-selected {
+  fill: var(--primary);
+}
+
+.ss-facts .risk {
+  font-weight: 800;
+}
+
+.ss-facts .risk.is-high {
+  color: var(--bad);
+}
+
+.ss-facts .risk.is-low {
+  color: var(--good);
+}
