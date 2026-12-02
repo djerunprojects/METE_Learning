@@ -161,8 +161,10 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Content is based on standard textbooks (Callister & Rethwisch, Askeland, Porter & Easterling, Dieter, Cullity);
   each question file names its sources. Every skill with content needs at least 10 questions.
   Every skill has at least 35 questions (checked by the tests). The `deep-*.ts` files hold the second wave of questions
-  per branch (ids `dp-…`). The 91-skill tree includes 11 newer skills whose lessons, chapters and questions live in `new-skills*.ts` files (`lessons/`, `library/`, `questions/new-skills-a/b/c.ts`); newer Biomaterials skills (Joint Replacement & Wear, Cardiovascular Devices, Dental Materials, Biomedical Polymers & Hydrogels) live in `bio-plus*.ts` files. The version 2.2 skills (Steels & Cast Irons, Surface Hardening,
-  Non-ferrous Extraction, Corrosion Kinetics & Polarization, Mechanical Behavior of Ceramics) live in `plus-skills*.ts`
+  per branch (ids `dp-…`). The 96-skill tree includes 11 newer skills whose lessons, chapters and questions live in `new-skills*.ts` files (`lessons/`, `library/`, `questions/new-skills-a/b/c.ts`); newer Biomaterials skills (Joint Replacement & Wear, Cardiovascular Devices, Dental Materials, Biomedical Polymers & Hydrogels) live in `bio-plus*.ts` files. The version 2.2 skills (Steels & Cast Irons, Surface Hardening,
+  Non-ferrous Extraction, Corrosion Kinetics & Polarization, Mechanical Behavior of Ceramics, Metallography & Sample
+  Preparation, Transmission Electron Microscopy, Ternary Phase Diagrams, Polymerization, Dielectric, Piezo- & Ferroelectric
+  Materials) live in `plus-skills*.ts`
   files (`lessons/`, `library/`, `questions/`), with their diagrams in `ui/diagramArtPlus.tsx`; each new skill sits at the
   end of its branch so existing unlocks do not change.
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:

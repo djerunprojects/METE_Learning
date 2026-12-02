@@ -84,6 +84,7 @@ export const nodes: SkillNode[] = [
     { id: 'fe-c-diagram', title: 'The Fe–C Diagram', summary: 'Ferrite, austenite, cementite, pearlite and the eutectoid.' },
     { id: 'solid-solutions-mixing', title: 'Solid Solutions & Mixing', summary: 'Hume-Rothery rules, mixing energy, miscibility gaps and ordering.' },
     { id: 'ellingham-diagrams', title: 'Ellingham Diagrams', summary: 'Oxide stability against temperature and which metals reduce which oxides.' },
+    { id: 'ternary-phase-diagrams', title: 'Ternary Phase Diagrams', summary: 'The Gibbs triangle, isothermal sections, tie triangles and liquidus projections.', also: ['phase-diagrams'] },
   ]),
   ...chain('kinetics', fromRoot, [
     { id: 'diffusion', title: 'Diffusion', summary: "Fick's laws, diffusion mechanisms and temperature dependence." },
@@ -104,6 +105,8 @@ export const nodes: SkillNode[] = [
     { id: 'mechanical-testing', title: 'Mechanical Testing', summary: 'Tensile, hardness and impact tests and what they measure.', also: ['stress-strain'] },
     { id: 'spectroscopy', title: 'Spectroscopy (EDS, XRF, XPS)', summary: 'Finding out which elements are present, and where, from emitted X-rays and electrons.' },
     { id: 'thermal-analysis', title: 'Thermal Analysis (DSC, TGA, DMA)', summary: 'Measuring transitions, reactions and stiffness as temperature changes.' },
+    { id: 'metallography', title: 'Metallography & Sample Preparation', summary: 'Sectioning, mounting, polishing and etching, and reading what a micrograph shows.' },
+    { id: 'tem', title: 'Transmission Electron Microscopy', summary: 'Thin foils, diffraction contrast and seeing dislocations and precipitates.', also: ['xrd'] },
   ]),
 
   // ---- Layer 2: Disciplines ----
@@ -141,6 +144,7 @@ export const nodes: SkillNode[] = [
     { id: 'polymer-thermal', title: 'Thermal Behavior of Polymers', summary: 'Glass transition (Tg), melting (Tm), thermoplastics vs thermosets.' },
     { id: 'viscoelasticity', title: 'Viscoelasticity', summary: 'Time- and temperature-dependent behavior: creep and stress relaxation.', also: ['stress-strain'] },
     { id: 'polymer-processing', title: 'Polymer Processing', summary: 'Extrusion, injection molding and their effect on properties.' },
+    { id: 'polymerization', title: 'Polymerization', summary: 'Chain-growth and step-growth reactions and how they set molecular weight.' },
   ]),
   ...chain('composites', { allOf: ['polymer-structure', 'ceramic-structures'] }, [
     { id: 'matrix-reinforcement', title: 'Matrix & Reinforcement', summary: 'The roles of the matrix, the reinforcement and the interface.' },
@@ -160,6 +164,7 @@ export const nodes: SkillNode[] = [
     { id: 'semiconductors', title: 'Semiconductors', summary: 'Intrinsic vs extrinsic, doping and p–n junctions.' },
     { id: 'magnetic-materials', title: 'Magnetic Materials', summary: 'Ferromagnetism, domains, soft vs hard magnets.' },
     { id: 'optical-thermal', title: 'Optical & Thermal Properties', summary: 'Absorption, transparency, thermal expansion and conductivity.' },
+    { id: 'dielectrics-ferroelectrics', title: 'Dielectric, Piezo- & Ferroelectric Materials', summary: 'Polarization, capacitors, piezoelectric sensors and ferroelectric hysteresis.', also: ['electrical-properties'] },
   ]),
 
   // ---- Layer 3: Applications ----

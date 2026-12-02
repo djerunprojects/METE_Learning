@@ -172,6 +172,9 @@ export type DiagramId =
   | 'passivation_curve'
   | 'case_profile'
   | 'weibull_curves'
+  | 'tem_column'
+  | 'ternary_section'
+  | 'ferro_loop'
 
 // ---------------------------------------------------------------------------
 // Formulas — written once in `formulas.ts` and referenced by id from questions

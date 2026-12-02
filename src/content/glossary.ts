@@ -151,6 +151,18 @@ export const glossary: Record<string, string> = {
   EIS: 'Electrochemical Impedance Spectroscopy',
   SCE: 'Saturated Calomel Electrode',
   MOR: 'Modulus of Rupture',
+  SAED: 'Selected-Area Electron Diffraction',
+  STEM: 'Scanning Transmission Electron Microscopy',
+  HRTEM: 'High-Resolution Transmission Electron Microscopy',
+  EELS: 'Electron Energy-Loss Spectroscopy',
+  FIB: 'Focused Ion Beam',
+  HAADF: 'High-Angle Annular Dark-Field (imaging)',
+  SBS: 'Styrene–Butadiene–Styrene (block copolymer rubber)',
+  KNN: 'Potassium Sodium Niobate ((K,Na)NbO₃, a lead-free piezoceramic)',
+  BNT: 'Bismuth Sodium Titanate (a lead-free piezoceramic)',
+  PDI: 'Polydispersity Index',
+  PVDF: 'Polyvinylidene Fluoride',
+  MLCC: 'Multilayer Ceramic Capacitor',
   HRC: 'Hardness Rockwell C (Rockwell hardness, C scale)',
 }
 

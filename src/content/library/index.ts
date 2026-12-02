@@ -13,6 +13,7 @@ import { computational, nanomaterials, tribology } from './extra'
 import { newSkillChapters } from './new-skills'
 import { bioPlusChapters } from './bio-plus'
 import { plusSkillChaptersA } from './plus-skills-a'
+import { plusSkillChaptersB } from './plus-skills-b'
 
 /** Every Library chapter. Add new chapter files here. */
 export const chapterList: LibraryChapter[] = [
@@ -38,6 +39,7 @@ export const chapterList: LibraryChapter[] = [
   ...newSkillChapters,
   ...bioPlusChapters,
   ...plusSkillChaptersA,
+  ...plusSkillChaptersB,
 ]
 
 /** Library topics that are not branches of the skill tree. Add new topics here. */

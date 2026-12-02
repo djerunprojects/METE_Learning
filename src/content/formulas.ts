@@ -444,6 +444,47 @@ export const formulas: Record<string, FormulaDef> = {
       { symbol: 'm', name: 'Weibull modulus: higher means less scatter', unit: 'dimensionless' },
     ],
   },
+  'electron-wavelength': {
+    id: 'electron-wavelength',
+    name: 'Wavelength of an accelerated electron (non-relativistic)',
+    expression: '{λ} ≈ 1.226 / √{V}',
+    symbols: [
+      { symbol: 'λ', name: 'Electron wavelength', unit: 'nm' },
+      { symbol: 'V', name: 'Accelerating voltage', unit: 'V' },
+    ],
+  },
+  carothers: {
+    id: 'carothers',
+    name: 'Carothers equation (step-growth polymerization)',
+    expression: '{X_n} = 1 / (1 − {p})',
+    symbols: [
+      { symbol: 'X_n', name: 'Number-average degree of polymerization', unit: 'repeat units per chain' },
+      { symbol: 'p', name: 'Extent of reaction: fraction of functional groups that have reacted', unit: 'dimensionless' },
+    ],
+  },
+  capacitance: {
+    id: 'capacitance',
+    name: 'Capacitance of a parallel-plate capacitor',
+    expression: '{C} = {ε_r}{ε₀}{A} / {d}',
+    symbols: [
+      { symbol: 'C', name: 'Capacitance', unit: 'F' },
+      { symbol: 'ε_r', name: 'Dielectric constant (relative permittivity) of the material between the plates', unit: 'dimensionless' },
+      { symbol: 'ε₀', name: 'Permittivity of a vacuum, 8.85 × 10⁻¹²', unit: 'F/m' },
+      { symbol: 'A', name: 'Plate area', unit: 'm²' },
+      { symbol: 'd', name: 'Distance between the plates', unit: 'm' },
+    ],
+  },
+  'dielectric-polarization': {
+    id: 'dielectric-polarization',
+    name: 'Polarization of a linear dielectric',
+    expression: '{P} = {ε₀}({ε_r} − 1){E}',
+    symbols: [
+      { symbol: 'P', name: 'Polarization: dipole moment per unit volume', unit: 'C/m²' },
+      { symbol: 'ε₀', name: 'Permittivity of a vacuum', unit: 'F/m' },
+      { symbol: 'ε_r', name: 'Dielectric constant', unit: 'dimensionless' },
+      { symbol: 'E', name: 'Applied electric field', unit: 'V/m' },
+    ],
+  },
 }
 
 export interface ExprToken {

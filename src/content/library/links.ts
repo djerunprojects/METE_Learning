@@ -26,6 +26,8 @@ export const chapterMaterials: Record<string, string[]> = {
   'microscopy': ['steel-1020', 'cast-iron-ductile', 'steel-304'],
   'xrd': ['silicon', 'alumina', 'zirconia', 'glass-fused-silica'],
   'mechanical-testing': ['steel-a36', 'al-6061', 'steel-4140'],
+  'metallography': ['steel-1020', 'steel-1080', 'cast-iron-gray', 'cu-brass', 'al-a356'],
+  'tem': ['al-2024', 'ni-cmsx4', 'silicon', 'steel-maraging-300', 'steel-304'],
 
   // Physical metallurgy
   'strengthening-mechanisms': ['cu-brass', 'al-5083', 'al-7075', 'steel-dp600', 'hea-cantor'],
@@ -61,6 +63,7 @@ export const chapterMaterials: Record<string, string[]> = {
   'polymer-thermal': ['pmma', 'polycarbonate', 'pet', 'nylon-66', 'epoxy', 'pvc'],
   'viscoelasticity': ['natural-rubber', 'silicone-rubber', 'tpu', 'hdpe'],
   'polymer-processing': ['abs', 'pp', 'pet', 'pom', 'phenolic'],
+  'polymerization': ['hdpe', 'pp', 'pet', 'nylon-66', 'pmma', 'epoxy', 'polycarbonate'],
 
   // Composites
   'matrix-reinforcement': ['gfrp-ud', 'cfrp-ud', 'wc-co', 'concrete', 'fiber-e-glass', 'fiber-carbon'],
@@ -79,6 +82,7 @@ export const chapterMaterials: Record<string, string[]> = {
   'electrical-properties': ['cu-c11000', 'al-1350', 'silver', 'barium-titanate', 'pzt'],
   'semiconductors': ['silicon', 'gallium-arsenide', 'aluminum-nitride'],
   'magnetic-materials': ['steel-electrical', 'permalloy', 'ndfeb', 'ferrite-mnzn'],
+  'dielectrics-ferroelectrics': ['barium-titanate', 'pzt', 'alumina', 'pvdf', 'glass-fused-silica'],
   'optical-thermal': ['glass-fused-silica', 'sapphire', 'spinel', 'invar-36', 'diamond-cvd', 'aluminum-nitride'],
 
   // Biomaterials
@@ -133,6 +137,7 @@ export const chapterMaterials: Record<string, string[]> = {
   'materials-data-units': ['steel-1020', 'al-6061', 'hdpe', 'alumina', 'cfrp-ud'],
   'solid-solutions-mixing': ['cu-brass', 'cu-c11000', 'al-3003', 'ni-cmsx4'],
   'ellingham-diagrams': ['alumina', 'cu-c11000', 'ti-grade2', 'mg-az31'],
+  'ternary-phase-diagrams': ['steel-304', 'solder-sac305', 'ni-718', 'hea-cantor', 'fireclay-brick'],
   'recovery-recrystallization': ['cu-c11000', 'al-1100', 'al-3003', 'steel-1020'],
   'martensitic-transformations': ['steel-1080', 'steel-4140', 'nitinol', 'zirconia', 'steel-52100'],
   'spectroscopy': ['steel-304', 'cu-brass', 'al-6061', 'silicon'],

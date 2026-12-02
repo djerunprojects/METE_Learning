@@ -377,6 +377,28 @@ export const photos = {
     license: CC_NC_SA,
     licenseUrl: CC_NC_SA_URL,
   },
+  tem_steel_doitpoms_772: {
+    id: 'tem_steel_doitpoms_772',
+    file: 'micrographs/tem-recrystallized-steel.webp',
+    alt: 'Transmission electron micrograph of a thin metal foil (scale bar 1 µm).',
+    shows: '302 austenitic stainless steel, cold rolled and annealed 1 h at 704 °C: a recrystallized grain with an annealing twin, nearly free of dislocations, in a heavily dislocated deformed matrix',
+    author: 'Prof H K D H Bhadeshia',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=772',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  tem_superalloy_doitpoms_723: {
+    id: 'tem_superalloy_doitpoms_723',
+    file: 'micrographs/tem-superalloy-dislocations.webp',
+    alt: 'Transmission electron micrograph of a thin metal foil (scale bar 200 nm).',
+    shows: 'Crept single-crystal Ni-base superalloy, two-beam bright-field TEM: dislocation networks between the γ′ precipitates',
+    author: 'A C Yeh',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=723',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof photos

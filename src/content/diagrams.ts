@@ -274,6 +274,41 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'low_m', label: 'Shallow curve: low Weibull modulus (wide scatter)' },
     ],
   },
+  tem_column: {
+    id: 'tem_column',
+    title: 'Sketch of a transmission electron microscope column, with electron paths (top to bottom)',
+    regions: [
+      { id: 'gun', label: 'Electron gun' },
+      { id: 'condenser', label: 'Condenser lens' },
+      { id: 'specimen', label: 'Thin specimen' },
+      { id: 'objective', label: 'Objective lens' },
+      { id: 'aperture', label: 'Objective aperture' },
+      { id: 'projector', label: 'Projector lens' },
+      { id: 'screen', label: 'Viewing screen or camera' },
+    ],
+  },
+  ternary_section: {
+    id: 'ternary_section',
+    title: 'Schematic isothermal section of a ternary system with components X (top), Y (left) and Z (right); dashed: tie lines',
+    regions: [
+      { id: 'alpha', label: 'α (X-rich solid solution)' },
+      { id: 'beta', label: 'β (Y-rich solid solution)' },
+      { id: 'gamma', label: 'γ (Z-rich solid solution)' },
+      { id: 'alpha_beta', label: 'α + β' },
+      { id: 'alpha_gamma', label: 'α + γ' },
+      { id: 'beta_gamma', label: 'β + γ' },
+      { id: 'three_phase', label: 'α + β + γ (three-phase tie triangle)' },
+    ],
+  },
+  ferro_loop: {
+    id: 'ferro_loop',
+    title: 'Hysteresis loop of a ferroelectric: polarization against applied electric field (schematic)',
+    regions: [
+      { id: 'saturation', label: 'Saturation polarization' },
+      { id: 'remanent', label: 'Remanent polarization (field removed)' },
+      { id: 'coercive', label: 'Coercive field (polarization switched to zero)' },
+    ],
+  },
   curve_families: {
     id: 'curve_families',
     title: 'Four tensile stress–strain curves, A to D (schematic, same axes)',

@@ -47,6 +47,8 @@ import { bioPlusA } from './bio-plus-a'
 import { bioPlusB } from './bio-plus-b'
 import { plusSkillsA } from './plus-skills-a'
 import { plusSkillsB } from './plus-skills-b'
+import { plusSkillsC } from './plus-skills-c'
+import { plusSkillsD } from './plus-skills-d'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -98,4 +100,6 @@ export const questions: Question[] = [
   ...bioPlusB,
   ...plusSkillsA,
   ...plusSkillsB,
+  ...plusSkillsC,
+  ...plusSkillsD,
 ]

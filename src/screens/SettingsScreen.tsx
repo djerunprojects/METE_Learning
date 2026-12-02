@@ -16,8 +16,9 @@ const WHATS_NEW: { version: string; items: string[] }[] = [
   {
     version: '2.2',
     items: [
-      'Five new skills: Steels & Cast Irons, Surface Hardening, Non-ferrous Extraction, Corrosion Kinetics & Polarization, and Mechanical Behavior of Ceramics.',
-      'New diagrams: Evans and passivation curves, a case-hardness profile and Weibull failure curves.',
+      'Ten new skills: Steels & Cast Irons, Surface Hardening, Non-ferrous Extraction, Corrosion Kinetics & Polarization, Mechanical Behavior of Ceramics, Metallography & Sample Preparation, Transmission Electron Microscopy, Ternary Phase Diagrams, Polymerization, and Dielectric, Piezo- & Ferroelectric Materials.',
+      'New diagrams: Evans and passivation curves, a case-hardness profile, Weibull curves, a TEM column, a ternary section and a ferroelectric hysteresis loop.',
+      'Two real TEM micrographs: a recrystallized stainless steel grain and dislocation networks in a crept superalloy.',
     ],
   },
   {
