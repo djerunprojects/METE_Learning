@@ -7171,3 +7171,10 @@ h1[tabindex='-1']:focus {
   align-items: center;
   min-height: 44px;
 }
+
+.photo-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}

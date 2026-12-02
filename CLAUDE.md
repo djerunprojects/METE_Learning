@@ -52,7 +52,7 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
     Read and bookmarked chapters are saved in progress (`progress.library`).
     `library/links.ts` links chapters to encyclopedia materials (shown both ways); `library/glossaryPage.ts`
     builds the A–Z Glossary from `glossary.ts` acronyms and chapter key terms.
-    `library/cases-*.ts`: 20 interactive case studies (evidence → one correct option per step → conclusion);
+    `library/cases-*.ts`: 22 interactive case studies (steps may show a `diagram` or a real `photo`) (evidence → one correct option per step → conclusion);
     finishing a case the first time gives 30 XP (`applyCase`, `progress.cases`).
     `library/papers.ts`: 100 landmark papers (bibliographic data verified against Crossref; check any new DOI the
     same way before adding it) and `library/journals.ts`: major journals. Papers show on their chapters too.

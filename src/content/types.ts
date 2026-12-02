@@ -269,6 +269,8 @@ export interface CaseStep {
   evidence: string[]
   /** Optional sketch or chart shown with the evidence. */
   diagram?: DiagramId
+  /** Optional real micrograph shown with the evidence (an id from `photos.ts`). */
+  photo?: PhotoId
   question: string
   /** Exactly one option is correct. */
   options: CaseOption[]

@@ -361,8 +361,8 @@ describe('library links and glossary', () => {
 describe('case studies', () => {
   const entryIds = new Set(libraryEntries.map((e) => e.id))
 
-  it('has 20 cases with unique ids and 5–8 steps each', () => {
-    expect(caseStudies.length).toBe(20)
+  it('has 22 cases with unique ids and 5–8 steps each', () => {
+    expect(caseStudies.length).toBe(22)
     expect(new Set(caseStudies.map((c) => c.id)).size).toBe(caseStudies.length)
     for (const c of caseStudies) {
       expect(c.steps.length, c.id).toBeGreaterThanOrEqual(5)

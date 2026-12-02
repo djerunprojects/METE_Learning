@@ -9,10 +9,19 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '1.9'
+export const APP_VERSION = '2.0'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '2.0',
+    items: [
+      'Real micrographs in questions (steels, cast irons, fractures, polymers, composites), each credited, and a Micrograph gallery in the Library.',
+      'Read-the-chart questions on tensile curves, XRD patterns and DSC curves, and a tap-the-defect lattice.',
+      'Two new case studies built around real fracture and cast iron micrographs.',
+      'A bottom tab bar on phones, a list view for the tree, a welcome tour, a results recap and better search.',
+    ],
+  },
   {
     version: '1.9',
     items: [

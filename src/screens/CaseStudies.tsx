@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PhotoFigure } from '../ui/PhotoFigure'
 import { entryById } from '../content/library'
 import { caseStudies } from '../content/library/cases'
 import type { CaseStudy } from '../content'
@@ -198,6 +199,7 @@ export function CasePlayer({
           <LessonText body={step.evidence} />
         </div>
         {step.diagram && <RegionDiagram diagram={step.diagram} selected={null} onSelect={() => {}} checked={false} answer="" chart />}
+        {step.photo && <PhotoFigure id={step.photo} />}
       </div>
       <h2 className="case-question">
         <RichText text={step.question} />

@@ -19,6 +19,7 @@ const pd = forNode('phase-diagrams')
 const ps = forNode('polymer-structure')
 const fcx = forNode('fiber-composites')
 const sn = forNode('sintering')
+const TREAT = ['Slow furnace cooling (annealing)', 'Water quenching', 'Austempering (isothermal hold)', 'Long anneal of white iron']
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -101,4 +102,12 @@ export const microQuestions: Question[] = [
   sn.im('mi-29', 'The particles here joined but the pores stayed open. What would help the compact become denser?', 'sintering_doitpoms_628',
     ['Higher temperature or finer powder', 'Lower temperature and a shorter time', 'Coarser particles with less contact', 'Cooling the powder before heating it'], 0,
     'Densification needs grain-boundary and lattice diffusion, which speed up at higher temperature, and finer powders have more surface energy to drive it. Pressure (hot pressing) also helps.'),
+  ht.im('mi-30', 'Which heat treatment most likely produced this steel structure?', 'pearlite_doitpoms_14', TREAT, 0,
+    'Coarse lamellar **pearlite** forms when austenite transforms slowly near the eutectoid temperature, as in a full anneal with furnace cooling.'),
+  ht.im('mi-31', 'Which heat treatment most likely produced this structure?', 'martensite_doitpoms_45', TREAT, 1,
+    'Martensite plates form only when austenite is cooled fast enough to miss the pearlite and bainite noses, as in a **quench**.'),
+  ht.im('mi-32', 'Which heat treatment most likely produced this steel structure?', 'bainite_doitpoms_135', TREAT, 2,
+    'Bainite forms during an **isothermal hold** between the pearlite and martensite ranges (austempering), here at 250 °C.'),
+  ht.im('mi-33', 'Which treatment most likely produced this cast iron?', 'malleable_doitpoms_795', TREAT, 3,
+    'Temper-carbon rosettes form when cementite in **white iron** breaks down into graphite during a long anneal, which makes malleable iron.'),
 ]
