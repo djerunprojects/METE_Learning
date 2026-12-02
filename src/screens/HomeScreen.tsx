@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { branches, nodes } from '../content'
 import { facts } from '../content/facts'
 import { courseById } from '../content/courses'
@@ -6,7 +7,8 @@ import { courseProgress, nextCourseSkill } from '../game/courses'
 import { layerProgress, nextFactIndex, nextStep, weakestSkill } from '../game/home'
 import { levelInfo } from '../game/levels'
 import { band } from '../game/proficiency'
-import { currentStreak, DAILY_GOALS, sessionsToday } from '../game/progress'
+import { currentStreak, DAILY_GOALS, dayKey, sessionsToday } from '../game/progress'
+import { firstTimeToday } from '../ui/motion'
 import type { DailyGoal, Progress } from '../game/progress'
 import type { Tab } from '../ui/PlayerBar'
 import { Icon } from '../ui/Icon'
@@ -61,7 +63,7 @@ function LevelRing({ level, frac }: { level: number; frac: number }) {
   return (
     <svg className="level-ring" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label={`Level ${level}, ${Math.round(frac * 100)}% of the way to the next level`}>
       <circle cx="32" cy="32" r={r} className="goal-ring-track" />
-      <circle cx="32" cy="32" r={r} className="level-ring-fill" strokeDasharray={`${Math.min(1, frac) * c} ${c}`} transform="rotate(-90 32 32)" />
+      <circle cx="32" cy="32" r={r} className="level-ring-fill" style={{ '--c': c } as CSSProperties} strokeDasharray={`${Math.min(1, frac) * c} ${c}`} transform="rotate(-90 32 32)" />
       <text x="32" y="28" textAnchor="middle" className="level-ring-label">
         LEVEL
       </text>
@@ -77,10 +79,12 @@ function GoalRing({ done, goal }: { done: number; goal: number }) {
   const r = 34
   const c = 2 * Math.PI * r
   const frac = Math.min(1, done / goal)
+  // A one-off flourish the first time Home is shown after reaching today's goal.
+  const [celebrate] = useState(() => done >= goal && firstTimeToday('goal', dayKey(new Date())))
   return (
-    <svg className="goal-ring" viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+    <svg className={`goal-ring${celebrate ? ' is-celebrate' : ''}`} viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
       <circle cx="42" cy="42" r={r} className="goal-ring-track" />
-      <circle cx="42" cy="42" r={r} className="goal-ring-fill" strokeDasharray={`${frac * c} ${c}`} transform="rotate(-90 42 42)" />
+      <circle cx="42" cy="42" r={r} className="goal-ring-fill" style={{ '--c': c } as CSSProperties} strokeDasharray={`${frac * c} ${c}`} transform="rotate(-90 42 42)" />
       <text x="42" y="47" textAnchor="middle" className="goal-ring-text">
         {Math.min(done, 99)}/{goal}
       </text>

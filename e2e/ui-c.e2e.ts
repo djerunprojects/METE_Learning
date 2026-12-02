@@ -90,4 +90,17 @@ test.describe('Reading, tools and details', () => {
     await expect(page.locator('.feedback')).toContainText(/correct/i)
     await expect(page.locator('.matching-col').nth(0).locator('.match-item.is-correct')).toHaveCount(5)
   })
+  test('motion: tab highlight slides, and nothing animates with reduced motion', async ({ page, isMobile }) => {
+    await fresh(page)
+    await page.goto('/#/home')
+    if (isMobile) {
+      const ind = page.locator('.bottom-indicator')
+      await expect(ind).toBeVisible()
+      expect(await ind.evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0.26s')
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#/library')
+    await expect(page.locator('.topic-grid > *').first()).toBeVisible()
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  })
 })

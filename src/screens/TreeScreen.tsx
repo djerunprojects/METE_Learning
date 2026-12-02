@@ -45,6 +45,21 @@ function StatusIcon({ status }: { status: ReturnType<typeof nodeStatus> }) {
   )
 }
 
+const SEEN_KEY = 'mete-learning-seen-unlocked'
+/** Skills unlocked since the tree was last shown on this device (glow once). Empty on the first visit. */
+let fresh = new Set<string>()
+function updateFresh(ranks: Record<string, Rank>) {
+  const open = nodes.filter((n) => nodeStatus(n, ranks) !== 'locked').map((n) => n.id)
+  try {
+    const raw = localStorage.getItem(SEEN_KEY)
+    const seen = new Set<string>(raw ? (JSON.parse(raw) as string[]) : open)
+    fresh = new Set(open.filter((id) => !seen.has(id)))
+    localStorage.setItem(SEEN_KEY, JSON.stringify(open))
+  } catch {
+    fresh = new Set()
+  }
+}
+
 function NodeTile({ node, ranks, onOpen }: { node: SkillNode; ranks: Record<string, Rank>; onOpen: () => void }) {
   const status = nodeStatus(node, ranks)
   const rank = ranks[node.id] ?? 0
@@ -54,7 +69,7 @@ function NodeTile({ node, ranks, onOpen }: { node: SkillNode; ranks: Record<stri
   return (
     <button
       type="button"
-      className={`node status-${status}${soon ? ' is-soon' : ''}`}
+      className={`node status-${status}${soon ? ' is-soon' : ''}${fresh.has(node.id) ? ' is-new' : ''}`}
       onClick={onOpen}
       aria-label={`${node.title}: ${status}${soon ? ', lessons coming soon' : ''}`}
     >
@@ -135,7 +150,7 @@ function SkillRow({ node, ranks, next, onOpen }: { node: SkillNode; ranks: Recor
   const label = status === 'locked' ? 'Locked' : status === 'available' ? 'Ready' : status === 'learned' ? 'Learned' : 'Mastered'
   return (
     <li>
-      <button type="button" className={`tree-row status-${status}${next ? ' is-next' : ''}`} onClick={onOpen}>
+      <button type="button" className={`tree-row status-${status}${next ? ' is-next' : ''}${fresh.has(node.id) ? ' is-new' : ''}`} onClick={onOpen}>
         <StatusIcon status={status} />
         <span className="tree-row-body">
           <span className="node-title">
@@ -205,6 +220,7 @@ export function TreeScreen({
   onCourses: () => void
 }) {
   const [openId, setOpenId] = useState<string | null>(null)
+  useState(() => updateFresh(progress.ranks))
   const [layout, setLayoutState] = useState<Layout>(initialLayout)
   const setLayout = (l: Layout) => {
     setLayoutState(l)

@@ -124,6 +124,12 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   appears on Tab. Quizzes and mock exams take keyboard shortcuts (`ui/quizKeys.ts`: 1–9 pick by visible position,
   Enter checks/continues, F flags in mock exams; hint shown only on fine-pointer devices). Pages and questions fade
   in (160ms) and answers pop slightly, only when the user allows motion.
+- Celebrations (end of `index.css`, all off for reduced motion; `ui/motion.ts`): XP counts up on Results
+  (`useCountUp`), the level badge glows and the streak flame flickers when they rise while the app is open (key remount +
+  `is-up`), badge toasts pulse their ring, the correct-answer check draws itself and wrong picks shake, progress bars and
+  rings fill when shown (`--c` = ring circumference), the daily goal ring celebrates once a day (`firstTimeToday`),
+  newly unlocked tree skills glow once (`mete-learning-seen-unlocked`) and "Up next" pulses, card lists stagger in, and the
+  phone tab highlight (`.bottom-indicator`) slides between tabs.
 - Learning loop: on phones (≤700px) quiz feedback is a bottom sheet (fixed, slides up; page animations use fill-mode
   `backwards` so no transform stays on `main` and breaks `position: fixed`). Results list missed questions ("To review",
   `ui/answerText.ts`) with "Practice these again" (a review of just those, `reviewOnly` in `App.tsx`). Lesson cards

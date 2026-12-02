@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { levelInfo } from '../game/levels'
 import { Icon } from './Icon'
 
@@ -21,10 +22,12 @@ export function PlayerBar({
   onSearch: () => void
 }) {
   const lvl = levelInfo(xp)
+  // Values at app start: the badge and flame only celebrate increases that happen while the app is open.
+  const [start] = useState(() => ({ level: lvl.level, streak }))
   return (
     <header className="player-bar">
       <div className="player-bar-inner">
-        <div className="level-badge" aria-label={`Level ${lvl.level}`}>
+        <div key={lvl.level} className={`level-badge${lvl.level > start.level ? ' is-up' : ''}`} aria-label={`Level ${lvl.level}`}>
           <span className="level-label">LEVEL</span>
           {lvl.level}
         </div>
@@ -46,7 +49,7 @@ export function PlayerBar({
             <div className="xp-fill" style={{ width: `${(lvl.current / lvl.needed) * 100}%` }} />
           </div>
         </div>
-        <div className={`streak${streak > 0 ? ' is-on' : ''}`} aria-label={`${streak} day streak`}>
+        <div key={streak} className={`streak${streak > 0 ? ' is-on' : ''}${streak > start.streak ? ' is-up' : ''}`} aria-label={`${streak} day streak`}>
           <Icon name="flame" size={18} /> {streak}
           <span className="streak-label">day{streak === 1 ? '' : 's'}</span>
         </div>
@@ -129,6 +132,11 @@ export function BottomNav({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void })
         </div>
       )}
       <nav className="bottom-nav" aria-label="Sections (phone)">
+        <span
+          className="bottom-indicator"
+          aria-hidden="true"
+          style={{ '--i': open || moreActive ? 4 : Math.max(0, ['home', 'tree', 'skills', 'library'].indexOf(tab)) } as CSSProperties}
+        />
         {item('home', 'Home', 'home')}
         {item('tree', 'Tree', 'tree')}
         {item('skills', 'Skills', 'award')}

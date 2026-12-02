@@ -7190,3 +7190,217 @@ h1[tabindex='-1']:focus {
   align-items: center;
   column-gap: 12px;
 }
+
+/* ==========================================================================
+   Celebrations and progress motion. Everything here is off for reduced motion
+   (the global rule above), and each animation runs once.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* XP bar in the header fills smoothly. */
+  .xp-fill {
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Level up: the badge grows and glows. */
+  .level-badge.is-up {
+    animation: level-up 900ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Streak went up: the flame flickers. */
+  .streak.is-up svg {
+    transform-origin: 50% 90%;
+    animation: flame-flicker 900ms ease-in-out;
+  }
+
+  /* Badge toast: the tier ring pulses outward. */
+  .badge-toast .badge {
+    animation:
+      badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      ring-pulse 900ms 250ms ease-out;
+  }
+
+  /* Answer feedback: the check mark draws itself; a wrong pick shakes gently. */
+  .feedback.is-correct .feedback-title svg :is(path, polyline, line) {
+    stroke-dasharray: 32;
+    animation: draw-line 380ms 60ms ease-out backwards;
+  }
+  .choice.is-wrong {
+    animation: shake 320ms ease-in-out;
+  }
+
+  /* Progress bars and rings fill up when shown. */
+  .home-bar > span {
+    transform-origin: left center;
+    animation: bar-grow 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .goal-ring-fill,
+  .level-ring-fill {
+    animation: ring-fill 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Daily goal reached: one flourish. */
+  .goal-ring.is-celebrate {
+    animation: goal-flourish 900ms 600ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  /* Skill tree: newly unlocked skills glow once; the next skill pulses once. */
+  .node.is-new,
+  .tree-row.is-new {
+    animation: unlock-glow 1600ms ease-out;
+  }
+  .tree-row.is-next {
+    animation: next-pulse 1200ms 300ms ease-out;
+  }
+
+  /* Card lists come in one after another. */
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > * {
+    animation: page-in 260ms ease-out backwards;
+  }
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > :nth-child(5) {
+    animation-delay: 160ms;
+  }
+  :is(.home-picks, .chapter-list, .topic-grid, .tools-grid, .gallery-grid, .course-grid, .skill-list) > :nth-child(n + 6) {
+    animation-delay: 200ms;
+  }
+
+  /* Phone tab bar: the highlight slides between tabs; the More sheet eases up. */
+  .bottom-indicator {
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bottom-sheet {
+    animation: sheet-up 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    isolation: isolate;
+  }
+  .bottom-indicator {
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 5);
+    height: 52px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    transform: translateX(calc(var(--i, 0) * 100%));
+  }
+  .bottom-nav .bottom-tab.is-active {
+    background: transparent;
+  }
+}
+
+.bottom-indicator {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .bottom-indicator {
+    display: block;
+  }
+}
+
+@keyframes level-up {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  40% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@keyframes flame-flicker {
+  20% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  45% {
+    transform: scale(0.95) rotate(5deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}
+
+@keyframes ring-pulse {
+  from {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 32;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dasharray: 0 var(--c);
+  }
+}
+
+@keyframes goal-flourish {
+  40% {
+    transform: scale(1.12) rotate(8deg);
+  }
+  70% {
+    transform: scale(0.97) rotate(-2deg);
+  }
+}
+
+@keyframes unlock-glow {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
+@keyframes next-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}

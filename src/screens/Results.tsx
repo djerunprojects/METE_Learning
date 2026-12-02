@@ -5,6 +5,7 @@ import { RichText } from '../ui/RichText'
 import { XP_PER_CORRECT } from '../game/scoring'
 import type { LessonOutcome } from '../game/scoring'
 import { Icon } from '../ui/Icon'
+import { useCountUp } from '../ui/motion'
 
 function headline(o: LessonOutcome) {
   if (o.newRank === 2 && o.previousRank < 2) return { title: 'Mastered!', icon: 'award' }
@@ -51,6 +52,7 @@ export function Results({
   onPracticeMissed?: () => void
 }) {
   const h = headline(outcome)
+  const xp = useCountUp(outcome.xp)
   return (
     <main className="results">
       <div className={`results-badge${outcome.passed ? ' is-pass' : ''}`} aria-hidden="true">
@@ -71,7 +73,7 @@ export function Results({
           <div className="stat-label">Accuracy</div>
         </div>
         <div className="stat">
-          <div className="stat-value">+{outcome.xp}</div>
+          <div className="stat-value" aria-label={`+${outcome.xp}`}>+{xp}</div>
           <div className="stat-label">XP{outcome.xp > outcome.correct * XP_PER_CORRECT ? ' (perfect bonus)' : ''}</div>
         </div>
       </div>
