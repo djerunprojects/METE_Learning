@@ -12,6 +12,8 @@ const xr = forNode('xrd')
 const X = 'xrd_patterns'
 const pt = forNode('polymer-thermal')
 const D = 'dsc_curve'
+const dd = forNode('defects-dislocations')
+const PD = 'point_defects'
 const ABC = ['Feature A', 'Feature B', 'Feature C', 'None of them']
 
 const C = 'curve_families'
@@ -59,4 +61,14 @@ export const curveQuestions: Question[] = [
   pt.ch('cv-16', 'If this polymer were cooled slowly instead of quenched, what would change on this curve?', D,
     ['Peak B would shrink or vanish', 'Peak C would disappear completely', 'Step A would become a sharp peak', 'Nothing would change at all'], 0,
     'Slow cooling lets the polymer crystallize during cooling, so little amorphous material is left to cold-crystallize on reheating: **peak B shrinks**. Melting (C) remains.'),
+  dd.pr('cv-17', 'Tap the vacancy.', PD, 'vacancy',
+    'A **vacancy** is a lattice site with its atom missing. Vacancies are always present above 0 K and let atoms diffuse by hopping into them.'),
+  dd.pr('cv-18', 'Tap the interstitial atom.', PD, 'interstitial',
+    'An **interstitial** atom sits in the gap between regular sites. Small atoms such as C, N and H in iron take these positions.'),
+  dd.pr('cv-19', 'Tap the substitutional impurity atom.', PD, 'substitutional',
+    'A **substitutional** atom replaces a host atom on a regular site. A size mismatch strains the lattice around it, which is the basis of solid-solution strengthening.'),
+  dd.pr('cv-20', 'Tap the core of the edge dislocation.', PD, 'dislocation',
+    'Above the core the crystal has one more column of atoms than below it: an **extra half-plane** that ends inside the crystal. Its edge is the dislocation line.'),
+  dd.mc('cv-21', 'Which of these defects is a line defect?', ['Edge dislocation', 'Vacancy', 'Interstitial atom', 'Substitutional atom'], 0,
+    'Point defects (vacancies, interstitials, substitutional atoms) affect one site. A **dislocation** runs along a line through the crystal.'),
 ]

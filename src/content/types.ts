@@ -142,6 +142,7 @@ export type DiagramId =
   | 'curve_families'
   | 'xrd_patterns'
   | 'dsc_curve'
+  | 'point_defects'
   | 'stress_strain_ductile'
   | 'binary_eutectic'
   | 'fe_c_steel'

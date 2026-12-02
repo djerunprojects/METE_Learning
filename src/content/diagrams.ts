@@ -253,5 +253,15 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
     title: 'DSC heating curve of a quenched semicrystalline polymer, with features A, B and C (schematic)',
     regions: [{ id: 'field', label: 'Whole chart' }],
   },
+  point_defects: {
+    id: 'point_defects',
+    title: 'Sketch: crystal lattices with defects (left: a square lattice; right: a lattice with an extra half-plane)',
+    regions: [
+      { id: 'vacancy', label: 'Vacancy (empty lattice site)' },
+      { id: 'interstitial', label: 'Interstitial atom (small atom between sites)' },
+      { id: 'substitutional', label: 'Substitutional atom (larger atom on a lattice site)' },
+      { id: 'dislocation', label: 'Edge dislocation core (end of the extra half-plane)' },
+    ],
+  },
 }
 

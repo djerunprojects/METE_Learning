@@ -1,5 +1,7 @@
 import type { DiagramArt } from './diagramArt'
 
+const ring = (cx: number, cy: number, r: number) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`
+
 // Chart: four schematic tensile curves (A–D) for "name the material" questions. Shapes follow Callister & Rethwisch
 // (ch. 6 and 15): brittle ceramic, ductile metal, thermoplastic that necks and cold-draws, elastomer.
 
@@ -55,6 +57,34 @@ export const curveDiagramArt = {
       </>
     ),
   },
+  // Lattice sketch: left, a square lattice with a vacancy, an interstitial atom and a larger substitutional atom;
+  // right, an edge dislocation (an extra half-plane of atoms ending in the middle of the crystal).
+  point_defects: {
+    viewBox: '0 0 400 260',
+    regions: [
+      { id: 'vacancy', d: ring(130, 100, 15), label: [145, 115] },
+      { id: 'interstitial', d: ring(55, 175, 11), label: [55, 205] },
+      { id: 'substitutional', d: ring(100, 190, 16), label: [115, 205] },
+      { id: 'dislocation', d: ring(280, 145, 20), label: [306, 150] },
+    ],
+    overlay: (
+      <>
+        {[40, 70, 100, 130, 160].flatMap((x) =>
+          [40, 70, 100, 130, 160, 190, 220]
+            .filter((y) => !(x === 130 && y === 100) && !(x === 100 && y === 190))
+            .map((y) => <circle key={`l${x}-${y}`} cx={x} cy={y} r={9} className="sketch-outline is-thin" />),
+        )}
+        <circle cx={55} cy={175} r={5} className="sketch-fill" />
+        <circle cx={100} cy={190} r={13} className="sketch-fill" />
+        {[0, 1, 2, 3, 4, 5].flatMap((i) =>
+          [40, 70, 100, 130].map((y) => <circle key={`u${i}-${y}`} cx={216 + i * 25.6} cy={y} r={8} className="sketch-outline is-thin" />),
+        )}
+        {[0, 1, 2, 3, 4].flatMap((i) =>
+          [160, 190, 220].map((y) => <circle key={`d${i}-${y}`} cx={216 + i * 32} cy={y} r={8} className="sketch-outline is-thin" />),
+        )}
+      </>
+    ),
+  },
   xrd_patterns: {
     viewBox: '0 0 400 280',
     regions: [{ id: 'field', d: 'M50 18 H385 V230 H50 Z', label: [392, 14] as [number, number] }],
@@ -87,4 +117,4 @@ export const curveDiagramArt = {
       </>
     ),
   },
-}
+} satisfies Record<string, DiagramArt>
