@@ -161,7 +161,7 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
 - Content is based on standard textbooks (Callister & Rethwisch, Askeland, Porter & Easterling, Dieter, Cullity);
   each question file names its sources. Every skill with content needs at least 10 questions.
   Every skill has at least 35 questions (checked by the tests). The `deep-*.ts` files hold the second wave of questions
-  per branch (ids `dp-…`). The 84-skill tree includes 11 newer skills whose lessons, chapters and questions live in `new-skills*.ts` files (`lessons/`, `library/`, `questions/new-skills-a/b/c.ts`); newer Biomaterials skills (Joint Replacement & Wear, Cardiovascular Devices) live in `bio-plus*.ts` files.
+  per branch (ids `dp-…`). The 86-skill tree includes 11 newer skills whose lessons, chapters and questions live in `new-skills*.ts` files (`lessons/`, `library/`, `questions/new-skills-a/b/c.ts`); newer Biomaterials skills (Joint Replacement & Wear, Cardiovascular Devices, Dental Materials, Biomedical Polymers & Hydrogels) live in `bio-plus*.ts` files.
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:
   `or` = put in order (items in the correct order), `ch` = multiple choice with a read-only chart (any diagram).
   `lb` = label the diagram (a matching question; the chart shows its region letters, names given in region order),

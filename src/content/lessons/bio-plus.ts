@@ -110,4 +110,107 @@ export const bioPlusLessons: SkillLesson[] = [
       'Hundreds of millions of cycles make fatigue the key design check.',
     ],
   },
+  {
+    nodeId: 'dental-materials',
+    cards: [
+      {
+        title: 'A harsh place for materials',
+        body: [
+          'Teeth chew with forces of several hundred newtons, about a million times a year, in wet saliva that swings between hot, cold, acidic and sugary.',
+          'Dental materials must survive this, bond to tooth, look natural and be placed in minutes, often while the patient waits.',
+        ],
+      },
+      {
+        title: 'Fillings: amalgam and resin composites',
+        body: [
+          '**Amalgam** is mercury mixed with a silver–tin–copper alloy powder. It is durable and cheap but grey, and its use is being phased down because of mercury in the environment.',
+          '**Resin composites** are methacrylate resins filled with fine glass or ceramic particles. Blue light **polymerizes** them in seconds, and they match tooth colour.',
+          'Composites **shrink** a little as they cure, which can open a gap at the edge; layering and adhesives limit this.',
+        ],
+      },
+      {
+        title: 'Bonding to tooth',
+        body: [
+          'Enamel is about 96% **hydroxyapatite** mineral; dentin underneath is wetter, with collagen and tiny tubules.',
+          'Acid **etching** roughens enamel, and a resin adhesive flows into the roughness and the collagen network, locking in mechanically: **micromechanical bonding**.',
+          '**Glass ionomer** cements bond chemically to tooth and release fluoride, which helps prevent decay.',
+        ],
+      },
+      {
+        title: 'Crowns and bridges',
+        body: [
+          'A crown caps a damaged tooth. Options include **porcelain fused to metal**, all-ceramic **lithium disilicate** glass-ceramic and **zirconia**.',
+          '**Zirconia** (yttria-stabilized) is very strong and tough for a ceramic because of **transformation toughening**; newer translucent grades look more natural.',
+          'Porcelains are beautiful but brittle, so they are supported by a strong core or kept thick enough.',
+        ],
+      },
+      {
+        title: 'Dental implants',
+        body: [
+          'A **dental implant** is a titanium (or zirconia) screw placed in the jaw bone, topped with an abutment and a crown.',
+          'Its rough, oxide-covered surface lets bone grow directly against it: **osseointegration**, first described by Brånemark.',
+          'Commercially pure titanium is common because it integrates well and its strength is enough for a small, short screw.',
+        ],
+      },
+    ],
+    keyPoints: [
+      'The mouth is wet, cyclic, acidic and temperature-swinging.',
+      'Amalgam is durable but being phased down; resin composites cure with light and shrink slightly.',
+      'Acid etching and adhesives bond micromechanically; glass ionomers bond chemically and release fluoride.',
+      'Crowns: porcelain on metal, lithium disilicate or tough zirconia.',
+      'Titanium implants osseointegrate with the jaw bone.',
+    ],
+  },
+  {
+    nodeId: 'biomedical-polymers',
+    cards: [
+      {
+        title: 'Polymers in medicine',
+        body: [
+          'Polymers are the most widely used biomaterials: catheters, tubing, sutures, contact lenses, bone cement, joint liners, heart-valve sewing rings and spinal cages.',
+          'They can be soft or rigid, transparent, easy to shape, and their surfaces can be tailored.',
+        ],
+      },
+      {
+        title: 'Tough engineering polymers',
+        body: [
+          '**PEEK** (polyether ether ketone) is strong, stiff for a polymer (about 3.6 GPa), stable to sterilization and invisible on X-ray, so it is used for **spinal cages** and skull plates.',
+          'Carbon-fibre PEEK can be made as stiff as cortical bone, which reduces stress shielding.',
+          '**UHMWPE** lines joints; **PMMA** is bone cement and was the first intraocular lens material.',
+        ],
+      },
+      {
+        title: 'Soft polymers: silicones and polyurethanes',
+        body: [
+          '**Silicone** rubber is flexible, stable and water-repellent: catheters, shunts, finger joints and breast implants.',
+          '**Polyurethanes** are tough elastomers with good flex fatigue resistance: pacemaker lead insulation and catheters, though some types degrade by oxidation in the body.',
+        ],
+      },
+      {
+        title: 'Hydrogels',
+        body: [
+          'A **hydrogel** is a crosslinked polymer network that swells with water, often to more than 90% water, so it is soft and tissue-like.',
+          'Uses include **soft contact lenses**, wound dressings, drug-release depots and cell carriers for tissue engineering.',
+          'More **crosslinks** make a stiffer gel that swells less; the mesh size controls how fast drugs diffuse out.',
+          '**Polyethylene glycol (PEG)** chains resist protein adsorption, so they are used to make surfaces “stealthy”.',
+        ],
+      },
+      {
+        title: 'Sterilization changes polymers',
+        body: [
+          'Every implant must be sterile. Methods include **steam** (autoclave), **gamma or electron-beam irradiation** and **ethylene oxide gas**.',
+          'Steam can soften or deform low-melting polymers; radiation can break chains or crosslink them and leave free radicals that oxidize later.',
+          'So the sterilization method is chosen together with the polymer, not afterwards.',
+        ],
+      },
+    ],
+    keyPoints: [
+      'Polymers are the most widely used biomaterials.',
+      'PEEK for spinal cages; UHMWPE for joint liners; PMMA for bone cement.',
+      'Silicones and polyurethanes are soft and flexible.',
+      'Hydrogels are water-swollen networks: lenses, dressings and drug release.',
+      'Sterilization method must suit the polymer.',
+    ],
+  },
 ]
+

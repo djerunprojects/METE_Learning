@@ -164,6 +164,8 @@ export const nodes: SkillNode[] = [
     { id: 'joint-replacement', title: 'Joint Replacement & Wear', summary: 'Hip and knee implants, UHMWPE wear, debris and bone loss.' },
     { id: 'cardiovascular-devices', title: 'Cardiovascular Devices', summary: 'Stents, heart valves and grafts; nitinol and blood compatibility.' },
     { id: 'bioceramics', title: 'Bioceramics', summary: 'Hydroxyapatite, bioactive glass and alumina/zirconia.' },
+    { id: 'dental-materials', title: 'Dental Materials', summary: 'Fillings, adhesives, crowns and titanium dental implants.' },
+    { id: 'biomedical-polymers', title: 'Biomedical Polymers & Hydrogels', summary: 'PEEK, silicones, hydrogels and how sterilization affects polymers.' },
     { id: 'biodegradable-materials', title: 'Biodegradable Materials', summary: 'Mg alloys and PLA/PGA that dissolve as tissue heals.' },
     { id: 'tissue-scaffolds', title: 'Tissue Scaffolds', summary: 'Porous structures that guide tissue regrowth.' },
   ]),

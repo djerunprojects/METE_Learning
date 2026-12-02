@@ -81,6 +81,8 @@ export const chapterMaterials: Record<string, string[]> = {
   'metallic-implants': ['ti-6al-4v-eli', 'co-cocrmo', 'steel-316', 'nitinol', 'tantalum-porous'],
   'joint-replacement': ['uhmwpe', 'co-cocrmo', 'ti-6al-4v-eli', 'alumina', 'pmma'],
   'cardiovascular-devices': ['nitinol', 'steel-316', 'co-cocrmo', 'ptfe', 'pet'],
+  'dental-materials': ['zirconia', 'co-cocrmo', 'ti-6al-4v-eli', 'pmma', 'hydroxyapatite'],
+  'biomedical-polymers': ['peek', 'uhmwpe', 'pmma', 'ptfe', 'pet'],
   'bioceramics': ['hydroxyapatite', 'tcp', 'bioglass-45s5', 'alumina', 'zirconia'],
   'biodegradable-materials': ['pla', 'plga', 'pcl', 'mg-we43'],
   'tissue-scaffolds': ['pcl', 'plga', 'peg-hydrogel', 'tcp', 'bone-trabecular'],
