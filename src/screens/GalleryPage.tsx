@@ -14,7 +14,7 @@ export default function GalleryPage({ onBack }: { onBack: () => void }) {
       <h1>Micrograph gallery</h1>
       <p className="skills-intro">
         Real micrographs used in the practice questions, labelled with what each one shows. Images from the DoITPoMS Micrograph Library
-        (University of Cambridge) and NASA Kennedy Space Center.
+        (University of Cambridge), the UCM Metallographic Atlas (Madrid), NASA Kennedy Space Center and the NTSB.
       </p>
       <ul className="gallery-grid">
         {photoList.map((p) => (

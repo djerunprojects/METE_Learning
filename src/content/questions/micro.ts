@@ -2,7 +2,7 @@ import type { Question } from '../types'
 import { forNode } from './build'
 
 // "Which microstructure is this?" questions on real micrographs (DoITPoMS Micrograph Library, University of
-// Cambridge, CC BY-NC-SA 4.0) and NASA Kennedy Space Center (public domain); credits in `photos.ts`). Corrosion
+// Cambridge, CC BY-NC-SA 4.0) the UCM Metallographic Atlas (CC BY-NC-SA 4.0), NASA Kennedy Space Center and the NTSB (public domain); credits in `photos.ts`). Corrosion
 // explanations: Fontana, Corrosion Engineering; Callister & Rethwisch (ch. 17). Sources for the explanations: Callister & Rethwisch
 // (ch. 10–11); Krauss, Steels: Processing, Structure, and Performance; Bhadeshia, Bainite in Steels.
 
@@ -22,6 +22,7 @@ const fcx = forNode('fiber-composites')
 const sn = forNode('sintering')
 const TREAT = ['Slow furnace cooling (annealing)', 'Water quenching', 'Austempering (isothermal hold)', 'Long anneal of white iron']
 const fo = forNode('forms-of-corrosion')
+const fcr = forNode('fatigue-creep')
 const FORMS = ['Uniform corrosion', 'Pitting', 'Galvanic corrosion', 'Dezincification']
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
@@ -127,4 +128,33 @@ export const microQuestions: Question[] = [
   fo.im('mi-39', 'Why is this kind of attack more dangerous than uniform corrosion of the same total metal loss?', 'pit_ksc',
     ['It can perforate a wall while little metal is lost', 'It always makes the metal much harder', 'It only happens to gold and platinum', 'It turns the metal into a ceramic'], 0,
     'Pits concentrate the attack in tiny spots, so a wall can be **perforated** or cracked with little weight loss, and pits are hard to detect. Molybdenum (as in 316) improves pitting resistance.'),
+  ht.im('mi-40', 'This medium-carbon steel was held just below the eutectoid temperature for many hours. Which microstructure is it?', 'spheroidite_ucm_ac7', NAMES, 1,
+    'Small, round carbide particles spread through a ferrite matrix are **spheroidite**. Long heating below A1 lets cementite ball up to reduce its interface energy.'),
+  ht.im('mi-41', 'Why are steels often given this structure before machining or cold forming?', 'spheroidite_ucm_ac7',
+    ['It is the softest, most ductile steel structure', 'It is the hardest structure a steel can have', 'It makes the steel fully stainless', 'It removes all carbon from the steel'], 0,
+    'Round, widely spaced carbides block dislocations least, so **spheroidite** is soft and ductile: easier to machine and cold form. The part is hardened afterwards.'),
+  rx.im('mi-42', 'This brass was cold drawn. What are the many fine parallel lines inside the grains?', 'colddrawn_ucm_x31',
+    ['Slip bands from dislocation glide', 'Pearlite lamellae', 'Grain boundaries of new grains', 'Cracks from the etchant'], 0,
+    'Cold work makes dislocations glide on slip planes; where they emerge they leave steps seen as **slip bands**. The grains are also elongated and the twins are bent.'),
+  rx.im('mi-43', 'The same brass was then annealed at 600 °C for 1 hour. What happened?', 'recrystallized_ucm_x32',
+    ['It recrystallized into new strain-free grains', 'It melted and solidified as dendrites', 'It transformed into martensite', 'Nothing: it only cooled down again'], 0,
+    'Annealing above the recrystallization temperature lets new, **strain-free, equiaxed grains** with straight annealing twins replace the deformed ones.'),
+  rx.im('mi-44', 'Compared with the cold-drawn state, how have this brass’s properties changed after annealing?', 'recrystallized_ucm_x32',
+    ['Softer and more ductile', 'Harder and more brittle', 'Exactly the same as before', 'Stronger and less ductile'], 0,
+    'Recrystallization removes most of the dislocations stored by cold work, so the strain hardening is lost: lower strength and hardness, much higher ductility.'),
+  ht.im('mi-45', 'This high-carbon steel was annealed for 24 hours in air. What is the light band along the surface?', 'decarb_ucm_ac5',
+    ['A decarburized layer of mostly ferrite', 'A hard nitrided case', 'A layer of martensite from quenching', 'A plated layer of zinc'], 0,
+    'Oxygen in the furnace atmosphere removed carbon from the surface, leaving a low-carbon layer that is mostly (light-etching) **ferrite**: **decarburization**.'),
+  ht.im('mi-46', 'Why is the surface layer seen here a problem for a tool or spring steel?', 'decarb_ucm_ac5',
+    ['It cannot harden properly when quenched', 'It makes the surface too hard to use', 'It makes the part heavier', 'It stops the steel from rusting'], 0,
+    'With little carbon the surface cannot form hard martensite on quenching, so wear and fatigue resistance drop exactly where loads are highest. Protective atmospheres or grinding the layer off prevent it.'),
+  fcr.im('mi-47', 'This aircraft wing part broke in service. What are the curved bands spreading out from the hole?', 'beachmarks_ntsb',
+    ['Beach marks from fatigue crack growth', 'Machining marks from drilling', 'Dimples from ductile overload', 'Corrosion pits along the edge'], 0,
+    '**Beach marks** are curved bands centred on the crack origin. Each marks a stop or change in loading as the fatigue crack grew step by step, here from both sides of a **fastener hole**.'),
+  fcr.im('mi-48', 'Where did the fatigue crack in this part most likely start?', 'beachmarks_ntsb',
+    ['At the fastener hole', 'At the far edge of the part', 'Evenly across the whole section', 'Inside the ruler at the bottom'], 0,
+    'Beach marks curve around their origin, and here they centre on the **fastener hole**, a stress concentration. Holes, notches and scratches are the usual fatigue origins.'),
+  fo.im('mi-49', 'Which form of corrosion has made this steel channel swell into layers?', 'exfoliation_ksc',
+    ['Exfoliation', 'Pitting', 'Galvanic corrosion', 'Dezincification'], 0,
+    '**Exfoliation** is intergranular attack along elongated, rolled grains. The bulky corrosion products wedge the layers apart, so the metal swells and peels like pages of a book.'),
 ]

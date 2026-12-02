@@ -165,6 +165,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   give the answer, author, source, licence); questions use `forNode(id).im(...)` and show `ui/PhotoFigure.tsx`
   with the credit; Settings → About lists all image credits; `photos.test.ts` checks files and credits.
   Wikimedia rate-limits this cloud session; DoITPoMS (www.doitpoms.ac.uk/miclib) works.
+  Other working sources: UCM Metallographic Atlas (www.ucm.es/metallographicatlas, CC BY-NC-SA 4.0, credit
+  "R. Arrabal et al.") and NTSB reports and photo releases (public domain).
   Corrosion photos come from NASA KSC (public.ksc.nasa.gov/corrosion, public domain); use only photos without a
   "Courtesy of" credit on that page.
   The Library has a Micrograph gallery (`#/library/gallery`, `screens/GalleryPage.tsx`) listing every photo, labelled and credited.

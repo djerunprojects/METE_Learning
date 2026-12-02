@@ -19,6 +19,7 @@ const DOITPOMS = 'DoITPoMS Micrograph Library, University of Cambridge'
 const CC_NC_SA = 'CC BY-NC-SA 4.0'
 const CC_NC_SA_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 
+const UCM = 'Metallographic Atlas, Universidad Complutense de Madrid'
 const NASA_KSC = 'NASA KSC Corrosion: Forms of Corrosion'
 const PD_NASA = 'Public domain (NASA)'
 const PD_NASA_URL = 'https://www.nasa.gov/nasa-brand-center/images-and-media/'
@@ -265,6 +266,61 @@ export const photos = {
     url: 'https://public.ksc.nasa.gov/corrosion/forms-of-corrosion/',
     license: PD_NASA,
     licenseUrl: PD_NASA_URL,
+  },
+  spheroidite_ucm_ac7: {
+    id: 'spheroidite_ucm_ac7',
+    file: 'micrographs/spheroidite.webp',
+    alt: 'Light micrograph of an etched medium-carbon steel (scale bar 20 µm).',
+    shows: 'Medium-carbon steel (0.45% C), spheroidized: cementite globules in ferrite',
+    author: 'R. Arrabal et al.',
+    source: UCM,
+    url: 'https://www.ucm.es/metallographicatlas/ac7',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  colddrawn_ucm_x31: {
+    id: 'colddrawn_ucm_x31',
+    file: 'micrographs/brass-colddrawn.webp',
+    alt: 'Light micrograph of an etched single-phase brass (scale bar 200 µm).',
+    shows: 'Cu–20Zn brass, hot extruded and cold drawn: slip bands and curved twins in deformed grains',
+    author: 'R. Arrabal et al.',
+    source: UCM,
+    url: 'https://www.ucm.es/metallographicatlas/x31',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  recrystallized_ucm_x32: {
+    id: 'recrystallized_ucm_x32',
+    file: 'micrographs/brass-recrystallized.webp',
+    alt: 'Light micrograph of an etched single-phase brass (scale bar 50 µm).',
+    shows: 'Same Cu–20Zn brass after annealing at 600 °C for 1 h: new equiaxed grains with straight twins',
+    author: 'R. Arrabal et al.',
+    source: UCM,
+    url: 'https://www.ucm.es/metallographicatlas/x32',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  decarb_ucm_ac5: {
+    id: 'decarb_ucm_ac5',
+    file: 'micrographs/steel-decarburized.webp',
+    alt: 'Light micrograph of an etched steel near its surface (scale bar 200 µm).',
+    shows: 'High-carbon steel annealed 24 h at 960 °C in air: decarburized surface layer',
+    author: 'R. Arrabal et al.',
+    source: UCM,
+    url: 'https://www.ucm.es/metallographicatlas/ac5',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  beachmarks_ntsb: {
+    id: 'beachmarks_ntsb',
+    file: 'micrographs/fatigue-beachmarks.webp',
+    alt: 'Photo of a fracture surface of an aluminum aircraft wing spar around a fastener hole, with a ruler.',
+    shows: 'Fatigue fracture in a wing spar cap with beach marks spreading from a fastener hole (Chalk’s Ocean Airways, 2005)',
+    author: 'National Transportation Safety Board (image 0512A00894)',
+    source: 'NTSB photo release, December 2005',
+    url: 'https://webarchive.library.unt.edu/eot2008/20090118125428/http:/ntsb.gov/Pressrel/2005/051222a_photos.pdf',
+    license: 'Public domain (U.S. government work)',
+    licenseUrl: 'https://www.usa.gov/government-copyright',
   },
 } satisfies Record<string, Photo>
 
