@@ -99,8 +99,12 @@ test.describe('Reading, tools and details', () => {
       expect(await ind.evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0.26s')
     }
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    // Load the Library as a new page (changing only the hash while the app starts up can race with its first route).
+    await page.goto('about:blank')
     await page.goto('/#/library')
-    await expect(page.locator('.topic-grid > *').first()).toBeVisible()
+    // The Library is loaded on demand, which can take a moment on a slow machine.
+    await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible({ timeout: 15000 })
+    await expect(page.locator('.library-features .topic-card').first()).toBeVisible()
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   })
   test('Home stays minimal for new learners and fills in later', async ({ page }) => {
