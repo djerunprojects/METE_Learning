@@ -9,10 +9,18 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '2.2'
+export const APP_VERSION = '2.3'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '2.3',
+    items: [
+      'A new Home: "Your microstructure", one etched grain per skill. Grains grow annealing twins, facets, a gold boundary and a Bragg glint as you keep studying a skill. Tap a grain to see its milestones.',
+      'An "Up next" cover story with a real micrograph, a next-milestone line and the last 7 days as small grains.',
+      'Each skill now counts its sessions, and the count syncs across devices.',
+    ],
+  },
   {
     version: '2.2',
     items: [

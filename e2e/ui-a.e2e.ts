@@ -57,7 +57,7 @@ test.describe('Phone navigation, tree list and welcome', () => {
     expect(saved.courses).toEqual(['mete303'])
     expect(saved.dailyGoal).toBe(5)
     await page.reload()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Good (morning|afternoon|evening)/)
+    await expect(page.locator('.home-greeting')).toHaveText(/Good (morning|afternoon|evening)/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
   })
 })

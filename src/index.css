@@ -29,6 +29,9 @@
   --bronze: #9a5b2e;
   --silver: #5f6b75;
   --gold: #8a6a12;
+  /* Home microstructure: polished specimen and etched-boundary ink. */
+  --plate: #ece5d6;
+  --etch-ink: #3a2f24;
   --radius: 6px;
   --radius-sm: 4px;
   --page-max: 1680px;
@@ -70,6 +73,8 @@
     --bronze: #d99a6c;
     --silver: #b8c2cc;
     --gold: #e0bd5c;
+    --plate: #14110e;
+    --etch-ink: #d8ccb8;
   }
 }
 
@@ -103,6 +108,8 @@
   --bronze: #d99a6c;
   --silver: #b8c2cc;
   --gold: #e0bd5c;
+  --plate: #14110e;
+  --etch-ink: #d8ccb8;
 }
 
 /* Light mode chosen in Settings on a dark system. */
@@ -6769,18 +6776,6 @@ h1[tabindex='-1']:focus {
 
 /* ---- Home header card: level ring, XP and streak. ---- */
 
-.home-hero {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 0 14px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  max-width: 560px;
-}
-
 .level-ring .goal-ring-track {
   stroke: var(--surface-2);
   stroke-width: 6;
@@ -6806,47 +6801,6 @@ h1[tabindex='-1']:focus {
   font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 800;
-}
-
-.home-hero-text {
-  flex: 1;
-  display: grid;
-  min-width: 0;
-}
-
-.home-hero-text strong {
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
-.home-hero-text span {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.home-hero-streak {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-}
-
-.home-hero-streak.is-on svg {
-  color: var(--accent-strong);
-}
-
-.home-hero-streak span {
-  display: grid;
-  line-height: 1.15;
-}
-
-.home-hero-streak strong {
-  color: var(--text);
-  font-size: 1.15rem;
-}
-
-.home-hero-streak small {
-  font-size: 0.8125rem;
 }
 
 .welcome > .primary:last-child {
@@ -7594,4 +7548,431 @@ h1[tabindex='-1']:focus {
 
 .ss-facts .risk.is-low {
   color: var(--good);
+}
+
+/* ==========================================================================
+   Home: "Your microstructure" hero (one etched grain per skill), the week strip and the
+   "Up next" cover story with a real micrograph.
+   ========================================================================== */
+
+.home > .home-hero,
+.home > .home-body {
+  max-width: none;
+}
+
+.home-hero {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+}
+
+.home-hero-text {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.home-greeting {
+  margin: 0;
+}
+
+.home .home-hero h1 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.home-hero-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.home-hero .home-summary {
+  margin: 0;
+}
+
+.home-milestone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 0;
+  text-align: left;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.home-milestone strong {
+  color: var(--primary);
+}
+
+.milestone-swatch {
+  display: block;
+  flex: none;
+}
+
+/* Last 7 days as small grains. */
+.home-week .lesson-branch {
+  margin: 0 0 6px;
+}
+
+.home-week ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 380px;
+}
+
+.home-week li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.home-week li.is-today {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.home-week-grain {
+  fill: var(--plate);
+  stroke: var(--etch-ink);
+  stroke-opacity: 0.35;
+  stroke-width: 1.4;
+}
+
+.home-week li.is-on .home-week-grain {
+  fill: var(--primary);
+  stroke-opacity: 0.8;
+}
+
+.home-week-twin {
+  stroke: var(--surface);
+  stroke-opacity: 0.55;
+  stroke-width: 2.5;
+}
+
+/* The specimen plate: a round field of view with a caption, like a micrograph. */
+.home-plate {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .home-plate {
+    order: -1;
+  }
+}
+
+.specimen-scope {
+  position: relative;
+  width: calc(100% - 24px);
+  max-width: 600px;
+  aspect-ratio: 1;
+  margin: 12px;
+  border-radius: 50%;
+  background: var(--plate);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 0 0 10px var(--surface-2),
+    0 0 0 11px var(--border);
+}
+
+.specimen-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.specimen-canvas:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 12px;
+}
+
+.home-plate-caption {
+  width: 100%;
+  max-width: 624px;
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-scalebar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-scalebar i {
+  display: inline-block;
+  width: 40px;
+  height: 6px;
+  border: 2px solid var(--text);
+  border-top: 0;
+}
+
+.home-plate-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.home-plate-hint .link-button {
+  min-height: 44px;
+  font-size: inherit;
+}
+
+/* Grain card: beside the grain on wide screens, a bottom sheet on phones. */
+.grain-card {
+  position: absolute;
+  z-index: 5;
+  width: min(320px, calc(100vw - 32px));
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.grain-card .lesson-branch {
+  margin: 0;
+  padding-right: 40px;
+}
+
+.grain-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  padding-right: 36px;
+  overflow-wrap: anywhere;
+}
+
+.grain-card-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.grain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.grain-chip.is-mastered {
+  border-color: var(--gold);
+}
+
+.grain-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.grain-ladder li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.grain-ladder li.is-done {
+  color: var(--text);
+}
+
+.grain-ladder li.is-next {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.grain-ladder small {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grain-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grain-card-actions button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .grain-card {
+    position: fixed;
+    left: 0 !important;
+    right: 0;
+    top: auto !important;
+    bottom: 0;
+    width: auto;
+    z-index: 60;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom: 0;
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+}
+
+/* Cover story: the next skill with a real micrograph. */
+.home-body > * {
+  max-width: 760px;
+}
+
+.home-body > .home-continue,
+.home-body > .home-picks,
+.home-body > section:has(.home-picks) {
+  max-width: 1100px;
+}
+
+.home-continue.has-photo {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 701px) {
+  .home-continue.has-photo {
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.home-cover-photo {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.home-cover-photo img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.home-cover-photo figcaption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.home-cover-photo figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.home-cover-body {
+  min-width: 0;
+}
+
+.home .home-continue h2 {
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  font-weight: 800;
+}
+
+.home-cover-summary {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  max-width: 62ch;
+}
+
+@media (hover: hover) {
+  .grain-card-close:hover {
+    background: var(--surface-2);
+  }
+  .home-milestone:hover span {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grain-card {
+    animation: grain-card-in 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .grain-card {
+    animation: grain-sheet-in 220ms ease-out;
+  }
+}
+
+@keyframes grain-card-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes grain-sheet-in {
+  from {
+    translate: 0 100%;
+  }
 }

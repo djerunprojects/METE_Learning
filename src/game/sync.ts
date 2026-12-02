@@ -4,6 +4,7 @@
 // last sync on this device, or null before the first sync). Rules:
 // - Counters (XP, lessons, perfect lessons, …) add up what each side earned since the base, so nothing is lost.
 //   Without a base we cannot tell what is shared, so the larger value wins (never double counting).
+// - Per-skill session counts add up the same way.
 // - Ranks and last-played times keep the higher / later value. Recent answers come from the side that played that
 //   skill last.
 // - Lists (read and bookmarked chapters, My courses, mistakes, solved cases, …) keep additions from both sides and
@@ -73,6 +74,10 @@ export function mergeProgress(local: Progress, cloud: Progress, base: Progress |
     recent[id] = (localNewer ? local.recent[id] : cloud.recent[id]) ?? local.recent[id] ?? cloud.recent[id] ?? []
   }
 
+  const sessions: Progress['sessions'] = {}
+  for (const id of new Set([...Object.keys(local.sessions), ...Object.keys(cloud.sessions)]))
+    sessions[id] = mergeCounter(local.sessions[id] ?? 0, cloud.sessions[id] ?? 0, b ? (b.sessions[id] ?? 0) : undefined)
+
   const streak =
     local.streak.lastDay === cloud.streak.lastDay
       ? { lastDay: local.streak.lastDay, count: Math.max(local.streak.count, cloud.streak.count) }
@@ -106,6 +111,8 @@ export function mergeProgress(local: Progress, cloud: Progress, base: Progress |
     ranks,
     recent,
     lastPlayed,
+    sessions,
+    activeDays: [...new Set([...local.activeDays, ...cloud.activeDays])].sort(),
     streak,
     mistakes: mergeSet(local.mistakes, cloud.mistakes, b?.mistakes).slice(-MISTAKE_LIMIT),
     library: {

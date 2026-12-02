@@ -7,7 +7,7 @@ test.describe('METE Learning', () => {
     page.on('pageerror', (e) => errors.push(e.message))
     await fresh(page)
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Good (morning|afternoon|evening)/)
+    await expect(page.locator('.home-greeting')).toHaveText(/Good (morning|afternoon|evening)/)
     await expect(page.locator('.home-fact-text')).not.toBeEmpty()
     // New learners see a calm Home: no picks yet, and a note that more will appear.
     await expect(page.locator('.home-picks')).toHaveCount(0)

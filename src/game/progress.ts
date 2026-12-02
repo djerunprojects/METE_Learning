@@ -12,6 +12,10 @@ export interface Progress {
   recent: Record<string, boolean[]>
   /** ISO timestamp of the last lesson per node. */
   lastPlayed: Record<string, string>
+  /** Finished sessions (lessons, reviews, exams) that included each node. Grows the node's grain on Home. */
+  sessions: Record<string, number>
+  /** Days with at least one finished session, oldest first (the last ACTIVE_DAYS). */
+  activeDays: string[]
   streak: { count: number; lastDay: string | null }
   /** Ids of questions answered wrong and not yet answered right since, oldest first. */
   mistakes: string[]
@@ -79,6 +83,8 @@ export const emptyProgress = (): Progress => ({
   ranks: {},
   recent: {},
   lastPlayed: {},
+  sessions: {},
+  activeDays: [],
   streak: { count: 0, lastDay: null },
   mistakes: [],
   library: { read: [], bookmarks: [] },
@@ -92,6 +98,7 @@ export const emptyProgress = (): Progress => ({
 })
 
 export const MISTAKE_LIMIT = 200
+export const ACTIVE_DAYS = 14
 
 /** Local calendar day, e.g. "2026-11-27". */
 export function dayKey(d: Date): string {
@@ -135,9 +142,11 @@ function finishSession(p: Progress, now: Date, extra: Partial<Pick<Stats, 'lesso
   const daily = bumpDaily(p, now)
   const reachedGoal = daily.count === p.dailyGoal
   const s = p.stats
+  const today = dayKey(now)
   return {
     streak,
     daily,
+    activeDays: p.activeDays.includes(today) ? p.activeDays : [...p.activeDays, today].slice(-ACTIVE_DAYS),
     stats: {
       ...s,
       lessons: s.lessons + (extra.lessons ?? 0),
@@ -183,6 +192,13 @@ export function updateMistakes(mistakes: string[], answers: AnswerRecord[]): str
   return list.slice(-MISTAKE_LIMIT)
 }
 
+/** One more session for each node that appears in `ids`. */
+function addSessions(sessions: Progress['sessions'], ids: string[]): Progress['sessions'] {
+  const out = { ...sessions }
+  for (const id of new Set(ids)) out[id] = (out[id] ?? 0) + 1
+  return out
+}
+
 /** Records a finished skill lesson (questions of one node). */
 export function applyLesson(
   p: Progress,
@@ -198,6 +214,7 @@ export function applyLesson(
     ranks: { ...p.ranks, [nodeId]: outcome.newRank },
     recent: { ...p.recent, [nodeId]: [...(p.recent[nodeId] ?? []), ...answers].slice(-RECENT_LIMIT) },
     lastPlayed: { ...p.lastPlayed, [nodeId]: now.toISOString() },
+    sessions: addSessions(p.sessions, [nodeId]),
     ...finishSession(p, now, { lessons: 1, perfect: outcome.perfect ? 1 : 0 }),
     mistakes: updateMistakes(p.mistakes, records),
   }
@@ -225,6 +242,7 @@ export function applyReview(p: Progress, records: AnswerRecord[], xp: number, no
     xp: p.xp + xp,
     recent,
     lastPlayed,
+    sessions: addSessions(p.sessions, records.map((r) => r.nodeId)),
     ...finishSession(p, now, { reviewsCleared: isReview && p.mistakes.length > 0 && mistakes.length === 0 ? 1 : 0 }),
     mistakes,
   }
@@ -290,6 +308,11 @@ export function parseProgress(json: string): Progress {
       if (nodeIds.has(id) && typeof t === 'string' && !Number.isNaN(Date.parse(t))) p.lastPlayed[id] = t
     }
   }
+  if (isObj(raw.sessions)) {
+    for (const [id, n] of Object.entries(raw.sessions)) {
+      if (nodeIds.has(id) && Number.isInteger(n) && (n as number) > 0) p.sessions[id] = Math.min(100000, n as number)
+    }
+  }
   if (isObj(raw.streak) && typeof raw.streak.count === 'number' && raw.streak.count >= 0) {
     const lastDay = raw.streak.lastDay
     p.streak = {
@@ -328,6 +351,11 @@ export function parseProgress(json: string): Progress {
       tools: Array.isArray(st.tools) ? TOOL_IDS.filter((t) => (st.tools as unknown[]).includes(t)) : [],
     }
   }
+  // Older saves have no session counts: a learned skill had at least one session, a mastered one at least three.
+  for (const [id, r] of Object.entries(p.ranks)) if (r >= 1) p.sessions[id] = Math.max(p.sessions[id] ?? 0, r >= 2 ? 3 : 1)
+  const isDay = (d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
+  if (Array.isArray(raw.activeDays)) p.activeDays = [...new Set(raw.activeDays.filter(isDay))].sort().slice(-ACTIVE_DAYS)
+  else p.activeDays = backfillDays(p)
   // Older saves have no best streak: the current streak is the best we know.
   p.stats.bestStreak = Math.max(p.stats.bestStreak, p.streak.count)
   if (Array.isArray(raw.badgesSeen))
@@ -354,6 +382,20 @@ export function parseProgress(json: string): Progress {
   if (Array.isArray(raw.courses))
     p.courses = [...new Set(raw.courses.filter((id): id is string => typeof id === 'string' && courseById.has(id)))]
   return p
+}
+
+/** Study days for saves made before `activeDays` existed: the current streak and the days skills were last played. */
+function backfillDays(p: Progress): string[] {
+  const days = new Set<string>()
+  if (p.streak.lastDay) {
+    const d = new Date(`${p.streak.lastDay}T12:00:00`)
+    for (let i = 0; i < Math.min(p.streak.count, ACTIVE_DAYS); i++) {
+      days.add(dayKey(d))
+      d.setDate(d.getDate() - 1)
+    }
+  }
+  for (const t of Object.values(p.lastPlayed)) days.add(dayKey(new Date(t)))
+  return [...days].sort().slice(-ACTIVE_DAYS)
 }
 
 const CHAPTER_ID = /^[a-z0-9-]{1,60}$/
