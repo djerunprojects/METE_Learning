@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { libraryEntries, topicById } from '../content/library'
 import { caseStudies } from '../content/library/cases'
+import { papers } from '../content/library/papers'
 import { dayKey } from '../game/progress'
 import type { Progress } from '../game/progress'
 import { pickForDay } from '../game/home'
@@ -11,7 +12,7 @@ import type { LibraryView } from './LibraryScreen'
 
 /**
  * Home page parts that need the Library data (loaded separately):
- * `stats` adds chapters read and cases finished to the progress row; `picks` shows today's picks (a chapter and a case study, plus Continue reading).
+ * `stats` adds chapters read and cases finished to the progress row; `picks` shows today's picks (a chapter, an article and a case study, plus Continue reading).
  */
 export default function HomeExtras({
   part,
@@ -56,6 +57,7 @@ export default function HomeExtras({
   }
 
   const chapter = pickForDay(libraryEntries, day, 'chapter', (e) => read.has(e.id) || e.id === lastId)
+  const paper = pickForDay(papers, day, 'paper')
   const study = pickForDay(caseStudies, day, 'case', (c) => progress.cases.includes(c.id))
 
   // A chapter opened but not finished comes first, as "Continue reading".
@@ -81,6 +83,14 @@ export default function HomeExtras({
       icon: 'book',
       action: 'Read',
       open: () => onLibrary({ kind: 'chapter', id: chapter.id }),
+    },
+    {
+      kicker: `Article · ${paper.journal}, ${paper.year}`,
+      title: paper.title,
+      text: paper.summary,
+      icon: 'external',
+      action: 'Read the summary',
+      open: () => onLibrary({ kind: 'papers' }),
     },
     {
       kicker: `Case study · ${study.kind === 'failure' ? 'Failure investigation' : 'Material selection'}`,

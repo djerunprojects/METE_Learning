@@ -7541,3 +7541,10 @@ h1[tabindex='-1']:focus {
     height: 56px;
   }
 }
+
+/* Three daily picks sit in one row on wide screens. */
+@media (min-width: 701px) {
+  .home .home-picks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
