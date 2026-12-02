@@ -7178,3 +7178,7 @@ h1[tabindex='-1']:focus {
   align-items: center;
   column-gap: 12px;
 }
+
+.region-label.is-static {
+  cursor: default;
+}

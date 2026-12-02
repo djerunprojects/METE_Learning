@@ -95,11 +95,12 @@ describe('exam practice', () => {
     const recent = { [weak]: Array(20).fill(false), [strong]: Array(20).fill(true) }
     let weakCount = 0
     let strongCount = 0
-    for (let seed = 1; seed <= 40; seed++) {
+    for (let seed = 1; seed <= 300; seed++) {
       const exam = buildExam(questions, c, recent, seeded(seed))
       weakCount += exam.filter((q) => q.nodeId === weak).length
       strongCount += exam.filter((q) => q.nodeId === strong).length
     }
+    // 300 exams so the check does not depend on the luck of a few shuffles (the ratio is about 1.8).
     expect(weakCount).toBeGreaterThan(strongCount * 1.5)
   })
 

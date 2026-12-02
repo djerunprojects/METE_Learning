@@ -39,6 +39,11 @@ export function forNode(nodeId: string) {
     ch: (id: string, prompt: string, chart: DiagramId, options: string[], answer: number, explanation: string): Question => ({
       id, nodeId, type: 'multiple_choice', prompt, chart, options, answer, explanation,
     }),
+    /** Label the diagram: match each lettered region (in the diagram's region order) to its name. */
+    lb: (id: string, prompt: string, chart: DiagramId, names: string[], explanation: string): Question => ({
+      id, nodeId, type: 'matching', prompt, chart, chartLetters: true,
+      pairs: names.map((name, i) => ({ left: `Region ${String.fromCharCode(65 + i)}`, right: name })), explanation,
+    }),
     /** Read the photo: multiple choice with a real micrograph (from `photos.ts`) shown above the options. */
     im: (id: string, prompt: string, photo: PhotoId, options: string[], answer: number, explanation: string): Question => ({
       id, nodeId, type: 'multiple_choice', prompt, photo, options, answer, explanation,

@@ -11,10 +11,12 @@ export interface RegionDiagramProps {
   answer: string
   /** Read-only chart: no letters, no clicking, no legend. */
   chart?: boolean
+  /** With `chart`: still show the region letters (read-only), for label-the-diagram questions. */
+  letters?: boolean
 }
 
 /** A diagram with clickable regions labelled A, B, C…; region names are revealed after checking. */
-export function RegionDiagram({ diagram, selected, onSelect, checked, answer, chart = false }: RegionDiagramProps) {
+export function RegionDiagram({ diagram, selected, onSelect, checked, answer, chart = false, letters = false }: RegionDiagramProps) {
   const def = diagrams[diagram]
   const art = diagramArt[diagram]
   const letter = (id: string) => String.fromCharCode(65 + def.regions.findIndex((r) => r.id === id))
@@ -62,6 +64,16 @@ export function RegionDiagram({ diagram, selected, onSelect, checked, answer, ch
             </text>
           </g>
         ))}
+        {chart &&
+          letters &&
+          art.regions.map((r) => (
+            <g key={r.id} className="region-label is-static" aria-hidden="true">
+              <circle cx={r.label[0]} cy={r.label[1] - 5} r={10} />
+              <text x={r.label[0]} y={r.label[1]} textAnchor="middle">
+                {letter(r.id)}
+              </text>
+            </g>
+          ))}
       </svg>
       <figcaption className="diagram-title">{def.title}</figcaption>
       {checked && !chart && (

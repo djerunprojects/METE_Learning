@@ -86,7 +86,7 @@ export function Lesson({
           <RichText text={q.prompt} />
         </h1>
         {q.formula && <Formula id={q.formula} />}
-        {q.chart && <RegionDiagram diagram={q.chart} selected={null} onSelect={() => {}} checked={false} answer="" chart />}
+        {q.chart && <RegionDiagram diagram={q.chart} selected={null} onSelect={() => {}} checked={false} answer="" chart letters={q.chartLetters} />}
         {q.photo && <PhotoFigure id={q.photo} />}
         <QuestionView question={q} response={response} onChange={answer} checked={checked} />
 

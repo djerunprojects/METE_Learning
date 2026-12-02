@@ -61,6 +61,8 @@ interface QuestionBase {
   explanation: string
   /** Optional read-only chart shown above the answers, for "read the chart" questions. */
   chart?: DiagramId
+  /** Show the chart's region letters (A, B, C…) for label-the-diagram questions. */
+  chartLetters?: boolean
   /** Optional real micrograph or photo shown above the answers (an id from `photos.ts`). */
   photo?: PhotoId
 }

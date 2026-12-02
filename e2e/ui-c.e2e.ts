@@ -76,4 +76,18 @@ test.describe('Reading, tools and details', () => {
     expect(await img.evaluate((i: HTMLImageElement) => i.decode().then(() => i.naturalWidth))).toBeGreaterThan(0)
     await expect(page.locator('.photo-figure figcaption')).toContainText('CC BY-NC-SA 4.0')
   })
+  test('label-the-diagram questions show letters and are answered by matching', async ({ page }) => {
+    await fresh(page, { version: 1, ranks: { 'classes-of-materials': 1 }, mistakes: ['cv-23'] })
+    await page.goto('/#/review')
+    await expect(page.locator('.lesson-body .region-label.is-static')).toHaveCount(5)
+    const names = ['Chill zone', 'Columnar grains', 'Equiaxed grains', 'Shrinkage pipe', 'Gas pores']
+    const cols = page.locator('.matching-col')
+    for (const [i, name] of names.entries()) {
+      await cols.nth(0).locator('.match-item').nth(i).click()
+      await cols.nth(1).locator('.match-item', { hasText: name }).click()
+    }
+    // Matching checks itself once every pair is placed.
+    await expect(page.locator('.feedback')).toContainText(/correct/i)
+    await expect(page.locator('.matching-col').nth(0).locator('.match-item.is-correct')).toHaveCount(5)
+  })
 })

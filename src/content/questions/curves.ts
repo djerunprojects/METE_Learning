@@ -14,6 +14,10 @@ const pt = forNode('polymer-thermal')
 const D = 'dsc_curve'
 const dd = forNode('defects-dislocations')
 const PD = 'point_defects'
+const scx = forNode('solidification-casting')
+const wj = forNode('welding-joining')
+const fcr = forNode('fatigue-creep')
+const phd = forNode('phase-diagrams')
 const ABC = ['Feature A', 'Feature B', 'Feature C', 'None of them']
 
 const C = 'curve_families'
@@ -71,4 +75,19 @@ export const curveQuestions: Question[] = [
     'Above the core the crystal has one more column of atoms than below it: an **extra half-plane** that ends inside the crystal. Its edge is the dislocation line.'),
   dd.mc('cv-21', 'Which of these defects is a line defect?', ['Edge dislocation', 'Vacancy', 'Interstitial atom', 'Substitutional atom'], 0,
     'Point defects (vacancies, interstitials, substitutional atoms) affect one site. A **dislocation** runs along a line through the crystal.'),
+  dd.lb('cv-22', 'Label the diagram: match each lettered region to its defect.', PD,
+    ['Vacancy', 'Interstitial atom', 'Substitutional atom', 'Edge dislocation'],
+    'A is an empty site (vacancy), B a small atom between sites (interstitial), C a larger atom on a site (substitutional), and D the end of an extra half-plane (edge dislocation).'),
+  scx.lb('cv-23', 'Label the cast ingot: match each lettered region to its name.', 'casting_section',
+    ['Chill zone', 'Columnar grains', 'Equiaxed grains', 'Shrinkage pipe', 'Gas pores'],
+    'Fine **chill** grains form at the cold mould wall, **columnar** grains grow inward along the heat flow, **equiaxed** grains fill the centre, the last liquid leaves a **shrinkage pipe** at the top, and dissolved gas leaves round **pores**.'),
+  wj.lb('cv-24', 'Label the weld cross-section: match each lettered region to its name.', 'weld_section',
+    ['Base metal', 'Heat-affected zone', 'Fusion zone', 'Toe crack'],
+    'The **fusion zone** melted and froze; the **heat-affected zone** around it was heated enough to change its microstructure without melting; beyond it is unaffected **base metal**. Cracks often start at the weld **toe**, where stress concentrates.'),
+  fcr.lb('cv-25', 'Label the fatigue fracture surface: match each lettered region to its name.', 'fatigue_surface',
+    ['Fatigue origin', 'Beach-mark zone', 'Final overload zone'],
+    'The crack starts at the **origin**, grows slowly leaving smooth **beach marks** that ring the origin, and the remaining section finally breaks fast in a rough **overload** zone.'),
+  phd.lb('cv-26', 'Label the eutectic phase diagram: match each lettered field to its phases.', 'binary_eutectic',
+    ['L', 'α + L', 'β + L', 'α', 'β', 'α + β'],
+    'Liquid lies above the liquidus; α + L and β + L sit between liquidus and solidus on each side; single-phase α and β are at the edges; α + β fills the region below the eutectic line.'),
 ]

@@ -153,6 +153,8 @@ through a skill tree with XP, player levels and two ranks per node (Learned, Mas
   per branch (ids `dp-…`). The 82-skill tree includes 11 newer skills whose lessons, chapters and questions live in `new-skills*.ts` files (`lessons/`, `library/`, `questions/new-skills-a/b/c.ts`).
   `questions/build.ts` has compact helpers (`forNode(id).mc/tf/tr/ce/mt/pr/or/ch`) for writing many questions:
   `or` = put in order (items in the correct order), `ch` = multiple choice with a read-only chart (any diagram).
+  `lb` = label the diagram (a matching question; the chart shows its region letters, names given in region order),
+  `im` = multiple choice with a real photo from `photos.ts`.
   "Spot the defect" questions are pick-region questions on the sketch diagrams (casting, weld, fatigue surface, micrograph).
 - Images: when a question or lesson needs a micrograph or photo, use a real image from a reliable web source (e.g.
   Wikimedia Commons, NIST, DoITPoMS, government or university sites), only with a free licence (public domain,
