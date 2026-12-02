@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { branches } from '../content'
+import { branches, nodes } from '../content'
 import { dailyRandom, isNewLearner, layerProgress, nextFactIndex, nextStep, pickForDay, weakestSkill } from './home'
 import { applyCase, applyLesson, emptyProgress, parseProgress, sessionsToday, setDailyGoal } from './progress'
 import { lessonOutcome } from './scoring'
@@ -46,7 +46,7 @@ describe('home: weakest skill and layers', () => {
     const p = { ...emptyProgress(), ranks: { 'classes-of-materials': 2 as const } }
     const l = layerProgress(p, branches)
     expect(l.root).toEqual({ total: 3, learned: 1, mastered: 1 })
-    expect(Object.values(l).reduce((n, x) => n + x.total, 0)).toBe(82)
+    expect(Object.values(l).reduce((n, x) => n + x.total, 0)).toBe(nodes.length)
   })
 })
 

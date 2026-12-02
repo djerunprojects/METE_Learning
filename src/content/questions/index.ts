@@ -43,6 +43,7 @@ import { deepEnergyFailureSelection } from './deep-energy-failure-selection'
 import { newSkillsA } from './new-skills-a'
 import { newSkillsB } from './new-skills-b'
 import { newSkillsC } from './new-skills-c'
+import { bioPlusA } from './bio-plus-a'
 
 /** Every question in the app. Add new question files here. */
 export const questions: Question[] = [
@@ -90,4 +91,5 @@ export const questions: Question[] = [
   ...newSkillsA,
   ...newSkillsB,
   ...newSkillsC,
+  ...bioPlusA,
 ]

@@ -79,6 +79,8 @@ export const chapterMaterials: Record<string, string[]> = {
   // Biomaterials
   'biocompatibility': ['ti-grade2', 'peek', 'silicone-rubber', 'peg-hydrogel'],
   'metallic-implants': ['ti-6al-4v-eli', 'co-cocrmo', 'steel-316', 'nitinol', 'tantalum-porous'],
+  'joint-replacement': ['uhmwpe', 'co-cocrmo', 'ti-6al-4v-eli', 'alumina', 'pmma'],
+  'cardiovascular-devices': ['nitinol', 'steel-316', 'co-cocrmo', 'ptfe', 'pet'],
   'bioceramics': ['hydroxyapatite', 'tcp', 'bioglass-45s5', 'alumina', 'zirconia'],
   'biodegradable-materials': ['pla', 'plga', 'pcl', 'mg-we43'],
   'tissue-scaffolds': ['pcl', 'plga', 'peg-hydrogel', 'tcp', 'bone-trabecular'],

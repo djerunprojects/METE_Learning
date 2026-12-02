@@ -19,6 +19,7 @@ import { energyLessons } from './energy'
 import { failureLessons } from './failure'
 import { selectionLessons } from './selection'
 import { newSkillLessons } from './new-skills'
+import { bioPlusLessons } from './bio-plus'
 import { extraCardsA } from './extra-a'
 import { extraCardsB } from './extra-b'
 import { extraCardsC } from './extra-c'
@@ -45,6 +46,7 @@ const base: SkillLesson[] = [
   ...failureLessons,
   ...selectionLessons,
   ...newSkillLessons,
+  ...bioPlusLessons,
 ]
 
 /** Extra cards that bring older lessons up to five cards, appended after each lesson's own cards. */

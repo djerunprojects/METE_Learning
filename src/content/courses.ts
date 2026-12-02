@@ -187,7 +187,7 @@ export const courses: Course[] = [
     ['nucleation-growth', 'semiconductors', 'photovoltaics', 'protection-coatings']),
   elective('489', 'Biomaterials',
     'Metallic, ceramic, polymer and composite biomaterials, their testing and corrosion, implant design, and regulation.',
-    ['biocompatibility', 'metallic-implants', 'bioceramics', 'biodegradable-materials', 'tissue-scaffolds']),
+    ['biocompatibility', 'metallic-implants', 'joint-replacement', 'cardiovascular-devices', 'bioceramics', 'biodegradable-materials', 'tissue-scaffolds']),
 ]
 
 export const courseById = new Map(courses.map((c) => [c.id, c]))

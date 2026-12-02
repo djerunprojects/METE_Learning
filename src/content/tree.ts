@@ -161,6 +161,8 @@ export const nodes: SkillNode[] = [
   ...chain('bio', { allOf: ['forms-of-corrosion', 'ceramic-structures', 'polymer-thermal'] }, [
     { id: 'biocompatibility', title: 'Biocompatibility & Host Response', summary: 'How the body reacts to implants: inflammation and the foreign body response.' },
     { id: 'metallic-implants', title: 'Metallic Implants', summary: 'Ti-6Al-4V, CoCr and 316L stainless steel; stress shielding.' },
+    { id: 'joint-replacement', title: 'Joint Replacement & Wear', summary: 'Hip and knee implants, UHMWPE wear, debris and bone loss.' },
+    { id: 'cardiovascular-devices', title: 'Cardiovascular Devices', summary: 'Stents, heart valves and grafts; nitinol and blood compatibility.' },
     { id: 'bioceramics', title: 'Bioceramics', summary: 'Hydroxyapatite, bioactive glass and alumina/zirconia.' },
     { id: 'biodegradable-materials', title: 'Biodegradable Materials', summary: 'Mg alloys and PLA/PGA that dissolve as tissue heals.' },
     { id: 'tissue-scaffolds', title: 'Tissue Scaffolds', summary: 'Porous structures that guide tissue regrowth.' },
