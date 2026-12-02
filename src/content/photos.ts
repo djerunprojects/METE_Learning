@@ -355,6 +355,28 @@ export const photos = {
     license: CC_NC_SA,
     licenseUrl: CC_NC_SA_URL,
   },
+  scaffold_doitpoms_114: {
+    id: 'scaffold_doitpoms_114',
+    file: 'micrographs/scaffold-plga.webp',
+    alt: 'Scanning electron micrograph of a porous polymer block (scale bar 3 mm).',
+    shows: 'PLGA porous scaffold for tissue engineering, pores 350–550 µm',
+    author: 'V A Mellon',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=114',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
+  ha_doitpoms_117: {
+    id: 'ha_doitpoms_117',
+    file: 'micrographs/hydroxyapatite.webp',
+    alt: 'Scanning electron micrograph of a sintered ceramic surface (scale bar 18 µm).',
+    shows: 'Sintered hydroxyapatite, a calcium phosphate similar to bone mineral',
+    author: 'V A Mellon',
+    source: DOITPOMS,
+    url: 'https://www.doitpoms.ac.uk/miclib/full_record.php?id=117',
+    license: CC_NC_SA,
+    licenseUrl: CC_NC_SA_URL,
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof photos

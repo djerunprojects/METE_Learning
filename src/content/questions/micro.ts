@@ -26,6 +26,8 @@ const fcr = forNode('fatigue-creep')
 const FORMS = ['Uniform corrosion', 'Pitting', 'Galvanic corrosion', 'Dezincification']
 const mi = forNode('metallic-implants')
 const TI = ['Equiaxed α + β', 'Basket-weave α', 'Duplex (bimodal)', 'Martensite plates']
+const tsx = forNode('tissue-scaffolds')
+const bcr = forNode('bioceramics')
 const FRACTURE = ['Ductile dimples', 'Cleavage facets', 'Intergranular', 'Fatigue striations']
 
 const NAMES = ['Pearlite', 'Spheroidite', 'Martensite', 'Bainite']
@@ -168,4 +170,16 @@ export const microQuestions: Question[] = [
   mi.im('mi-53', 'Implant makers usually prefer this fine, equiaxed structure for hip stems. Why?', 'ti64_equiaxed_ucm',
     ['Better fatigue crack initiation resistance', 'It is much stiffer than the other forms', 'It is the only form that resists corrosion', 'It makes the alloy fully β at body heat'], 0,
     'Hip stems see millions of load cycles. Fine **equiaxed α** resists fatigue crack initiation best; lamellar structures resist crack growth and are tougher, so duplex is a compromise.'),
+  tsx.im('mi-54', 'This porous block is made for tissue engineering. Why are its pores a few hundred micrometres wide?', 'scaffold_doitpoms_114',
+    ['So cells and blood vessels can grow in', 'So it is as stiff as solid steel', 'So it dissolves in a few seconds', 'So it blocks all fluid from entering'], 0,
+    'Pores of roughly 100–500 µm, well connected, let cells migrate in, nutrients reach them and new blood vessels form.'),
+  tsx.im('mi-55', 'This scaffold is made of PLGA. What happens to it as new tissue grows?', 'scaffold_doitpoms_114',
+    ['It slowly degrades by hydrolysis', 'It turns into solid metal', 'It stays forever unchanged', 'It hardens into bone mineral'], 0,
+    'PLGA breaks down by hydrolysis of its ester bonds into lactic and glycolic acid, ideally as fast as tissue replaces it.'),
+  bcr.im('mi-56', 'This sintered ceramic is chemically similar to bone mineral. What is it?', 'ha_doitpoms_117',
+    ['Hydroxyapatite', 'Alumina', 'Zirconia', 'Silicon carbide'], 0,
+    '**Hydroxyapatite**, Ca₁₀(PO₄)₆(OH)₂, is close to the mineral in bone and teeth, so bone bonds directly to it.'),
+  bcr.im('mi-57', 'Why is this material used as a coating on metal hip stems rather than as a whole stem?', 'ha_doitpoms_117',
+    ['It is bioactive but too brittle to carry loads', 'It is far too stiff to bond to bone', 'It dissolves in a few minutes in the body', 'It is magnetic and moves in scanners'], 0,
+    'Bone bonds well to hydroxyapatite, but it is weak and brittle, so a thin coating on a strong metal stem gives both benefits.'),
 ]
