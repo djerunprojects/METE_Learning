@@ -139,6 +139,18 @@ export const glossary: Record<string, string> = {
   SI: 'International System of Units',
   ZAF: 'Atomic number (Z), Absorption and Fluorescence correction in X-ray microanalysis',
   CNC: 'Computer Numerical Control (machining)',
+  ADI: 'Austempered Ductile Iron',
+  CGI: 'Compacted Graphite Iron',
+  SAE: 'SAE International (formerly the Society of Automotive Engineers)',
+  AISI: 'American Iron and Steel Institute (steel numbering system)',
+  HSS: 'High-Speed Steel',
+  CE: 'Carbon Equivalent',
+  PREN: 'Pitting Resistance Equivalent Number',
+  AHSS: 'Advanced High-Strength Steel',
+  LPR: 'Linear Polarization Resistance',
+  EIS: 'Electrochemical Impedance Spectroscopy',
+  SCE: 'Saturated Calomel Electrode',
+  MOR: 'Modulus of Rupture',
   HRC: 'Hardness Rockwell C (Rockwell hardness, C scale)',
 }
 

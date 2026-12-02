@@ -238,6 +238,42 @@ export const diagrams: Record<DiagramId, DiagramDef> = {
       { id: 'upper_shelf', label: 'Upper shelf: ductile fracture' },
     ],
   },
+  evans_diagram: {
+    id: 'evans_diagram',
+    title: 'Evans diagram: potential against log current density for a metal corroding in acid (schematic)',
+    regions: [
+      { id: 'anodic', label: 'Anodic branch: metal oxidation M → Mⁿ⁺ + ne⁻' },
+      { id: 'cathodic', label: 'Cathodic branch: hydrogen evolution 2H⁺ + 2e⁻ → H₂' },
+      { id: 'corrosion_point', label: 'Mixed potential: corrosion potential and corrosion current density' },
+    ],
+  },
+  passivation_curve: {
+    id: 'passivation_curve',
+    title: 'Anodic polarization curve of an active–passive metal such as stainless steel (schematic)',
+    regions: [
+      { id: 'active', label: 'Active region: current rises with potential' },
+      { id: 'active_passive', label: 'Active–passive transition (critical current density)' },
+      { id: 'passive', label: 'Passive region: low, nearly constant current' },
+      { id: 'transpassive', label: 'Transpassive region: film breaks down, current rises again' },
+    ],
+  },
+  case_profile: {
+    id: 'case_profile',
+    title: 'Hardness against depth for a carburized and quenched steel part (dashed: 50 HRC; dotted: effective case depth)',
+    regions: [
+      { id: 'case', label: 'Hard case' },
+      { id: 'transition', label: 'Transition zone' },
+      { id: 'core', label: 'Tough core' },
+    ],
+  },
+  weibull_curves: {
+    id: 'weibull_curves',
+    title: 'Probability of failure against stress for two ceramics with similar median strength (schematic)',
+    regions: [
+      { id: 'high_m', label: 'Steep curve: high Weibull modulus (little scatter)' },
+      { id: 'low_m', label: 'Shallow curve: low Weibull modulus (wide scatter)' },
+    ],
+  },
   curve_families: {
     id: 'curve_families',
     title: 'Four tensile stress–strain curves, A to D (schematic, same axes)',

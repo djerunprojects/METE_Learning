@@ -112,12 +112,15 @@ export const nodes: SkillNode[] = [
     { id: 'heat-treatment-steels', title: 'Heat Treatment of Steels', summary: 'Annealing, normalizing, quenching and tempering.', also: ['ttt-cct'] },
     { id: 'nonferrous-alloys', title: 'Non-ferrous Alloys', summary: 'Aluminum, copper and titanium alloys and their uses.' },
     { id: 'precipitation-hardening', title: 'Precipitation Hardening', summary: 'Solution treatment, aging and why over-aging softens.' },
+    { id: 'steels-cast-irons', title: 'Steels & Cast Irons', summary: 'Plain carbon, alloy, tool and stainless steels; grey, ductile and white cast iron.', also: ['heat-treatment-steels'] },
+    { id: 'surface-hardening', title: 'Surface Hardening', summary: 'Carburizing, nitriding and induction hardening: a hard case on a tough core.', also: ['diffusion'] },
   ]),
   ...chain('extractive', { allOf: ['gibbs-energy'] }, [
     { id: 'mineral-processing', title: 'Mineral Processing', summary: 'Comminution, separation and flotation of ores.' },
     { id: 'pyrometallurgy', title: 'Pyrometallurgy', summary: 'High-temperature extraction and reading Ellingham diagrams.' },
     { id: 'hydro-electrometallurgy', title: 'Hydro- & Electrometallurgy', summary: 'Leaching, solvent extraction and electrowinning.' },
     { id: 'iron-steelmaking', title: 'Iron & Steelmaking', summary: 'Blast furnace, BOF and electric arc furnace routes.' },
+    { id: 'nonferrous-extraction', title: 'Non-ferrous Extraction', summary: 'Making aluminum, copper, zinc and titanium: Hall–Héroult, smelting and converting.', also: ['hydro-electrometallurgy'] },
   ]),
   ...chain('processing', { allOf: ['phase-diagrams', 'nucleation-growth'] }, [
     { id: 'solidification-casting', title: 'Solidification & Casting', summary: 'Cooling rate, grain structure, segregation and casting defects.' },
@@ -131,6 +134,7 @@ export const nodes: SkillNode[] = [
     { id: 'sintering', title: 'Sintering', summary: 'Densifying powders by diffusion; porosity and grain growth.', also: ['diffusion'] },
     { id: 'glass-ceramics', title: 'Glasses & Glass-Ceramics', summary: 'Amorphous structure, the glass transition and controlled crystallization.' },
     { id: 'refractories', title: 'Refractories', summary: 'Materials that survive extreme furnace temperatures.' },
+    { id: 'ceramic-mechanical', title: 'Mechanical Behavior of Ceramics', summary: 'Flaws, Weibull statistics, strength testing and toughening of ceramics.', also: ['fracture-toughness'] },
   ]),
   ...chain('polymers', { allOf: ['atomic-bonding'] }, [
     { id: 'polymer-structure', title: 'Polymer Structure', summary: 'Chains, molecular weight, branching, crosslinking and crystallinity.' },
@@ -149,6 +153,7 @@ export const nodes: SkillNode[] = [
     { id: 'forms-of-corrosion', title: 'Forms of Corrosion', summary: 'Uniform, galvanic, pitting, crevice, intergranular and stress corrosion cracking.', also: ['microstructure-grains'] },
     { id: 'high-temp-oxidation', title: 'High-Temperature Oxidation', summary: 'Oxide scale growth and protective vs non-protective oxides.', also: ['diffusion'] },
     { id: 'protection-coatings', title: 'Protection & Coatings', summary: 'Passivation, cathodic protection, inhibitors and coatings.' },
+    { id: 'corrosion-kinetics', title: 'Corrosion Kinetics & Polarization', summary: 'How fast metals corrode: polarization, Evans diagrams, Tafel slopes and passivity.' },
   ]),
   ...chain('functional', { allOf: ['atomic-bonding', 'crystal-structures'] }, [
     { id: 'electrical-properties', title: 'Electrical Properties', summary: 'Conductors, insulators and band structure.' },

@@ -32,12 +32,15 @@ export const chapterMaterials: Record<string, string[]> = {
   'heat-treatment-steels': ['steel-1040', 'steel-4140', 'steel-4340', 'steel-52100', 'steel-22mnb5', 'cast-iron-adi'],
   'nonferrous-alloys': ['al-6061', 'cu-brass', 'ti-6al-4v', 'mg-az91', 'ni-625', 'zn-zamak3'],
   'precipitation-hardening': ['al-2024', 'al-7075', 'al-6061', 'steel-17-4ph', 'cu-beryllium', 'steel-maraging-300'],
+  'steels-cast-irons': ['steel-1020', 'steel-4140', 'steel-d2', 'steel-304', 'steel-2205', 'cast-iron-gray', 'cast-iron-ductile', 'cast-iron-white'],
+  'surface-hardening': ['steel-1020', 'steel-4140', 'steel-52100', 'steel-h13'],
 
   // Extractive metallurgy
   'mineral-processing': ['cu-c11000', 'gold'],
   'pyrometallurgy': ['steel-1020', 'cu-c11000', 'ni-200', 'ti-grade2'],
   'hydro-electrometallurgy': ['cu-c11000', 'al-1100', 'gold', 'silver'],
   'iron-steelmaking': ['steel-a36', 'steel-1020', 'cast-iron-gray', 'steel-weathering'],
+  'nonferrous-extraction': ['al-1100', 'cu-c11000', 'ti-grade2', 'mg-az31', 'zn-zamak3'],
 
   // Processing
   'solidification-casting': ['al-a356', 'al-a380', 'cast-iron-gray', 'mg-az91', 'zn-zamak3', 'ni-cmsx4'],
@@ -51,6 +54,7 @@ export const chapterMaterials: Record<string, string[]> = {
   'sintering': ['alumina', 'silicon-nitride', 'zirconia', 'wc-co', 'aluminum-nitride'],
   'glass-ceramics': ['glass-soda-lime', 'glass-borosilicate', 'glass-fused-silica', 'glass-aluminosilicate', 'glass-ceramic-zero'],
   'refractories': ['magnesia', 'fireclay-brick', 'mullite', 'graphite-isostatic', 'cordierite'],
+  'ceramic-mechanical': ['alumina', 'zirconia', 'silicon-nitride', 'silicon-carbide', 'glass-soda-lime', 'glass-fused-silica'],
 
   // Polymers
   'polymer-structure': ['hdpe', 'ldpe', 'pp', 'uhmwpe', 'polystyrene'],
@@ -69,6 +73,7 @@ export const chapterMaterials: Record<string, string[]> = {
   'forms-of-corrosion': ['steel-304', 'steel-316', 'steel-2205', 'cu-brass', 'al-7075'],
   'high-temp-oxidation': ['ni-625', 'co-haynes-188', 'steel-304', 'ti-al-gamma', 'molybdenum'],
   'protection-coatings': ['steel-weathering', 'zn-zamak3', 'steel-430', 'ti-grade2', 'cu-c70600'],
+  'corrosion-kinetics': ['steel-1020', 'steel-304', 'steel-316', 'ti-grade2', 'platinum', 'cu-c11000'],
 
   // Functional
   'electrical-properties': ['cu-c11000', 'al-1350', 'silver', 'barium-titanate', 'pzt'],

@@ -168,6 +168,10 @@ export type DiagramId =
   | 'fatigue_surface'
   | 'steel_micrograph'
   | 'charpy_dbtt'
+  | 'evans_diagram'
+  | 'passivation_curve'
+  | 'case_profile'
+  | 'weibull_curves'
 
 // ---------------------------------------------------------------------------
 // Formulas — written once in `formulas.ts` and referenced by id from questions

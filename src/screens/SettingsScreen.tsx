@@ -9,10 +9,17 @@ import { Icon } from '../ui/Icon'
 import { isIos, promptInstall, usePwa } from '../ui/pwa'
 import { sync, useSyncState } from '../sync'
 
-export const APP_VERSION = '2.1'
+export const APP_VERSION = '2.2'
 
 /** Newest first. Short notes shown under About. */
 const WHATS_NEW: { version: string; items: string[] }[] = [
+  {
+    version: '2.2',
+    items: [
+      'Five new skills: Steels & Cast Irons, Surface Hardening, Non-ferrous Extraction, Corrosion Kinetics & Polarization, and Mechanical Behavior of Ceramics.',
+      'New diagrams: Evans and passivation curves, a case-hardness profile and Weibull failure curves.',
+    ],
+  },
   {
     version: '2.1',
     items: [

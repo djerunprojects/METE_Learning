@@ -398,6 +398,52 @@ export const formulas: Record<string, FormulaDef> = {
       { symbol: 'ρ', name: 'Density', unit: 'Mg/m³' },
     ],
   },
+  'cast-iron-ce': {
+    id: 'cast-iron-ce',
+    name: 'Carbon equivalent of a cast iron',
+    expression: '{CE} = {C} + ({Si} + {P}) / 3',
+    symbols: [
+      { symbol: 'CE', name: 'Carbon equivalent (about 4.3 is eutectic)', unit: 'wt%' },
+      { symbol: 'C', name: 'Carbon content', unit: 'wt%' },
+      { symbol: 'Si', name: 'Silicon content', unit: 'wt%' },
+      { symbol: 'P', name: 'Phosphorus content', unit: 'wt%' },
+    ],
+  },
+  'carburizing-erf': {
+    id: 'carburizing-erf',
+    name: "Fick's second law: carbon profile in carburizing",
+    expression: '{C_x} = {C_s} − ({C_s} − {C_0}) erf[{x} / 2√({D}{t})]',
+    symbols: [
+      { symbol: 'C_x', name: 'Carbon content at depth x', unit: 'wt%' },
+      { symbol: 'C_0', name: 'Original carbon content of the steel', unit: 'wt%' },
+      { symbol: 'C_s', name: 'Carbon content held at the surface', unit: 'wt%' },
+      { symbol: 'x', name: 'Depth below the surface', unit: 'm' },
+      { symbol: 'D', name: 'Diffusion coefficient of carbon in austenite', unit: 'm²/s' },
+      { symbol: 't', name: 'Carburizing time', unit: 's' },
+    ],
+  },
+  tafel: {
+    id: 'tafel',
+    name: 'Tafel equation (activation polarization)',
+    expression: '{η} = {β} · log({i} / {i₀})',
+    symbols: [
+      { symbol: 'η', name: 'Overpotential: shift from the equilibrium potential', unit: 'V' },
+      { symbol: 'β', name: 'Tafel slope', unit: 'V per decade' },
+      { symbol: 'i', name: 'Current density of the reaction', unit: 'A/m²' },
+      { symbol: 'i₀', name: 'Exchange current density', unit: 'A/m²' },
+    ],
+  },
+  weibull: {
+    id: 'weibull',
+    name: 'Weibull survival probability',
+    expression: '{P_s} = exp[−({σ} / {σ₀})^{m}]',
+    symbols: [
+      { symbol: 'P_s', name: 'Probability that a specimen survives the stress', unit: 'dimensionless' },
+      { symbol: 'σ', name: 'Applied tensile stress', unit: 'MPa' },
+      { symbol: 'σ₀', name: 'Characteristic strength (63% of specimens fail below it)', unit: 'MPa' },
+      { symbol: 'm', name: 'Weibull modulus: higher means less scatter', unit: 'dimensionless' },
+    ],
+  },
 }
 
 export interface ExprToken {

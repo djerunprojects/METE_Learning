@@ -262,6 +262,7 @@ button {
 /* ---------- Formula ---------- */
 
 .formula {
+  min-width: 0;
   margin: 4px 0 18px;
   padding: 14px 16px 10px;
   background: var(--surface);
